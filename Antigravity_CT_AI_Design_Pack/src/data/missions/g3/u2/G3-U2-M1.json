@@ -1,0 +1,449 @@
+{
+  "missionId": "G3-U2-M1",
+  "lessonVersion": 1,
+  "title": "Attribute Hunt",
+  "scenario": "Binni gathered fallen neem leaves, mango leaves, tamarind seeds, and pebbles from the schoolyard. Help sort them by shared attributes; then switch the sorting rule.",
+  "objective": "Group natural and classroom objects by a chosen attribute (shape, texture, or living/non-living) and show how changing the rule changes the groups.",
+  "companion": "Binni",
+  "connect": {
+    "story": "An attribute is a property you can observe; like colour, shape, size, or texture. The same pile of objects can be sorted in more than one helpful way.",
+    "priorLink": "TWAU / Math: observing local leaves, seeds, and geometric shapes.",
+    "predictionQuestion": "If you sort leaves and pebbles first by 'Colour' and then re-sort the exact same pile by 'Texture (smooth vs rough)', will every item stay in the same group?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "No; changing the sorting rule can move items into different groups."
+      },
+      {
+        "id": "p2",
+        "text": "Yes—objects only ever belong to one group forever."
+      },
+      {
+        "id": "p3",
+        "text": "Only pebbles can be sorted."
+      }
+    ],
+    "predictionNote": "Exactly. Sorting depends on which attribute rule you pick."
+  },
+  "offline": {
+    "summary": "Collect 8–10 safe fallen leaves, dry seeds, or classroom items (buttons, crayons, erasers). Sort them on a desk by one attribute, then re-sort by a second attribute.",
+    "safetyNote": "Collect only clean fallen leaves and safe dry items from supervised school grounds; wash hands afterward.",
+    "checklist": [
+      "Sort your collected items into two groups using Colour or Size.",
+      "Name the rule aloud so a partner can check your groups.",
+      "Re-sort the exact same items using a different attribute (Texture or Shape)."
+    ],
+    "recordingPrompt": "Record one thing you discovered when switching sorting rules:",
+    "observationChips": [
+      "A smooth green leaf and a smooth green crayon went together under Colour.",
+      "Switching to Shape moved round seeds and round pebbles into the same group.",
+      "Some items fit two groups when a rule is too broad."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Tray of 8–10 safe fallen leaves, seeds, pebbles, or classroom objects",
+      "2 sorting hoops or paper sheets"
+    ],
+    "offlineInstructions": [
+      "Demonstrate sorting 4 items by shape and ask learners to guess the rule.",
+      "Have pairs sort their tray by one attribute, then clear and re-sort by a second attribute.",
+      "Discuss ambiguous items (e.g., a striped pebble or curved seed) explicitly."
+    ],
+    "expectedSolutions": [
+      "q1: 'An observable property like colour, shape, or texture'.",
+      "q2 (Sort by Texture): Smooth = Mango leaf, Glass marble, Plastic ruler; Rough = Bark piece, Coconut shell, Pumice stone.",
+      "q3 (Re-sort by Material Origin): From Plants = Mango leaf, Bark piece, Tamarind seed; Non-plant = Glass marble, Steel spoon, River pebble."
+    ],
+    "misconceptions": [
+      "Assuming there is only one 'correct' way to sort a set of objects regardless of the stated attribute."
+    ],
+    "differentiation": [
+      "Support: Sort 4 items first before adding all 6.",
+      "Extension: Try the Replay Variant sorting shapes by curved vs straight edges."
+    ],
+    "review": "Check that learner accurately switches grouping when the attribute rule changes.",
+    "noDeviceOption": "Run both sorts physically on paper hoops and draw a 2-column attribute table."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "What is an attribute when we sort objects?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A feature we can observe, like shape, colour, or texture"
+        },
+        {
+          "id": "b",
+          "text": "A secret guess with no clues"
+        },
+        {
+          "id": "c",
+          "text": "Throwing all items in one heap"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think about what your eyes or fingers notice about a leaf or pebble.",
+      "feedback": {
+        "correct": "Correct. Attributes are observable features like shape, colour, or texture.",
+        "incorrect": "An attribute is a clear feature you can observe to compare objects."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "sort-pattern",
+      "prompt": "Sort these 6 schoolyard items by the attribute: Texture (Smooth vs. Rough).",
+      "config": {
+        "mode": "sort",
+        "attributeName": "texture",
+        "categories": [
+          {
+            "id": "smooth",
+            "label": "Smooth Texture"
+          },
+          {
+            "id": "rough",
+            "label": "Rough Texture"
+          }
+        ],
+        "items": [
+          {
+            "id": "mango",
+            "label": "Glossy mango leaf",
+            "attributes": {
+              "texture": "smooth"
+            },
+            "allowedCategories": [
+              "smooth"
+            ]
+          },
+          {
+            "id": "marble",
+            "label": "Glass marble",
+            "attributes": {
+              "texture": "smooth"
+            },
+            "allowedCategories": [
+              "smooth"
+            ]
+          },
+          {
+            "id": "ruler",
+            "label": "Plastic ruler",
+            "attributes": {
+              "texture": "smooth"
+            },
+            "allowedCategories": [
+              "smooth"
+            ]
+          },
+          {
+            "id": "bark",
+            "label": "Tree bark piece",
+            "attributes": {
+              "texture": "rough"
+            },
+            "allowedCategories": [
+              "rough"
+            ]
+          },
+          {
+            "id": "coir",
+            "label": "Dry coconut husk",
+            "attributes": {
+              "texture": "rough"
+            },
+            "allowedCategories": [
+              "rough"
+            ]
+          },
+          {
+            "id": "stone",
+            "label": "Sandstone pebble",
+            "attributes": {
+              "texture": "rough"
+            },
+            "allowedCategories": [
+              "rough"
+            ]
+          }
+        ]
+      },
+      "hint": "Imagine running your fingertip gently over each item: glass and glossy leaves feel smooth; bark and coconut husk feel rough."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "sort-pattern",
+      "prompt": "Independent challenge: switch the rule. Sort these 6 items by Origin (Came from a Plant vs. Not from a Plant).",
+      "config": {
+        "mode": "sort",
+        "attributeName": "origin",
+        "categories": [
+          {
+            "id": "plant",
+            "label": "From a Plant"
+          },
+          {
+            "id": "non-plant",
+            "label": "Not from a Plant"
+          }
+        ],
+        "items": [
+          {
+            "id": "mango",
+            "label": "Mango leaf",
+            "attributes": {
+              "origin": "plant"
+            },
+            "allowedCategories": [
+              "plant"
+            ]
+          },
+          {
+            "id": "bark",
+            "label": "Tree bark",
+            "attributes": {
+              "origin": "plant"
+            },
+            "allowedCategories": [
+              "plant"
+            ]
+          },
+          {
+            "id": "seed",
+            "label": "Tamarind seed",
+            "attributes": {
+              "origin": "plant"
+            },
+            "allowedCategories": [
+              "plant"
+            ]
+          },
+          {
+            "id": "marble",
+            "label": "Glass marble",
+            "attributes": {
+              "origin": "non-plant"
+            },
+            "allowedCategories": [
+              "non-plant"
+            ]
+          },
+          {
+            "id": "spoon",
+            "label": "Steel spoon",
+            "attributes": {
+              "origin": "non-plant"
+            },
+            "allowedCategories": [
+              "non-plant"
+            ]
+          },
+          {
+            "id": "pebble",
+            "label": "River pebble",
+            "attributes": {
+              "origin": "non-plant"
+            },
+            "allowedCategories": [
+              "non-plant"
+            ]
+          }
+        ]
+      },
+      "hint": "Notice that Mango leaf and Tree bark had different textures before, yet BOTH come from plants.",
+      "replayVariant": {
+        "label": "Replay Variant: Sort by Shape Edge",
+        "prompt": "Sort these 6 classroom shapes by Curved Edge vs. Straight Sides Only.",
+        "config": {
+          "mode": "sort",
+          "attributeName": "edge shape",
+          "categories": [
+            {
+              "id": "curved",
+              "label": "Has Curved Edge"
+            },
+            {
+              "id": "straight",
+              "label": "Straight Sides Only"
+            }
+          ],
+          "items": [
+            {
+              "id": "bangle",
+              "label": "Round bangle",
+              "attributes": {
+                "edge": "curved"
+              },
+              "allowedCategories": [
+                "curved"
+              ]
+            },
+            {
+              "id": "coin",
+              "label": "Round coin",
+              "attributes": {
+                "edge": "curved"
+              },
+              "allowedCategories": [
+                "curved"
+              ]
+            },
+            {
+              "id": "bowl",
+              "label": "Circular bowl rim",
+              "attributes": {
+                "edge": "curved"
+              },
+              "allowedCategories": [
+                "curved"
+              ]
+            },
+            {
+              "id": "book",
+              "label": "Rectangular notebook",
+              "attributes": {
+                "edge": "straight"
+              },
+              "allowedCategories": [
+                "straight"
+              ]
+            },
+            {
+              "id": "tile",
+              "label": "Square floor tile",
+              "attributes": {
+                "edge": "straight"
+              },
+              "allowedCategories": [
+                "straight"
+              ]
+            },
+            {
+              "id": "setsq",
+              "label": "Triangle set-square",
+              "attributes": {
+                "edge": "straight"
+              },
+              "allowedCategories": [
+                "straight"
+              ]
+            }
+          ]
+        },
+        "hint": "Circles have curved edges; rectangles, squares, and triangles have straight sides only."
+      }
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Pick one item that changed groups when we changed the rule. Why did it move?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Mango leaf and tree bark were in different texture groups, but both moved into 'From a Plant' under the new rule.",
+        "Glass marble was Smooth with the mango leaf, then moved to 'Not from a Plant' when the rule changed."
+      ],
+      "rubric": [
+        "Names an item",
+        "Mentions both rules",
+        "Explains why its group changed"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Compose your Attribute Hunt Summary showing 3–5 sorting steps you used.",
+      "artifactKind": "sequence-flowchart",
+      "minSteps": 3,
+      "maxSteps": 5,
+      "suggestedSteps": [
+        {
+          "id": "a-gather",
+          "label": "Collect safe leaves and items",
+          "icon": "sprout"
+        },
+        {
+          "id": "a-pick",
+          "label": "Choose one clear attribute rule",
+          "icon": "check"
+        },
+        {
+          "id": "a-group",
+          "label": "Sort every item into matching bins",
+          "icon": "step"
+        },
+        {
+          "id": "a-switch",
+          "label": "Switch to a second attribute rule",
+          "icon": "step"
+        },
+        {
+          "id": "a-record",
+          "label": "Record which items moved groups",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Attribute Hunt",
+    "explanation": "An attribute is a property you can observe; like colour, shape, size, or texture. The same pile of objects can be sorted in more than one helpful way.",
+    "everydayExample": "Binni gathered fallen neem leaves, mango leaves, tamarind seeds, and pebbles from the schoolyard. Help sort them by shared attributes; then switch the sorting rule.",
+    "keyRule": "Exactly. Sorting depends on which attribute rule you pick."
+  },
+  "workedExample": {
+    "title": "Worked Example: Attribute Hunt",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Group natural and classroom objects by a chosen attribute (shape, texture, or living/non-living) and show how changing the rule changes the groups.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Exactly. Sorting depends on which attribute rule you pick.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think about what your eyes or fingers notice about a leaf or pebble.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

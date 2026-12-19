@@ -1,0 +1,266 @@
+{
+  "missionId": "G4-U1-M4",
+  "lessonVersion": 1,
+  "title": "Traffic and Pedestrian Simulator",
+  "scenario": "Unit 4.1 Project. Design a safe conceptual Traffic & Pedestrian Crossing state machine so vehicles slow down (Green → Amber → Red) BEFORE pedestrians ever see WALK.",
+  "objective": "Configure safe conditional traffic-crossing phases that prohibit conflicting Green + Walk states and pass pedestrian-request safety checks.",
+  "companion": "Nila",
+  "connect": {
+    "story": "Safety-critical systems use strict state rules so dangerous combinations; like Vehicles GREEN and Pedestrians WALK at the same time; are impossible.",
+    "priorLink": "Unit 4.1 Capstone: conditional state machines applied to school-zone road safety.",
+    "predictionQuestion": "When a pedestrian presses the crossing button while cars have a GREEN light, what must happen BEFORE pedestrians see WALK?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Vehicles must transition through AMBER (slow down) to RED (full stop) first."
+      },
+      {
+        "id": "p2",
+        "text": "Turn on Pedestrian WALK immediately while cars are still GREEN."
+      },
+      {
+        "id": "p3",
+        "text": "Skip AMBER and flash all lights randomly."
+      }
+    ],
+    "predictionNote": "Exact. Green → Amber → Red (Wait → Walk) → Wait keeps every state safe."
+  },
+  "offline": {
+    "summary": "Model a classroom pedestrian crossing using red, amber, green, wait, and walk coloured paper cards. Check every card pair to prove zero Green+Walk conflicts exist.",
+    "safetyNote": "Classroom conceptual logic model only; on real roads always look both ways and follow real traffic officers and signals.",
+    "checklist": [
+      "Lay out 4 safe crossing phases using coloured paper cards.",
+      "Verify that Pedestrian WALK appears ONLY when Vehicle light is RED.",
+      "Explain why AMBER comes between GREEN and RED."
+    ],
+    "recordingPrompt": "Record how your card simulation prevented conflicting signals:",
+    "observationChips": [
+      "We checked every phase so GREEN + WALK never happened together.",
+      "AMBER gave vehicles a warning phase before RED.",
+      "Pedestrians returned to WAIT before vehicles turned GREEN again."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Coloured paper cards (Red, Amber, Green, Walk, Wait)"
+    ],
+    "offlineInstructions": [
+      "Clarify explicitly that this is a conceptual classroom logic simulator, not deployable real-world road-control engineering.",
+      "Test intentionally unsafe phases first (Green + Walk) so learners see why state invariants matter."
+    ],
+    "expectedSolutions": [
+      "q1: 'Vehicles RED and Pedestrians WAIT→WALK only after AMBER warning'.",
+      "q2 (Traffic Simulator): Phase 1: Green + Wait → Phase 2: Amber + Wait → Phase 3: Red + Walk → Phase 4: Red + Wait (or Green + Wait after safe return).",
+      "q3 (Conditional Crossing Block): IF vehicles_red → Show Pedestrian WALK; ELSE → Show Pedestrian WAIT."
+    ],
+    "misconceptions": [
+      "Allowing pedestrians to walk during AMBER while cars are still stopping."
+    ],
+    "differentiation": [
+      "Support: Fix the conflict in Phase 2 first, then check Phase 3 and 4.",
+      "Extension: Discuss adding a 2-second 'All-Red + Wait' clearance buffer between Walk and Green."
+    ],
+    "review": "Confirm learner's simulator passes zero-conflict, amber-warning, walk, and safe-return checks.",
+    "noDeviceOption": "Sequence the 4 phase cards on a desk and verify against the safety checklist."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Which signal combination is an UNSAFE conflict that our crossing simulator must ALWAYS block?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Vehicles GREEN (or AMBER) at the same time as Pedestrians WALK"
+        },
+        {
+          "id": "b",
+          "text": "Vehicles RED and Pedestrians WALK"
+        },
+        {
+          "id": "c",
+          "text": "Vehicles GREEN and Pedestrians WAIT"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Pedestrians must only cross when vehicles have a full RED stop light.",
+      "feedback": {
+        "correct": "Correct. Blocking Green/Amber + Walk is the #1 safety invariant.",
+        "incorrect": "Pedestrians may ONLY walk when vehicles have a RED stop signal."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "traffic",
+      "prompt": "Fix the unsafe conflict and configure all 4 crossing phases for a Pedestrian Request (Green → Amber → Red + Walk → Safe Return to Wait).",
+      "config": {
+        "requiredPhasesCount": 4,
+        "disclaimer": "Conceptual classroom state-machine simulator only; not real traffic-control engineering instructions. Always follow real road rules."
+      },
+      "hint": "Try: Phase 1 (Green + Wait) → Phase 2 (Amber + Wait) → Phase 3 (Red + Walk) → Phase 4 (Red + Wait)."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "blocks",
+      "prompt": "Independent challenge: write the crossing safety rule. IF Vehicles are Stopped at RED → Show Pedestrian WALK; ELSE → Show Pedestrian WAIT.",
+      "config": {
+        "mode": "conditional",
+        "availableEvents": [
+          {
+            "id": "ped_button",
+            "label": "When Crossing Controller Checks Lights"
+          }
+        ],
+        "availableConditions": [
+          {
+            "id": "vehicles_red",
+            "label": "Are Vehicles Stopped at RED?"
+          }
+        ],
+        "availableActions": [
+          {
+            "id": "walk",
+            "label": "Show Pedestrian WALK"
+          },
+          {
+            "id": "wait",
+            "label": "Show Pedestrian WAIT"
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "red",
+            "label": "Vehicles RED (TRUE)",
+            "event": "ped_button",
+            "conditions": {
+              "vehicles_red": true
+            },
+            "expectedTrace": [
+              "walk"
+            ]
+          },
+          {
+            "id": "green",
+            "label": "Vehicles GREEN/AMBER (FALSE)",
+            "event": "ped_button",
+            "conditions": {
+              "vehicles_red": false
+            },
+            "expectedTrace": [
+              "wait"
+            ]
+          }
+        ]
+      },
+      "hint": "THEN: Show Pedestrian WALK; ELSE: Show Pedestrian WAIT."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Why is an AMBER phase between GREEN and RED important before letting pedestrians walk?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Amber warns moving vehicles to slow down safely so they are fully stopped at Red before Walk turns on.",
+        "Blocking Green + Walk in every phase guarantees zero conflicting lights."
+      ],
+      "rubric": [
+        "Explains Amber deceleration buffer",
+        "States Red-only rule for Pedestrian Walk"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Unit 4.1 Capstone Artifact: Build your Safe Crossing State-Machine & Safety Checklist Card (4–5 steps).",
+      "artifactKind": "showcase-poster",
+      "minSteps": 4,
+      "maxSteps": 5,
+      "suggestedSteps": [
+        {
+          "id": "tr-1",
+          "label": "Phase 1: Vehicles GREEN · Pedestrians WAIT",
+          "icon": "step"
+        },
+        {
+          "id": "tr-2",
+          "label": "Phase 2: Pedestrian button → Vehicles AMBER · WAIT",
+          "icon": "sun"
+        },
+        {
+          "id": "tr-3",
+          "label": "Phase 3: Vehicles RED · Pedestrians WALK",
+          "icon": "check"
+        },
+        {
+          "id": "tr-4",
+          "label": "Phase 4: Safe return → Pedestrians WAIT before GREEN",
+          "icon": "check"
+        },
+        {
+          "id": "tr-5",
+          "label": "Verified ZERO Green/Amber + Walk conflicts",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Traffic and Pedestrian Simulator",
+    "explanation": "Safety-critical systems use strict state rules so dangerous combinations; like Vehicles GREEN and Pedestrians WALK at the same time; are impossible.",
+    "everydayExample": "Unit 4.1 Project. Design a safe conceptual Traffic & Pedestrian Crossing state machine so vehicles slow down (Green → Amber → Red) BEFORE pedestrians ever see WALK.",
+    "keyRule": "Exact. Green → Amber → Red (Wait → Walk) → Wait keeps every state safe."
+  },
+  "workedExample": {
+    "title": "Worked Example: Traffic and Pedestrian Simulator",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Configure safe conditional traffic-crossing phases that prohibit conflicting Green + Walk states and pass pedestrian-request safety checks.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Exact. Green → Amber → Red (Wait → Walk) → Wait keeps every state safe.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Pedestrians must only cross when vehicles have a full RED stop light.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

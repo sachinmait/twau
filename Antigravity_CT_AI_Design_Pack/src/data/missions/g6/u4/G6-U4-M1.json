@@ -1,0 +1,223 @@
+{
+  "missionId": "G6-U4-M1",
+  "lessonVersion": 1,
+  "title": "Empathize and Define",
+  "scenario": "Launch your Grade 6 Interdisciplinary Community Capstone. Choose a real school or neighbourhood challenge, listen to anonymised stakeholder needs, and craft a sharp Problem Statement with a measurable Success Criterion.",
+  "objective": "Select a local community challenge, articulate anonymised stakeholder needs, and define a clear, measurable success criterion.",
+  "companion": "Kiko",
+  "connect": {
+    "story": "Great engineering never starts with 'let's use AI for everything.' It starts by listening respectfully to real people in your school community and defining a specific, measurable problem that data and algorithms can genuinely help.",
+    "priorLink": "Science / Math / Social Studies / CT-AI synthesis: empathy interviews, problem framing, and measurable goals.",
+    "predictionQuestion": "Which Capstone Success Criterion is genuinely measurable and testable over two weeks?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Reduce mis-sorted dry/wet waste items in 4 hallway bins by at least 25% across a 2-week anonymous count."
+      },
+      {
+        "id": "p2",
+        "text": "Make the school magically better somehow."
+      },
+      {
+        "id": "p3",
+        "text": "Collect every student's full name and home phone number."
+      }
+    ],
+    "predictionNote": "Sharp engineering definition. A concrete metric + clear timeframe tells your team whether your solution actually helped."
+  },
+  "offline": {
+    "summary": "Conduct 2 short, teacher-guided empathy interviews with school staff or peers (librarian, gardener, eco-club, or classmates) using anonymous role labels only; never writing personal names.",
+    "safetyNote": "Interview school staff/peers only with teacher permission; record anonymised role notes (e.g., 'Staff Member A'), never personal names.",
+    "checklist": [
+      "Ask 2 open questions: 'What repetitive challenge takes extra effort?' and 'What would make it easier?'",
+      "Remove all personal names from your interview notes.",
+      "Agree on one realistic community problem and one measurable success criterion."
+    ],
+    "recordingPrompt": "Summarise one anonymised stakeholder insight from your interviews:",
+    "observationChips": [
+      "Anonymised Staff A noted cafeteria waste sorting slows down during the busiest 10 minutes of lunch.",
+      "Anonymised Peer B noted hallway fans sometimes stay ON in empty classrooms after recess.",
+      "Our success criterion uses an observable aggregate number; zero personal student tracking."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Anonymised Stakeholder Interview Sheet"
+    ],
+    "offlineInstructions": [
+      "Approve each team's community challenge scope early so Phase 2 (≥50 real non-identifying observations) is practical, safe, and privacy-compliant within school grounds."
+    ],
+    "expectedSolutions": [
+      "q1: 'A measurable success criterion defines a specific observable metric without collecting PII'.",
+      "q2 (Capstone Phase 1 Workbench): Select a local theme and enter Problem Statement (≥15 chars), Anonymised Stakeholder Need (≥10 chars), and Measurable Success Criterion (≥10 chars)."
+    ],
+    "misconceptions": [
+      "Choosing overly broad goals ('solve world pollution') instead of a measurable school-scale challenge."
+    ],
+    "differentiation": [
+      "Support: Choose one of the 4 school-tested themes (Waste Sorting, Classroom Energy, Library Book Flow, or Garden Watering).",
+      "Extension: Propose a baseline measurement you will collect before testing any change."
+    ],
+    "review": "Teacher Review Required: approve team problem statement, ethical scope, and measurable success criterion.",
+    "noDeviceOption": "Complete the 4-box Capstone Define Canvas on A4 paper for teacher sign-off."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why do we anonymise interview notes (e.g., 'Library Helper A' instead of a full name) when defining a community capstone problem?",
+      "options": [
+        {
+          "id": "a",
+          "text": "To respect participants' privacy while keeping the real community need clear and actionable."
+        },
+        {
+          "id": "b",
+          "text": "Because stakeholder needs do not matter."
+        },
+        {
+          "id": "c",
+          "text": "To make up imaginary interviews."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Good community design listens carefully while protecting every person's privacy.",
+      "feedback": {
+        "correct": "Correct. Anonymised notes preserve real insights while upholding our AI Ethics Charter.",
+        "incorrect": "Always respect privacy by recording role-level insights without personal names."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "capstone",
+      "prompt": "Complete Capstone Phase 1 (Empathize & Define): Choose your local challenge theme and draft your Problem Statement, Anonymised Stakeholder Need, and Measurable Success Criterion.",
+      "config": {
+        "phase": "define",
+        "disclaimer": "Teacher Review Required: Your teacher will review your problem scope and confirm it stays safe, local, and non-identifying before Phase 2 data gathering.",
+        "challengeThemes": [
+          {
+            "id": "waste",
+            "title": "School Waste & Recycling Sorter Helper",
+            "stakeholder": "Students, Eco-Club & Custodial Staff"
+          },
+          {
+            "id": "energy",
+            "title": "Classroom Fan & Light Energy Saver",
+            "stakeholder": "Classrooms & School Facilities Team"
+          },
+          {
+            "id": "garden",
+            "title": "School Garden Water Conservation Monitor",
+            "stakeholder": "Garden Club & Science Teachers"
+          },
+          {
+            "id": "library",
+            "title": "Library Busy-Hours & Book-Return Helper",
+            "stakeholder": "School Librarian & Readers"
+          }
+        ]
+      },
+      "hint": "Pick one theme above, then fill all 3 text boxes clearly (≥15 chars for Problem Statement, ≥10 chars each for Stakeholder Need and Success Criterion)."
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Why is a data/algorithmic approach a good fit for your chosen community challenge; and what part of the challenge still needs human kindness or teamwork?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Structured observations and simple rules/models can spot peak patterns, while students and staff still work together to act kindly and fairly.",
+        "Defining a clear success metric up front lets us test honestly whether our prototype really helps."
+      ],
+      "rubric": [
+        "Matches problem to realistic data/CT methods",
+        "Recognises human/community collaboration role"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Save your Capstone Phase 1 Problem & Success Criteria Brief (4 steps).",
+      "artifactKind": "capstone-pitch-board",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "c1-1",
+          "label": "Local Challenge selected with teacher approval",
+          "icon": "check"
+        },
+        {
+          "id": "c1-2",
+          "label": "Anonymised stakeholder needs gathered respectfully",
+          "icon": "step"
+        },
+        {
+          "id": "c1-3",
+          "label": "Measurable 2-week success criterion defined",
+          "icon": "sun"
+        },
+        {
+          "id": "c1-4",
+          "label": "Privacy boundary: zero student PII in capstone data",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Empathize and Define",
+    "explanation": "Great engineering never starts with 'let's use AI for everything.' It starts by listening respectfully to real people in your school community and defining a specific, measurable problem that data and algorithms can genuinely help.",
+    "everydayExample": "Launch your Grade 6 Interdisciplinary Community Capstone. Choose a real school or neighbourhood challenge, listen to anonymised stakeholder needs, and craft a sharp Problem Statement with a measurable Success Criterion.",
+    "keyRule": "Sharp engineering definition. A concrete metric + clear timeframe tells your team whether your solution actually helped."
+  },
+  "workedExample": {
+    "title": "Worked Example: Empathize and Define",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Select a local community challenge, articulate anonymised stakeholder needs, and define a clear, measurable success criterion.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Sharp engineering definition. A concrete metric + clear timeframe tells your team whether your solution actually helped.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Good community design listens carefully while protecting every person's privacy.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

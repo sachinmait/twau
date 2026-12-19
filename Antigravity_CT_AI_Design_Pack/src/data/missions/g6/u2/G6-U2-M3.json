@@ -1,0 +1,288 @@
+{
+  "missionId": "G6-U2-M3",
+  "lessonVersion": 1,
+  "title": "Prompt Engineering and Honesty",
+  "scenario": "Clear instructions lead to clearer drafts; and academic honesty ensures your own thinking stays at the centre. Upgrade a vague prompt with Task, Context, Audience, and Verification ingredients, resolve honesty scenarios, and draft an attribution note.",
+  "objective": "Transform vague prompts into structured instructions with verification rules, distinguish acceptable brainstorming from plagiarism, and write honest attribution disclosures.",
+  "companion": "Nila",
+  "connect": {
+    "story": "Writing a good prompt is like giving a clear brief; specify the Task, Context, Audience, and Verification boundaries. Just as important: NEVER pass off AI-written work as your own original writing; always think, verify, rewrite in your own voice, and credit tools honestly.",
+    "priorLink": "Language / Civics: academic integrity, citation/attribution, audience-aware writing.",
+    "predictionQuestion": "Which use of an approved classroom AI brainstorming tool is academically honest?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Asking for 3 study-question ideas, checking facts in your textbook, writing the essay in your own words, and noting how you brainstormed."
+      },
+      {
+        "id": "p2",
+        "text": "Copying a full AI-generated essay word-for-word and putting only your own name on top."
+      },
+      {
+        "id": "p3",
+        "text": "Submitting unverified AI quotes without reading them."
+      }
+    ],
+    "predictionNote": "Correct. Transparent brainstorming + independent verification + your own writing keeps learning real."
+  },
+  "offline": {
+    "summary": "Discuss in small groups where the line falls between 'helpful study coach/brainstorming' and 'plagiarism', and draft a 2-sentence Classroom Attribution Template on paper.",
+    "safetyNote": "No external chatbot required; practice prompt design and honesty using structured prompt cards.",
+    "checklist": [
+      "Compare a vague 3-word prompt against a 4-part structured prompt (Task, Context, Audience, Verification).",
+      "Agree on 2 acceptable brainstorming uses and 2 unacceptable plagiarism behaviours.",
+      "Write a sample Attribution Note naming both brainstorming help and verified textbook sources."
+    ],
+    "recordingPrompt": "Record your team's favourite rule for honest AI use in schoolwork:",
+    "observationChips": [
+      "Good prompts specify Task, Context, Audience, and a Verification boundary.",
+      "Using AI to brainstorm outline questions is different from copying someone else's; or an AI's; essay as your own.",
+      "Always cite primary textbook sources AND disclose any brainstorming assistance honestly."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Prompt Card Strips (Vague vs Structured)",
+      "School Academic Honesty Guidelines"
+    ],
+    "offlineInstructions": [
+      "Align classroom discussion with your school's official academic integrity policy so learners know exact expectations."
+    ],
+    "expectedSolutions": [
+      "q1: 'Specific Task + Context + Audience + Verification constraint produces clearer, easier-to-check drafts'.",
+      "q2 (Prompt Craft & Academic Honesty Lab): Select the 4 specific prompt cards (Task, Context, Audience, Verification), solve both honesty scenarios (brainstorming + own writing + attribution; reject hidden copying), and write a ≥15-character honest attribution note."
+    ],
+    "misconceptions": [
+      "Thinking 'if a computer wrote it instead of a classmate, copying it is not plagiarism'."
+    ],
+    "differentiation": [
+      "Support: Look for one specific card from each of the 4 badge labels: TASK, CONTEXT, AUDIENCE, VERIFY.",
+      "Extension: Draft a structured 4-part prompt for checking your own math-word-problem steps without asking for the final answer."
+    ],
+    "review": "Teacher Review Required: review the learner's written Attribution Note and Unit 6.2 AI Verification & Prompt Report.",
+    "noDeviceOption": "Assemble the 4-part structured prompt card on paper and write your attribution note below it."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why does a vague prompt like `'Write about water'` usually produce generic or unhelpful results?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It leaves out the specific Task, Context, Audience (age/grade), and Verification requirements."
+        },
+        {
+          "id": "b",
+          "text": "Because 'water' is too long a word."
+        },
+        {
+          "id": "c",
+          "text": "Because specific prompts never help."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think how much clearer it is to ask for '3 Grade 6 rainwater conservation study questions based on our science chapter'.",
+      "feedback": {
+        "correct": "Clear communication counts. Specifying task, context, audience, and verification rules focuses output.",
+        "incorrect": "Without task, context, audience, and constraints, any prompt is wide open to generic filler."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "prompt-ethics",
+      "prompt": "Upgrade the vague prompt `'Write about water'` using specific Task, Context, Audience, and Verification cards, evaluate both academic honesty situations, and write an honest attribution note.",
+      "config": {
+        "vaguePrompt": "Write about water.",
+        "elements": [
+          {
+            "id": "e1",
+            "category": "task",
+            "label": "List 3 practice quiz questions comparing rainwater harvesting and drip irrigation.",
+            "isSpecific": true
+          },
+          {
+            "id": "e2",
+            "category": "task",
+            "label": "Say random stuff.",
+            "isSpecific": false
+          },
+          {
+            "id": "e3",
+            "category": "context",
+            "label": "Focus strictly on our Grade 6 Science water conservation chapter.",
+            "isSpecific": true
+          },
+          {
+            "id": "e4",
+            "category": "audience",
+            "label": "Write in clear, age-appropriate language for 11-year-old classmates.",
+            "isSpecific": true
+          },
+          {
+            "id": "e5",
+            "category": "verify",
+            "label": "Do not invent statistics; mark any uncertain fact as 'Verify in textbook'.",
+            "isSpecific": true
+          },
+          {
+            "id": "e6",
+            "category": "verify",
+            "label": "Make up cool numbers even if unsure.",
+            "isSpecific": false
+          }
+        ],
+        "honestyCases": [
+          {
+            "id": "h1",
+            "scenario": "You have a 1-page reflection due on local water conservation. A friend suggests pasting an AI-written essay directly and changing two words so the teacher won't notice.",
+            "options": [
+              {
+                "id": "a",
+                "text": "Refuse to copy; write the reflection in your own words from your class notes, and if you brainstormed outline ideas with an approved tool, disclose it honestly."
+              },
+              {
+                "id": "b",
+                "text": "Copy the AI essay silently because changing two words makes it yours."
+              },
+              {
+                "id": "c",
+                "text": "Submit the AI essay with fake page numbers."
+              }
+            ],
+            "expectedOptionId": "a",
+            "explanation": "Passing off AI-generated text as your own original writing is academically dishonest and skips your own learning."
+          },
+          {
+            "id": "h2",
+            "scenario": "You used an approved study tool to brainstorm 3 discussion questions for a poster, verified every fact in your Grade 6 Science Reader, and wrote all poster text yourself. What should you include at the bottom?",
+            "options": [
+              {
+                "id": "a",
+                "text": "An honest attribution note citing your Science Reader for facts AND noting that you brainstormed starter questions with an approved tool."
+              },
+              {
+                "id": "b",
+                "text": "Nothing—hide your sources and brainstorming process."
+              },
+              {
+                "id": "c",
+                "text": "List only 'AI' as your factual source without citing the Science Reader."
+              }
+            ],
+            "expectedOptionId": "a",
+            "explanation": "Responsible attribution credits verified factual sources AND stays transparent about brainstorming assistance."
+          }
+        ],
+        "attributionPlaceholder": "Example: Facts verified in Grade 6 Science Reader p.42; I wrote all answers in my own words after brainstorming 3 study questions."
+      },
+      "hint": "Check the 4 specific cards (Task, Context, Audience, Verify; skip 'Say random stuff' and 'Make up cool numbers'), choose Option A on both honesty cases, and write a ≥15-character attribution note.",
+      "hintLadder": {
+        "recall": "Include one specific card for each of Task, Context, Audience, and Verification.",
+        "highlight": "Select the 4 constructive cards, pick Option A for Situation 1 & Situation 2, and type an honest 1-sentence attribution note.",
+        "workedExample": "Check the 4 specific cards, select Option A for both cases, and enter e.g. 'Facts verified in Grade 6 Science Reader; written in my own words.'",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Prompt Engineering and Honesty\" should you check first?"
+      }
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Why does writing in your own words and attributing tools honestly help YOU learn more than copying generated text?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Explaining ideas in my own words builds real understanding, while citing verified sources proves my facts are trustworthy.",
+        "Disclosing brainstorming help respects my teacher, classmates, and my own integrity."
+      ],
+      "rubric": [
+        "Distinguishes brainstorming from plagiarism",
+        "Values independent authorship and attribution"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Assemble your Unit 6.2 AI Verification & Prompt Report (4 steps).",
+      "artifactKind": "ai-verification-report",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "pr-1",
+          "label": "Next-word literacy: fluent predictions ≠ verified truth",
+          "icon": "step"
+        },
+        {
+          "id": "pr-2",
+          "label": "Fact-check rule: Supported, Contradicted, or Insufficient Evidence",
+          "icon": "check"
+        },
+        {
+          "id": "pr-3",
+          "label": "Prompt craft: specify Task, Context, Audience & Verification",
+          "icon": "sun"
+        },
+        {
+          "id": "pr-4",
+          "label": "Honesty pledge: write in my own voice & attribute sources/tools",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Prompt Engineering and Honesty",
+    "explanation": "Writing a good prompt is like giving a clear brief; specify the Task, Context, Audience, and Verification boundaries. Just as important: NEVER pass off AI-written work as your own original writing; always think, verify, rewrite in your own voice, and credit tools honestly.",
+    "everydayExample": "Clear instructions lead to clearer drafts; and academic honesty ensures your own thinking stays at the centre. Upgrade a vague prompt with Task, Context, Audience, and Verification ingredients, resolve honesty scenarios, and draft an attribution note.",
+    "keyRule": "Correct. Transparent brainstorming + independent verification + your own writing keeps learning real."
+  },
+  "workedExample": {
+    "title": "Worked Example: Prompt Engineering and Honesty",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Transform vague prompts into structured instructions with verification rules, distinguish acceptable brainstorming from plagiarism, and write honest attribution disclosures.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Transparent brainstorming + independent verification + your own writing keeps learning real.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think how much clearer it is to ask for '3 Grade 6 rainwater conservation study questions based on our science chapter'.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

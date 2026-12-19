@@ -1,0 +1,279 @@
+{
+  "missionId": "G6-U1-M2",
+  "lessonVersion": 1,
+  "title": "Human Neural Network",
+  "scenario": "Step inside a simplified weighted-vote neural layer. Toggle input features (0 or 1), tune feature weights (−3 to +3), watch exact weighted sums Σ(x·w) + bias cross the decision threshold, and demystify what 'training weights' really means.",
+  "objective": "Calculate weighted sums Σ(x·w) + b, compare against an activation threshold, and explain how adjusting numerical weights changes layer votes.",
+  "companion": "Binni",
+  "connect": {
+    "story": "Despite the name 'neural network', artificial neurons are NOT biological brain cells and have zero consciousness. Each artificial node simply multiplies input numbers by weights, adds them up with a bias, and fires 1 or 0 if the sum reaches a threshold.",
+    "priorLink": "Science / Math: simplified neuron analogy, signed multiplication, weighted sums, and inequalities (≥).",
+    "predictionQuestion": "Suppose a simplified classroom neuron checks 3 features: Curved Edge (x1=1, w1=+2), Vertical Stem (x2=1, w2=+2), and Sharp Corner (x3=1, w3=−1), with bias = 0 and threshold = 3. What is the weighted sum and output?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Weighted sum = (1×2) + (1×2) + (1×−1) = 3; since 3 ≥ 3, output activates (YES)."
+      },
+      {
+        "id": "p2",
+        "text": "Weighted sum = 0; output stays OFF."
+      },
+      {
+        "id": "p3",
+        "text": "The neuron guesses without multiplying."
+      }
+    ],
+    "predictionNote": "Correct. Positive weights push a node toward activating, while negative weights push against activating."
+  },
+  "offline": {
+    "summary": "Play 'Human Neural Network' with 3 Input students holding feature cards, 2 Hidden-Layer students holding weight token cards (+2, −1), and 1 Output student checking if total tokens ≥ threshold.",
+    "safetyNote": "Classroom roleplay analogy only; emphasise that real AI is arithmetic, not a conscious brain.",
+    "checklist": [
+      "Assign 3 Input features (0 = card down, 1 = card up) and numeric weights.",
+      "Compute each product x·w aloud and pass token sums to the Output student.",
+      "Compare the final score against threshold to announce Activated (YES) or Not Activated (NO)."
+    ],
+    "recordingPrompt": "Record one weighted-vote calculation your group acted out:",
+    "observationChips": [
+      "Negative weights act like 'votes against' a label when that feature is present.",
+      "Changing a feature from 0 to 1 only changes the score if its weight is non-zero.",
+      "Artificial neurons compute weighted arithmetic; they do not feel or think like biological brains."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Input 0/1 flip cards",
+      "Weight number cards (−3 to +3)",
+      "Dry-erase board for Σ(x·w)+b"
+    ],
+    "offlineInstructions": [
+      "Explicitly contrast biological neurons (living cells in a conscious brain) with artificial nodes (weighted arithmetic equations)."
+    ],
+    "expectedSolutions": [
+      "q1: 'A negative weight lowers the weighted sum whenever that feature is ON (1), acting as counter-evidence'.",
+      "q2 (Weighted Vote Layer Lab): Adjust at least one weight so the total score ≥ threshold (3) to classify the shape as 'Match: Letter P / Loop-Stem Shape', and select Option A.",
+      "q3 (Negative Weight Challenge): With x1=1 (w=+2), x2=1 (w=+1), x3=1 (w=−2), bias=0, threshold=2 -> score = 1 < 2 -> NOT activated."
+    ],
+    "misconceptions": [
+      "Believing 'neural networks' literally think like human brains or understand images semantically."
+    ],
+    "differentiation": [
+      "Support: Read the live formula bar `(x1×w1) + (x2×w2) + (x3×w3) + (bias) = total` as you slide each weight.",
+      "Extension: Find two DIFFERENT weight combinations that both achieve score ≥ 3 without changing input x3."
+    ],
+    "review": "Objective check verifies exact weighted-sum math, threshold comparison, and weight-adjustment behaviour.",
+    "noDeviceOption": "Complete the 3-input weighted-vote worksheet table by hand and verify threshold activation."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "In a weighted-vote neuron, what does a NEGATIVE weight (such as `w = −2`) on an input feature mean?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When that feature is ON (1), it subtracts 2 from the score; acting as evidence AGAINST activating the output."
+        },
+        {
+          "id": "b",
+          "text": "It breaks the calculator."
+        },
+        {
+          "id": "c",
+          "text": "It always forces the output to activate."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Multiply 1 × (−2) and see whether it pushes the sum up toward the threshold or down away from it.",
+      "feedback": {
+        "correct": "Correct. Negative weights penalise features that belong to competing classes.",
+        "incorrect": "A negative weight subtracts from the total score whenever its input feature is present (1)."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "neural",
+      "prompt": "Tune the feature weights of this simplified classroom shape-detector neuron. Adjust at least one weight so that the weighted sum + bias reaches the threshold (≥ 3) and activates 'Loop-and-Stem Shape Detected'.",
+      "config": {
+        "disclaimer": "Simplified mathematical teaching model: artificial neurons compute weighted arithmetic Σ(x·w) + bias; they are NOT living brain cells and have no awareness.",
+        "outputPositiveLabel": "ACTIVATED: Loop-and-Stem Shape",
+        "outputNegativeLabel": "NOT ACTIVATED: Other Shape",
+        "inputs": [
+          {
+            "id": "loop",
+            "label": "Top Closed Loop",
+            "defaultValue": 1,
+            "defaultWeight": 1
+          },
+          {
+            "id": "stem",
+            "label": "Vertical Left Stem",
+            "defaultValue": 1,
+            "defaultWeight": 1
+          },
+          {
+            "id": "diag",
+            "label": "Diagonal Slash",
+            "defaultValue": 0,
+            "defaultWeight": -2
+          }
+        ],
+        "bias": 0,
+        "threshold": 3,
+        "targetActivated": true,
+        "minWeightChanged": true,
+        "questionPrompt": "With Top Closed Loop = 1 and Vertical Left Stem = 1, why did raising one of their weights from +1 to +2 activate the output?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "Because the weighted sum rose from 2 to 3, meeting the activation threshold (3 ≥ 3)."
+          },
+          {
+            "id": "b",
+            "text": "Because Diagonal Slash was 0 and 0 × (−2) equaled +5."
+          },
+          {
+            "id": "c",
+            "text": "Because weights do not affect the sum."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Slide 'Weight for Top Closed Loop' or 'Weight for Vertical Left Stem' up from +1 to +2 (making sum ≥ 3), then select Option A.",
+      "hintLadder": {
+        "recall": "Currently (1×1) + (1×1) + (0×−2) = 2, which is below threshold 3.",
+        "highlight": "Increase Top Closed Loop weight to +2 -> (1×2) + (1×1) = 3 ≥ 3 -> ACTIVATED.",
+        "workedExample": "Set Top Closed Loop weight slider to +2, confirm 'ACTIVATED' appears, then select Option A.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Human Neural Network\" should you check first?"
+      }
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "choice",
+      "prompt": "Independent Calculation Challenge: A hidden node receives x1=1 (w1=+2), x2=1 (w2=+1), x3=1 (w3=−2), bias = 0, and threshold = 2. Does it activate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "NO — Σ(x·w) = 2 + 1 − 2 = 1, and 1 < 2 so it stays OFF."
+        },
+        {
+          "id": "b",
+          "text": "YES — Σ(x·w) = 5 ≥ 2."
+        },
+        {
+          "id": "c",
+          "text": "YES — because x1 and x2 are both 1."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Compute (1×2) + (1×1) + (1×−2) carefully and compare with threshold 2.",
+      "feedback": {
+        "correct": "Correct. 2 + 1 − 2 = 1, which falls below threshold 2.",
+        "incorrect": "Don't forget the negative term: 1 × (−2) = −2, so 2 + 1 − 2 = 1 < 2."
+      }
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "How is training a neural network similar to adjusting the weight sliders you just used; and why is it still just math rather than human thinking?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Training adjusts thousands of numeric weights so weighted sums match training labels more accurately.",
+        "Even with many layers, each artificial neuron is still multiplying and adding numbers; not conscious thought."
+      ],
+      "rubric": [
+        "Links training to tuning numeric weights",
+        "Clearly distinguishes math layers from human consciousness"
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Weight Calculation & Neural Layer Diagram Card (4 steps).",
+      "artifactKind": "neural-feature-report",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "nn-1",
+          "label": "Input Layer: numeric features (0 or 1) from pixel/edge checks",
+          "icon": "step"
+        },
+        {
+          "id": "nn-2",
+          "label": "Weights: positive weights vote FOR; negative weights vote AGAINST",
+          "icon": "sun"
+        },
+        {
+          "id": "nn-3",
+          "label": "Weighted Sum: compute Σ(x·w) + bias cleanly",
+          "icon": "check"
+        },
+        {
+          "id": "nn-4",
+          "label": "Threshold Decision: fire if score ≥ threshold (math, not mind)",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": false
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Human Neural Network",
+    "explanation": "Despite the name 'neural network', artificial neurons are NOT biological brain cells and have zero consciousness. Each artificial node simply multiplies input numbers by weights, adds them up with a bias, and fires 1 or 0 if the sum reaches a threshold.",
+    "everydayExample": "Step inside a simplified weighted-vote neural layer. Toggle input features (0 or 1), tune feature weights (−3 to +3), watch exact weighted sums Σ(x·w) + bias cross the decision threshold, and demystify what 'training weights' really means.",
+    "keyRule": "Correct. Positive weights push a node toward activating, while negative weights push against activating."
+  },
+  "workedExample": {
+    "title": "Worked Example: Human Neural Network",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Calculate weighted sums Σ(x·w) + b, compare against an activation threshold, and explain how adjusting numerical weights changes layer votes.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Positive weights push a node toward activating, while negative weights push against activating.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Multiply 1 × (−2) and see whether it pushes the sum up toward the threshold or down away from it.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+Antigravity_CT_AI_Design_Pack/node_modules/
+Antigravity_CT_AI_Design_Pack/test-results/
+Antigravity_CT_AI_Design_Pack/playwright-report/
+Antigravity_CT_AI_Design_Pack/blob-report/
+test-results/
+*.log

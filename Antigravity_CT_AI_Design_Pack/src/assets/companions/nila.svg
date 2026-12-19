@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Nila, the observant firefly: dark teal body, soft yellow glow, tiny magnifying lens -->
+  <circle cx="60" cy="60" r="54" fill="#E1F4F3" stroke="#006A70" stroke-width="3"/>
+  <!-- Soft lantern glow aura -->
+  <circle cx="38" cy="82" r="20" fill="#FDE68A" opacity="0.75"/>
+  <!-- Translucent wings -->
+  <ellipse cx="44" cy="48" rx="18" ry="10" transform="rotate(-28 44 48)" fill="#FFFFFF" fill-opacity="0.88" stroke="#006A70" stroke-width="2.5"/>
+  <ellipse cx="76" cy="48" rx="18" ry="10" transform="rotate(28 76 48)" fill="#FFFFFF" fill-opacity="0.88" stroke="#006A70" stroke-width="2.5"/>
+  <!-- Glowing tail lantern -->
+  <ellipse cx="44" cy="78" rx="16" ry="13" transform="rotate(-20 44 78)" fill="#FCD34D" stroke="#17253A" stroke-width="2.8"/>
+  <!-- Dark teal thorax & body -->
+  <ellipse cx="60" cy="66" rx="15" ry="18" transform="rotate(14 60 66)" fill="#0F4C5C" stroke="#17253A" stroke-width="3"/>
+  <!-- Head -->
+  <circle cx="68" cy="44" r="15" fill="#006A70" stroke="#17253A" stroke-width="3"/>
+  <!-- Antennae -->
+  <path d="M64 30 Q58 20 52 22 M74 30 Q80 20 86 22" stroke="#17253A" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="52" cy="22" r="3" fill="#FCD34D" stroke="#17253A" stroke-width="1.8"/>
+  <circle cx="86" cy="22" r="3" fill="#FCD34D" stroke="#17253A" stroke-width="1.8"/>
+  <!-- Eyes & smile -->
+  <circle cx="64" cy="43" r="3.2" fill="#17253A"/>
+  <circle cx="65" cy="42" r="1" fill="#FFFFFF"/>
+  <circle cx="75" cy="43" r="3.2" fill="#17253A"/>
+  <circle cx="76" cy="42" r="1" fill="#FFFFFF"/>
+  <path d="M66 50 Q70 53 74 50" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Tiny magnifying lens held out -->
+  <circle cx="88" cy="74" r="11" fill="#E7F0FF" stroke="#B45309" stroke-width="3"/>
+  <line x1="96" y1="82" x2="104" y2="90" stroke="#17253A" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,268 @@
+{
+  "missionId": "G5-U4-M2",
+  "lessonVersion": 1,
+  "title": "Real-World Bias Cases",
+  "scenario": "Just like missing green mangoes broke a fruit sorter, missing regional accents or children's speech patterns can make voice assistants fail for whole communities. Inspect fictional inclusion cases and choose responsible safeguards; without recording any voices.",
+  "objective": "Analyse fictional accent and language-inclusion data gaps in everyday AI tools and propose inclusive dataset coverage and human safeguards without collecting personal voice data.",
+  "companion": "Tara",
+  "connect": {
+    "story": "India and the world are rich with hundreds of languages, dialects, and regional accents. When a voice tool is trained mostly on one accent or adult voices, children and regional speakers experience frustrating errors; an inclusion gap that designers must fix responsibly.",
+    "priorLink": "Social Studies / Civics: linguistic diversity, accessibility, fairness, and informed consent.",
+    "predictionQuestion": "A fictional library voice kiosk understands one urban adult accent well, but frequently misunderstands children and regional-language speakers. What is the fairest engineering fix?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Expand consented, diverse accent & age test/training coverage AND provide touch/text controls plus a human librarian option."
+      },
+      {
+        "id": "p2",
+        "text": "Tell children and regional speakers they are speaking 'wrong' and cannot use the kiosk."
+      },
+      {
+        "id": "p3",
+        "text": "Secretly record students' voices in the hallway without permission."
+      }
+    ],
+    "predictionNote": "Responsible design. Inclusion means improving consented dataset diversity AND always offering accessible non-voice alternatives and human help."
+  },
+  "offline": {
+    "summary": "Hold a respectful classroom discussion about regional language and accent diversity in apps/kiosks (using fictional scenarios only; NEVER recording student voices) and draft 3 fairness safeguards.",
+    "safetyNote": "Do NOT record student voices or use live microphones; discuss fictional case cards respectfully.",
+    "checklist": [
+      "Identify who might be left out when a voice tool is trained on a narrow group of speakers.",
+      "Propose 2 inclusive fixes (consented diverse data + accessible touch/keyboard fallback).",
+      "Explain why consent and privacy must be respected whenever human data is collected."
+    ],
+    "recordingPrompt": "Write one inclusion safeguard your class agreed on:",
+    "observationChips": [
+      "Voice tools must be tested across diverse regional accents and children's voices with consent.",
+      "Always provide a touch/button/text option so nobody is excluded when speech recognition fails.",
+      "Never collect student voice recordings secretly; consent and privacy come first."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Fictional voice-inclusion scenario cards (printed or projected)"
+    ],
+    "offlineInstructions": [
+      "Keep discussion strictly on fictional systems and general inclusion principles; never put individual students' accents on the spot or record student audio."
+    ],
+    "expectedSolutions": [
+      "q1: 'Testing across diverse user groups and providing accessible alternatives + human fallback'.",
+      "q2 (3 Fictional Voice/Inclusion Ethics Cases): Case 1 -> Consented diverse regional accent coverage + keyboard/touch alternative; Case 2 -> Do not auto-grade reading aloud with an unverified speech tool; keep human teacher assessment; Case 3 -> Reject secret voice recording; require explicit adult/guardian consent and privacy rules."
+    ],
+    "misconceptions": [
+      "Thinking that fixing data bias justifies collecting private user data without consent."
+    ],
+    "differentiation": [
+      "Support: Check each option against two questions: 'Does this include everyone fairly?' and 'Does this respect privacy and consent?'",
+      "Extension: Draft a 3-item Inclusion Checklist for a fictional school bus announcement display."
+    ],
+    "review": "Teacher Review Required: review learner's ethical reasoning and safeguard worksheet for age-appropriate nuance and respect.",
+    "noDeviceOption": "Complete the 3 fictional inclusion case cards in small groups and write safeguards on paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "What two principles must work TOGETHER when fixing a regional-accent data gap in a fictional voice assistant?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Inclusive representation (covering diverse speakers) AND strict consent/privacy (never recording people without permission)."
+        },
+        {
+          "id": "b",
+          "text": "Secretly recording everyone without telling them."
+        },
+        {
+          "id": "c",
+          "text": "Removing all languages except one."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fair AI protects BOTH inclusion and privacy; never trade away consent to collect data.",
+      "feedback": {
+        "correct": "Balanced ethical reasoning. Both inclusive coverage and informed consent are essential.",
+        "incorrect": "You never fix a bias problem by violating privacy or excluding speakers."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "ethics",
+      "prompt": "Evaluate all three fictional AI voice-inclusion cases below and choose the strongest ethical safeguard for each.",
+      "config": {
+        "disclaimer": "Fictional classroom case studies only; zero audio or voice recording is used in CT Quest. Focus on representation, accessibility, consent, and human review.",
+        "scenarios": [
+          {
+            "id": "sc1",
+            "title": "Fictional Library Search Kiosk",
+            "description": "A fictional school library kiosk understands 92% of commands from one regional accent but only 55% from students speaking with other local accents or softer voices.",
+            "options": [
+              {
+                "id": "a",
+                "text": "Report the per-accent gap honestly, add consented multi-accent test coverage, AND add a large touchscreen/keyboard search mode."
+              },
+              {
+                "id": "b",
+                "text": "Publish only the 92% score and hide the 55% score."
+              },
+              {
+                "id": "c",
+                "text": "Tell students with lower recognition scores not to use the library."
+              }
+            ],
+            "expectedOptionId": "a",
+            "explanation": "Fair design reports subgroup gaps transparently, improves consented coverage, and provides accessible non-voice controls."
+          },
+          {
+            "id": "sc2",
+            "title": "Fictional Automated Reading-Aloud Grader",
+            "description": "A fictional company offers an app that automatically assigns reading grades using an adult-trained speech model without a teacher checking the scores.",
+            "options": [
+              {
+                "id": "a",
+                "text": "Reject fully automated grading; children's voices differ from adults, so human teachers must review reading assessments."
+              },
+              {
+                "id": "b",
+                "text": "Trust the automated grade 100% because computers are always fair."
+              },
+              {
+                "id": "c",
+                "text": "Lower grades automatically whenever background classroom noise occurs."
+              }
+            ],
+            "expectedOptionId": "a",
+            "explanation": "High-stakes decisions affecting learners require human teacher oversight, especially when speech models underperform on children's voices."
+          },
+          {
+            "id": "sc3",
+            "title": "Fictional Voice Data Collection Proposal",
+            "description": "To gather more regional-accent examples for a fictional bus-route assistant, someone proposes silently turning on classroom microphones without telling students or parents.",
+            "options": [
+              {
+                "id": "a",
+                "text": "Say NO; use only voluntary, openly consented adult/approved contributor samples with clear privacy notices, never secret recording."
+              },
+              {
+                "id": "b",
+                "text": "Allow secret recording as long as it improves accuracy."
+              },
+              {
+                "id": "c",
+                "text": "Upload children's voice recordings to a public website."
+              }
+            ],
+            "expectedOptionId": "a",
+            "explanation": "Privacy and informed consent are non-negotiable; improving accuracy never justifies secret recording."
+          }
+        ],
+        "feedback": {
+          "correct": "All 3 ethical inclusion cases verified. Fair AI combines inclusive consented data, accessible alternatives, and human oversight."
+        }
+      },
+      "hint": "Look for the option in each case that protects inclusion, informed consent, accessibility, and human oversight."
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Why should public AI tools (like a fictional library or transit kiosk) always offer a non-voice alternative and a human help option?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Even an improved voice model can struggle with accents, soft voices, or noise; so buttons/text and human help ensure everyone is included.",
+        "Consent and privacy must always be protected when gathering diverse training examples."
+      ],
+      "rubric": [
+        "Connects subgroup accuracy gaps to accessible fallbacks",
+        "Includes consent or human-in-the-loop safeguard"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Inclusive AI & Safeguard Worksheet Card (4 steps).",
+      "artifactKind": "model-audit-board",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "eth-1",
+          "label": "Test across diverse accents, ages, and noisy rooms",
+          "icon": "check"
+        },
+        {
+          "id": "eth-2",
+          "label": "Collect only openly consented, privacy-safe samples",
+          "icon": "step"
+        },
+        {
+          "id": "eth-3",
+          "label": "Provide accessible touch/text fallback controls",
+          "icon": "sun"
+        },
+        {
+          "id": "eth-4",
+          "label": "Keep human teachers/staff in charge of important decisions",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Real-World Bias Cases",
+    "explanation": "India and the world are rich with hundreds of languages, dialects, and regional accents. When a voice tool is trained mostly on one accent or adult voices, children and regional speakers experience frustrating errors; an inclusion gap that designers must fix responsibly.",
+    "everydayExample": "Just like missing green mangoes broke a fruit sorter, missing regional accents or children's speech patterns can make voice assistants fail for whole communities. Inspect fictional inclusion cases and choose responsible safeguards; without recording any voices.",
+    "keyRule": "Responsible design. Inclusion means improving consented dataset diversity AND always offering accessible non-voice alternatives and human help."
+  },
+  "workedExample": {
+    "title": "Worked Example: Real-World Bias Cases",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Analyse fictional accent and language-inclusion data gaps in everyday AI tools and propose inclusive dataset coverage and human safeguards without collecting personal voice data.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Responsible design. Inclusion means improving consented dataset diversity AND always offering accessible non-voice alternatives and human help.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Fair AI protects BOTH inclusion and privacy; never trade away consent to collect data.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

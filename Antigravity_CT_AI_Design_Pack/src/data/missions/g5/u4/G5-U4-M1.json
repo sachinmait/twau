@@ -1,0 +1,226 @@
+{
+  "missionId": "G5-U4-M1",
+  "lessonVersion": 1,
+  "title": "Biased Classifier",
+  "scenario": "A fruit-sorting classifier was trained ONLY on bright yellow mangoes and bright red apples; leaving out green raw mangoes and shaded apples completely. Run our live local kNN model to expose how skewed training data causes subgroup errors.",
+  "objective": "Train a real browser-local kNN classifier on a deliberately skewed fruit dataset and measure per-subgroup error rates on an independent locked benchmark.",
+  "companion": "Tara",
+  "connect": {
+    "story": "In machine learning, 'bias' does NOT mean a computer has personal feelings or prejudice; it means systematic errors caused when training data leaves out or underrepresents certain groups or varieties.",
+    "priorLink": "Social Studies / Civics: fairness, representation, and why missing voices or examples skew outcomes.",
+    "predictionQuestion": "If a Mango vs. Apple dataset contains ONLY yellow ripe mangoes (zero green raw mangoes), how will the model behave when it sees a green raw mango?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "It is likely to misclassify or struggle on green raw mangoes because that subgroup has zero nearby training examples."
+      },
+      {
+        "id": "p2",
+        "text": "It will automatically invent green mangoes from thin air."
+      },
+      {
+        "id": "p3",
+        "text": "Green raw mangoes do not exist in fruit markets."
+      }
+    ],
+    "predictionNote": "Exactly right. Models can only generalise reliably to varieties represented in their training data."
+  },
+  "offline": {
+    "summary": "Sort a deliberately skewed deck of fruit picture cards (8 yellow mangoes, 8 red apples, 0 green mangoes) in pairs, then test your rule on hidden green-mango test cards and tally errors by subgroup.",
+    "safetyNote": "Use fruit/object cards only; never classify or stereotype classmates.",
+    "checklist": [
+      "Count how many training cards belong to each subgroup (Yellow Mango, Green Mango, Red Apple, Shaded Apple).",
+      "Write down why overall accuracy hides subgroup failure when a subgroup is missing.",
+      "Propose which missing varieties must be added before real-world use."
+    ],
+    "recordingPrompt": "Record which subgroup had the highest error rate in your skewed card test:",
+    "observationChips": [
+      "Green Raw Mangoes had 0 training examples and suffered high errors on the benchmark.",
+      "Overall accuracy looked okay at first glance, but the per-subgroup table exposed the gap.",
+      "Data bias came from skewed sampling; not from the computer having opinions."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Skewed vs balanced fruit picture cards (yellow mango, green raw mango, red apple, shaded apple)"
+    ],
+    "offlineInstructions": [
+      "Emphasise the crucial conceptual distinction: algorithmic bias here is a measurable data-representation error, NOT human malice or AI consciousness."
+    ],
+    "expectedSolutions": [
+      "q1: 'Skewed training data omits underrepresented subgroups, causing disproportionately high error rates for those subgroups'.",
+      "q2 (Fairness Lab; Observe Bias): Run 'Train & Evaluate on Locked Benchmark (8 items)' on the 6-item skewed baseline, inspect the subgroup error table showing errors on underrepresented green-mango / shaded subgroups, and select Option A."
+    ],
+    "misconceptions": [
+      "Thinking an AI model is 'biased on purpose' or has feelings rather than inheriting sampling gaps from its training set.",
+      "Looking only at overall accuracy without checking per-subgroup error rates."
+    ],
+    "differentiation": [
+      "Support: Look for highlighted rows in the Subgroup Accuracy & Error Rate table where Error Rate > 0%.",
+      "Extension: Compute the accuracy gap (highest subgroup accuracy minus lowest subgroup accuracy)."
+    ],
+    "review": "Teacher Review Required: verify learner correctly identifies the underrepresented subgroup and explains sampling bias in their reflection.",
+    "noDeviceOption": "Complete the subgroup count table and error-rate calculation by hand using the printed fruit card deck."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why is checking per-subgroup error rates essential when auditing a classifier?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because a model can score well on common groups while failing severely on underrepresented groups."
+        },
+        {
+          "id": "b",
+          "text": "Because subgroup tables replace the need for any test set."
+        },
+        {
+          "id": "c",
+          "text": "Because every subgroup always gets the exact same accuracy."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think: if Yellow Mangoes score 100% and Green Raw Mangoes score 0%, what does the overall average hide?",
+      "feedback": {
+        "correct": "Correct. Disaggregated subgroup metrics expose hidden unfairness that a single average conceals.",
+        "incorrect": "One overall number can mask serious errors on an underrepresented subgroup."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "fairness-lab",
+      "prompt": "Run our real local kNN fruit classifier on the SKEWED baseline dataset (3 Yellow Mangoes, 3 Red Apples, 0 Green Mangoes, 0 Shaded Apples) and inspect the locked benchmark subgroup error table.",
+      "config": {
+        "mode": "observe-bias",
+        "defaultK": 3,
+        "goalAccuracyPercent": 85,
+        "disclaimer": "Live Browser-Local Fairness Experiment: Real 24×24 RGB pixel features + Euclidean kNN. Notice how omitting Green Raw Mangoes and Shaded Apples creates measurable subgroup errors on the locked 8-item benchmark.",
+        "questionPrompt": "Look at the per-subgroup table for the 6-item skewed baseline. What caused the errors on underrepresented subgroups?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "The skewed training set had ZERO green raw mango examples (and zero shaded apples), so those test fruits fell closer to wrong-class neighbours."
+          },
+          {
+            "id": "b",
+            "text": "The classifier decided it dislikes green mangoes."
+          },
+          {
+            "id": "c",
+            "text": "The locked benchmark test set had no apples in it."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Keep the 6 skewed baseline items checked, click 'Train & Evaluate on Locked Benchmark (8 items)', check the subgroup table, then select Option A.",
+      "hintLadder": {
+        "recall": "Click 'Train & Evaluate on Locked Benchmark (8 items)' with the default 6 skewed items.",
+        "highlight": "Inspect the 'green-mango' row in the Before vs Current table; it shows high error rate because 0 green mangoes were in training.",
+        "workedExample": "Run Benchmark with the 6 skewed items, read the subgroup table, and select Option A.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Biased Classifier\" should you check first?"
+      }
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Using numbers from your subgroup error table, explain how skewed training data produced unfair errors; and remember to state that the AI has no feelings of its own.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "With 0 green raw mangoes in training, the model missed green mangoes on the locked benchmark even though it got yellow mangoes right.",
+        "This error happened because of missing training data; not because the computer has opinions or feelings."
+      ],
+      "rubric": [
+        "Cites subgroup counts and observed benchmark error",
+        "Explains data representation gap without anthropomorphizing AI"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Skewed Dataset & Subgroup Error Audit Card (4 steps).",
+      "artifactKind": "model-audit-board",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "fb1-1",
+          "label": "Training audit: 3 yellow mangoes, 3 red apples, 0 green mangoes",
+          "icon": "step"
+        },
+        {
+          "id": "fb1-2",
+          "label": "Locked benchmark: tested all 4 fruit subgroups separately",
+          "icon": "check"
+        },
+        {
+          "id": "fb1-3",
+          "label": "Bias exposed: underrepresented green-mango error rate spiked",
+          "icon": "sun"
+        },
+        {
+          "id": "fb1-4",
+          "label": "Root cause: sampling gap in training data (not AI feelings)",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Biased Classifier",
+    "explanation": "In machine learning, 'bias' does NOT mean a computer has personal feelings or prejudice; it means systematic errors caused when training data leaves out or underrepresents certain groups or varieties.",
+    "everydayExample": "A fruit-sorting classifier was trained ONLY on bright yellow mangoes and bright red apples; leaving out green raw mangoes and shaded apples completely. Run our live local kNN model to expose how skewed training data causes subgroup errors.",
+    "keyRule": "Exactly right. Models can only generalise reliably to varieties represented in their training data."
+  },
+  "workedExample": {
+    "title": "Worked Example: Biased Classifier",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Train a real browser-local kNN classifier on a deliberately skewed fruit dataset and measure per-subgroup error rates on an independent locked benchmark.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Exactly right. Models can only generalise reliably to varieties represented in their training data.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think: if Yellow Mangoes score 100% and Green Raw Mangoes score 0%, what does the overall average hide?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "missionId": "G3-U1-M3",
+  "lessonVersion": 1,
+  "title": "Grid Navigation",
+  "scenario": "Kiko needs to walk across the school garden stepping stones to reach the flower bed without bumping into the muddy boulder.",
+  "objective": "Write and trace an arrow-step program across a coordinate grid, spotting and fixing obstacle collisions.",
+  "companion": "Kiko",
+  "connect": {
+    "story": "Computers follow directional commands literally; one tile at a time. On our garden map, columns (x) count to the right and rows (y) count downward.",
+    "priorLink": "Math & Spatial Sense: directions (up, down, left, right) and grid coordinates.",
+    "predictionQuestion": "Look at a small grid where Start is at (0, 0) and a rock sits at (1, 0). What happens if your very first arrow is Right?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "The robot bumps straight into the rock at (1, 0) and must stop."
+      },
+      {
+        "id": "p2",
+        "text": "The robot automatically jumps over the rock without being told."
+      },
+      {
+        "id": "p3",
+        "text": "The rock moves out of the way."
+      }
+    ],
+    "predictionNote": "Exactly. Machines do not guess around obstacles unless our instructions steer around them."
+  },
+  "offline": {
+    "summary": "Build a taped or chalk floor grid in a clear classroom area and guide a partner acting as a 'robot' (with eyes open for safety!) using spoken or paper arrow cards.",
+    "safetyNote": "Keep the floor clear of bags and chairs. Have the partner keep their eyes open (or use a teacher-supervised clear area) so nobody trips.",
+    "checklist": [
+      "Mark a 3×3 or 4×3 grid on the floor or a large sheet of paper, with 1–2 obstacle squares.",
+      "Lay down a full sequence of paper arrow cards BEFORE the 'partner robot' moves.",
+      "Step through one card at a time; if a card points into an obstacle, stop and debug the cards."
+    ],
+    "recordingPrompt": "Record one lesson from your floor-grid or tabletop partner activity:",
+    "observationChips": [
+      "Stepping one arrow at a time made it easy to spot which move hit the obstacle.",
+      "More than one safe path reached the goal.",
+      "Going Down first avoided the obstacle at (1, 0)."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Masking tape or chalk for floor grid (or A3 paper grid)",
+      "Paper arrow cards (Up/Down/Left/Right)",
+      "Object token for obstacle"
+    ],
+    "offlineInstructions": [
+      "Set up a safe eyes-open partner-robot grid (avoid unsupervised blindfolds).",
+      "Have the 'programmer' lay out all arrow cards first, then the 'robot' executes strictly one step per card.",
+      "Ask pairs to identify the exact step number where an error occurs and repair only that part."
+    ],
+    "expectedSolutions": [
+      "q1: 'Down moves from (0,0) to (0,1)' (y increases downward on this grid).",
+      "q2 (3×2 garden): Start (0,0), Obstacle (1,0), Goal (2,1). Going Right hits obstacle (1,0). Valid shortest path: Down → Right → Right.",
+      "q3 (4×3 watering route): Start (0,0), Obstacles (1,0), (1,1), (3,0), Goal (3,1). Example legal path: Down → Down → Right → Right → Up → Right (other collision-free paths are also accepted)."
+    ],
+    "misconceptions": [
+      "Confusing screen/grid coordinates where row y increases downward with standard math graphs; always read the row/column labels aloud."
+    ],
+    "differentiation": [
+      "Support: Use the 'Step 1 Move' button after each arrow to see the coordinate trace immediately.",
+      "Extension: Try to reach the goal in the fewest steps possible, then test the Replay Variant maze."
+    ],
+    "review": "Check that learner uses the step trace to diagnose collisions and produces a legal collision-free path.",
+    "noDeviceOption": "Run the exact 3×2 and 4×3 puzzles on squared notebook paper using a coin as Kiko."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "On our garden grid, x counts right and y counts downward. If Kiko starts at (0, 0) and moves Down once, where is Kiko?",
+      "options": [
+        {
+          "id": "a",
+          "text": "(0, 1) — same column, one row down"
+        },
+        {
+          "id": "b",
+          "text": "(1, 0) — one column right, same row"
+        },
+        {
+          "id": "c",
+          "text": "(2, 2) — the bottom corner"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Moving Down changes the row (y) by +1 while keeping column (x) at 0.",
+      "hintLadder": {
+        "recall": "Column (x) moves left/right; Row (y) moves up/down.",
+        "highlight": "Look for the coordinate where x stays 0 and y becomes 1.",
+        "workedExample": "From (0, 0), one step Down lands on (0, 1).",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Grid Navigation\" should you check first?"
+      },
+      "feedback": {
+        "correct": "Correct. Down moves Kiko from (0, 0) to (0, 1).",
+        "incorrect": "Check the axes: column x stays 0 when moving Down, while row y goes from 0 to 1."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "grid",
+      "prompt": "Guided garden grid: move Kiko from Start (0, 0) to the Flower Goal (2, 1). Avoid the rock at (1, 0). Try pressing Step or Run.",
+      "grid": {
+        "width": 3,
+        "height": 2,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "goal": {
+          "x": 2,
+          "y": 1
+        },
+        "obstacles": [
+          {
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "maxSteps": 8,
+        "startLabel": "Start",
+        "goalLabel": "Flower",
+        "obstacleLabel": "garden rock"
+      },
+      "workedCommands": [
+        "down",
+        "right",
+        "right"
+      ],
+      "hint": "Going Right first hits the rock at (1, 0). Try going Down first.",
+      "hintLadder": {
+        "recall": "Look at the open tile directly below Start (0, 0).",
+        "highlight": "Move Down to (0, 1), then head Right twice toward (2, 1).",
+        "workedExample": "Worked program: Down → Right → Right.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Grid Navigation\" should you check first?"
+      }
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "grid",
+      "prompt": "Independent challenge: steer Kiko across the larger 4×3 school garden from (0, 0) to the Watering Can at (3, 1), avoiding all three rocks.",
+      "grid": {
+        "width": 4,
+        "height": 3,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "goal": {
+          "x": 3,
+          "y": 1
+        },
+        "obstacles": [
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 0
+          }
+        ],
+        "maxSteps": 12,
+        "startLabel": "Start",
+        "goalLabel": "Can",
+        "obstacleLabel": "garden rock"
+      },
+      "workedCommands": [
+        "down",
+        "down",
+        "right",
+        "right",
+        "up",
+        "right"
+      ],
+      "hint": "Column 1 is blocked on rows 0 and 1; go all the way to the bottom row (y = 2) to pass underneath.",
+      "hintLadder": {
+        "recall": "Trace which tiles in Column 1 are open: only (1, 2) is open.",
+        "highlight": "Go Down twice to (0, 2), then move Right across row 2 before stepping Up to row 1.",
+        "workedExample": "One legal path: Down → Down → Right → Right → Up → Right.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Grid Navigation\" should you check first?"
+      },
+      "replayVariant": {
+        "label": "Replay Variant: Butterfly Pond Path",
+        "prompt": "New challenge variant: guide Kiko around the garden ponds from (0, 2) to the Flower Bed at (3, 0).",
+        "grid": {
+          "width": 4,
+          "height": 3,
+          "start": {
+            "x": 0,
+            "y": 2
+          },
+          "goal": {
+            "x": 3,
+            "y": 0
+          },
+          "obstacles": [
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 1,
+              "y": 1
+            },
+            {
+              "x": 2,
+              "y": 1
+            }
+          ],
+          "maxSteps": 12,
+          "startLabel": "Start",
+          "goalLabel": "Flower",
+          "obstacleLabel": "garden pond"
+        },
+        "workedCommands": [
+          "up",
+          "up",
+          "right",
+          "right",
+          "right"
+        ],
+        "hint": "Move Up along Column 0 to the top row (y = 0), then head straight Correct.",
+        "hintLadder": {
+          "recall": "Check which row has a clear horizontal path all the way across.",
+          "highlight": "Row 0 is completely open from (0, 0) to (3, 0).",
+          "workedExample": "Worked path: Up → Up → Right → Right → Right."
+        }
+      }
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "How did stepping through your arrow commands one by one help you check or debug your path?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Stepping one arrow at a time showed me the exact coordinate where Kiko bumped the rock.",
+        "Checking the grid trace helped me change just one wrong direction instead of starting over.",
+        "Going around the rocks took extra steps, and the trace proved every tile was safe."
+      ],
+      "rubric": [
+        "Describes using step-by-step tracing or coordinates",
+        "Explains how a collision or bug was spotted or avoided"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Garden Path Card showing the ordered moves Kiko used to reach the goal safely.",
+      "artifactKind": "grid-trace-card",
+      "minSteps": 3,
+      "maxSteps": 6,
+      "suggestedSteps": [
+        {
+          "id": "g-start",
+          "label": "Start at (0, 0)",
+          "icon": "step"
+        },
+        {
+          "id": "g-down",
+          "label": "Move Down to avoid rock",
+          "icon": "step"
+        },
+        {
+          "id": "g-right1",
+          "label": "Move Right along row 1",
+          "icon": "step"
+        },
+        {
+          "id": "g-right2",
+          "label": "Move Right to Flower (2, 1)",
+          "icon": "flower"
+        },
+        {
+          "id": "g-up",
+          "label": "Move Up toward goal",
+          "icon": "step"
+        },
+        {
+          "id": "g-check",
+          "label": "Verify zero rock collisions",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Using exact directions and debugging a path",
+    "explanation": "A grid robot only follows the exact arrows you give it: Up, Down, Left or Right. If a path hits an obstacle or misses the goal, debugging means tracing one step at a time to fix the exact wrong arrow.",
+    "everydayExample": "Walking from your classroom door to the drinking-water tap along floor tiles requires turning before a pillar, not walking straight into it.",
+    "keyRule": "Trace the row and column after each single arrow to spot bugs early."
+  },
+  "workedExample": {
+    "title": "Worked Example: Reaching a Water Tap Around One Stone",
+    "summary": "Watch how Binni traces each tile coordinate step by step.",
+    "steps": [
+      {
+        "label": "1. Check the starting square (Row 0, Col 0)",
+        "detail": "Look at the square immediately to the right: a stone blocks (0, 1).",
+        "whyItWorks": "Checking the next square prevents a collision before moving."
+      },
+      {
+        "label": "2. Move Down first to (1, 0)",
+        "detail": "Stepping Down avoids the stone cleanly.",
+        "whyItWorks": "An unobstructed square keeps the path legal."
+      },
+      {
+        "label": "3. Move Right twice to (1, 1) and (1, 2)",
+        "detail": "Trace each coordinate in the table to confirm arrival at the target.",
+        "whyItWorks": "Matching the final coordinate to the goal proves the sequence works."
+      }
+    ]
+  }
+}

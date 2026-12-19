@@ -1,0 +1,281 @@
+{
+  "missionId": "G3-U4-M1",
+  "lessonVersion": 1,
+  "title": "Private vs. Public",
+  "scenario": "Nila is helping fictional explorer 'Riya' decide which details are safe to share in a classroom story and which private details must stay protected.",
+  "objective": "Sort fictional private vs. safe-to-share details and identify a trusted adult to ask when unsure.",
+  "companion": "Nila",
+  "connect": {
+    "story": "Just like locking our front door keeps our home safe, keeping private information; such as home address, phone numbers, and passwords; private keeps us safe online and offline.",
+    "priorLink": "TWAU / Value Education: community safety and personal boundaries.",
+    "predictionQuestion": "Which of these fictional items should NEVER be shared on a public poster or website?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "A home street address and a family password"
+      },
+      {
+        "id": "p2",
+        "text": "A favourite fruit like mango"
+      },
+      {
+        "id": "p3",
+        "text": "A favourite colour like green"
+      }
+    ],
+    "predictionNote": "Correct. Home addresses, phone numbers, passwords, and school bus schedules stay private."
+  },
+  "offline": {
+    "summary": "Roleplay safe-sharing scenarios with a partner using ONLY imaginary characters (never real student names, phone numbers, or addresses).",
+    "safetyNote": "Never write or say real home addresses, phone numbers, or family passwords in class activities.",
+    "checklist": [
+      "Read 4 imaginary scenario cards aloud with a partner.",
+      "Sort each fictional card into 'Keep Private' or 'Safe to Share'.",
+      "Practice saying: 'I am not sure; let me ask my teacher or parent first.'"
+    ],
+    "recordingPrompt": "Record one safe-sharing rule you practiced offline:",
+    "observationChips": [
+      "Home addresses, passwords, and phone numbers always stay private.",
+      "Favourite books or hobbies are usually safe to share in class.",
+      "When unsure, stop and ask a parent or teacher."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Fictional sharing scenario cards",
+      "Two desk labels: Keep Private / Safe to Share"
+    ],
+    "offlineInstructions": [
+      "Use strictly fictional characters so no child shares real personal information.",
+      "Reinforce asking a trusted adult whenever a prompt asks for personal data."
+    ],
+    "expectedSolutions": [
+      "q1: 'Stop and ask a parent or teacher first'.",
+      "q2 (Sort): Keep Private = Fictional home address, Family password, School pickup schedule; Safe to Share = Favourite fruit (mango), Favourite insect (butterfly), Fictional explorer nickname.",
+      "q3 (Tricky cases): Keep Private = Parent's phone number, Photo of school ID badge; Safe to Share = Drawing of a garden plant."
+    ],
+    "misconceptions": [
+      "Thinking a photo of a school ID card is harmless; ID badges often reveal full name, school, and address."
+    ],
+    "differentiation": [
+      "Support: Use colour+icon badges alongside Private/Safe labels.",
+      "Extension: Discuss why CT Quest itself uses anonymous nicknames like 'Explorer 1'."
+    ],
+    "review": "Teacher Review Required: verify learner understands privacy rules without disclosing any personal details.",
+    "noDeviceOption": "Sort printed fictional cards and complete the safe-sharing checklist on paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "If a website or stranger asks for your home address or phone number, what is the safest step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do not share it—stop and ask a parent or teacher."
+        },
+        {
+          "id": "b",
+          "text": "Type it quickly to win a prize."
+        },
+        {
+          "id": "c",
+          "text": "Share your friend's address instead."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Personal contact details belong only with trusted adults.",
+      "feedback": {
+        "correct": "Safe choice. Never share your own or a friend's private details; ask a trusted adult.",
+        "incorrect": "Private details (yours or a friend's) should never be shared with strangers or unknown websites."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "privacy",
+      "prompt": "Sort these fictional explorer cards into Keep Private vs. Safe to Share.",
+      "config": {
+        "mode": "classify",
+        "categories": [
+          {
+            "id": "private",
+            "label": "Keep Private"
+          },
+          {
+            "id": "safe",
+            "label": "Safe to Share"
+          }
+        ],
+        "cards": [
+          {
+            "id": "addr",
+            "text": "Fictional home address: 14 Banyan Lane",
+            "expectedCategory": "private",
+            "explanation": "Home addresses tell strangers where a family lives, so keep them private."
+          },
+          {
+            "id": "pass",
+            "text": "Fictional tablet password: Mango#2026",
+            "expectedCategory": "private",
+            "explanation": "Passwords protect accounts and must never be shared."
+          },
+          {
+            "id": "fruit",
+            "text": "Favourite fruit: ripe mango",
+            "expectedCategory": "safe",
+            "explanation": "Sharing a favourite fruit does not identify where you live."
+          },
+          {
+            "id": "nick",
+            "text": "Anonymous app nickname: Explorer 1",
+            "expectedCategory": "safe",
+            "explanation": "Made-up nicknames protect your real identity."
+          }
+        ]
+      },
+      "hint": "Ask: could someone use this card to find your home or open an account?"
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "privacy",
+      "prompt": "Independent challenge: decide on 3 trickier fictional sharing cards.",
+      "config": {
+        "mode": "classify",
+        "categories": [
+          {
+            "id": "private",
+            "label": "Keep Private"
+          },
+          {
+            "id": "safe",
+            "label": "Safe to Share"
+          }
+        ],
+        "cards": [
+          {
+            "id": "badge",
+            "text": "Photo of a fictional student's School ID badge",
+            "expectedCategory": "private",
+            "explanation": "ID badges show full name, school, and sometimes phone numbers; keep them private."
+          },
+          {
+            "id": "phone",
+            "text": "Fictional parent's mobile phone number",
+            "expectedCategory": "private",
+            "explanation": "Phone numbers are private contact information."
+          },
+          {
+            "id": "art",
+            "text": "Drawing of a monsoon butterfly (with no personal info)",
+            "expectedCategory": "safe",
+            "explanation": "Original nature art with no personal details is safe to display in class."
+          }
+        ]
+      },
+      "hint": "Watch out for photos of ID badges; they contain hidden private clues."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Name one trusted adult you would ask if you were unsure whether something is safe to share, and explain why private details matter.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "I would ask my teacher or parent because keeping addresses and passwords private protects my family.",
+        "I noticed a photo of a school ID card is private because it shows personal details."
+      ],
+      "rubric": [
+        "Identifies trusted adult role (parent/teacher, no private contact info)",
+        "Explains privacy reason"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Compose your 3–5 step Safe-Sharing Pocket Checklist.",
+      "artifactKind": "showcase-poster",
+      "minSteps": 3,
+      "maxSteps": 5,
+      "suggestedSteps": [
+        {
+          "id": "pr-1",
+          "label": "Keep addresses, phone numbers & passwords private",
+          "icon": "check"
+        },
+        {
+          "id": "pr-2",
+          "label": "Use an anonymous explorer nickname",
+          "icon": "step"
+        },
+        {
+          "id": "pr-3",
+          "label": "Check photos for school ID badges or house signs",
+          "icon": "check"
+        },
+        {
+          "id": "pr-4",
+          "label": "When unsure, stop and ask a teacher or parent",
+          "icon": "sun"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Private vs. Public",
+    "explanation": "Just like locking our front door keeps our home safe, keeping private information; such as home address, phone numbers, and passwords; private keeps us safe online and offline.",
+    "everydayExample": "Nila is helping fictional explorer 'Riya' decide which details are safe to share in a classroom story and which private details must stay protected.",
+    "keyRule": "Correct. Home addresses, phone numbers, passwords, and school bus schedules stay private."
+  },
+  "workedExample": {
+    "title": "Worked Example: Private vs. Public",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Sort fictional private vs. safe-to-share details and identify a trusted adult to ask when unsure.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Home addresses, phone numbers, passwords, and school bus schedules stay private.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Personal contact details belong only with trusted adults.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

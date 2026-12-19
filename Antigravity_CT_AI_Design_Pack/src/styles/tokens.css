@@ -1,0 +1,165 @@
+:root {
+  /* Neutral paper & ink */
+  --bg-canvas: #f7f5ee;
+  --bg-notebook: #efeae0;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #faf8f3;
+  --border-subtle: #d6cfc0;
+  --border-strong: #8d8575;
+  --ink-primary: #17253a;
+  --ink-secondary: #394b63;
+  --ink-muted: #4b5d75;
+
+  /* Grade world accents (all >= 4.5:1 on white, white >= 4.5:1 on primary) */
+  --g3-primary: #176b4d;
+  --g3-dark: #0f4e37;
+  --g3-pale: #e5f4e9;
+  --g3-border: #8ec9a7;
+
+  --g4-primary: #174ea6;
+  --g4-dark: #10397c;
+  --g4-pale: #e7f0ff;
+  --g4-border: #94b6f0;
+
+  --g5-primary: #66418a;
+  --g5-dark: #4b2d68;
+  --g5-pale: #f0e8f8;
+  --g5-border: #bfa3dc;
+
+  --g6-primary: #006a70;
+  --g6-dark: #004c51;
+  --g6-pale: #e1f4f3;
+  --g6-border: #84c8c4;
+
+  /* Active world defaults (Home warm forest-teal blend) */
+  --world-primary: #176b4d;
+  --world-dark: #0f4e37;
+  --world-pale: #e5f4e9;
+  --world-border: #8ec9a7;
+
+  /* Semantic feedback (always paired with icon + text) */
+  --status-ok: #11623b;
+  --status-ok-bg: #e6f6ec;
+  --status-warn: #9a3412;
+  --status-warn-bg: #fff1e8;
+  --status-info: #174ea6;
+  --status-info-bg: #e7f0ff;
+
+  /* Focus ring */
+  --focus-ring: #1d4ed8;
+
+  /* Typography — Fredoka rounded display for Home & Grades 3–4; Nunito Sans for Grades 5–6; Atkinson Hyperlegible body */
+  --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Fredoka', 'Nunito Sans', 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+
+  --font-scale: 1;
+  --text-body: calc(1.0625rem * var(--font-scale)); /* 17px default; G3 overrides to 20px */
+  --text-sm: calc(0.9375rem * var(--font-scale));   /* 15px */
+  --text-xs: calc(0.875rem * var(--font-scale));    /* 14px minimum */
+  --text-h1: clamp(1.625rem, 3.2vw, 2.35rem);
+  --text-h2: clamp(1.325rem, 2.3vw, 1.75rem);
+  --text-h3: clamp(1.125rem, 1.7vw, 1.35rem);
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Radii & elevation */
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 0 rgba(23, 37, 58, 0.08), 0 8px 20px rgba(23, 37, 58, 0.05);
+  --shadow-lift: 0 4px 0 rgba(23, 37, 58, 0.12), 0 12px 24px rgba(23, 37, 58, 0.09);
+
+  /* Touch targets */
+  --control-min: 48px;
+  --prose-max: 68ch;
+  --container-max: 1200px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-med: 240ms;
+}
+
+/* Grade-specific world theming & reading size */
+[data-grade='3'] {
+  --world-primary: var(--g3-primary);
+  --world-dark: var(--g3-dark);
+  --world-pale: var(--g3-pale);
+  --world-border: var(--g3-border);
+  --text-body: calc(1.25rem * var(--font-scale)); /* 20px for Grade 3 */
+}
+
+[data-grade='4'] {
+  --world-primary: var(--g4-primary);
+  --world-dark: var(--g4-dark);
+  --world-pale: var(--g4-pale);
+  --world-border: var(--g4-border);
+  --text-body: calc(1.125rem * var(--font-scale)); /* 18px for Grade 4 */
+}
+
+[data-grade='5'] {
+  --world-primary: var(--g5-primary);
+  --world-dark: var(--g5-dark);
+  --world-pale: var(--g5-pale);
+  --world-border: var(--g5-border);
+  --font-heading: 'Nunito Sans', 'Fredoka', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --text-body: calc(1.0625rem * var(--font-scale)); /* 17px for Grade 5 */
+}
+
+[data-grade='6'] {
+  --world-primary: var(--g6-primary);
+  --world-dark: var(--g6-dark);
+  --world-pale: var(--g6-pale);
+  --world-border: var(--g6-border);
+  --font-heading: 'Nunito Sans', 'Fredoka', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --text-body: calc(1.0625rem * var(--font-scale)); /* 17px for Grade 6 */
+}
+
+/* User accessibility preferences */
+[data-font-scale='large'] {
+  --font-scale: 1.15;
+}
+
+[data-font-scale='xlarge'] {
+  --font-scale: 1.3;
+}
+
+[data-contrast='high'] {
+  --bg-canvas: #ffffff;
+  --bg-notebook: #f3f4f6;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f8fafc;
+  --border-subtle: #17253a;
+  --border-strong: #0b1320;
+  --ink-primary: #0b1320;
+  --ink-secondary: #17253a;
+  --ink-muted: #1e293b;
+  --shadow-card: none;
+  --shadow-lift: none;
+}
+
+[data-reduced-motion='true'] *,
+[data-reduced-motion='true'] *::before,
+[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

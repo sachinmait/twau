@@ -1,0 +1,275 @@
+{
+  "missionId": "G3-U4-M4",
+  "lessonVersion": 1,
+  "title": "Tech and Nature Fair",
+  "scenario": "Grade 3 Showcase. Bring together your algorithms, decision tree, smart device design, and digital kindness checklist into one proud Tech & Nature Fair Board.",
+  "objective": "Synthesise Grade 3 artifacts (nature flowchart, decision tree, smart device IPO, and safe-sharing rule) into a clear showcase presentation.",
+  "companion": "Binni",
+  "connect": {
+    "story": "You have reached the final project of Grade 3. At our Tech & Nature Fair, explorers share what they built, explain how they tested it, and keep personal information off public posters.",
+    "priorLink": "Grade 3 Cumulative Showcase: Units 3.1–3.4 combined.",
+    "predictionQuestion": "Before displaying a showcase poster for visitors at school, what quick privacy check should you do?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Confirm it shows our project ideas and explorer nickname; with NO home addresses or phone numbers."
+      },
+      {
+        "id": "p2",
+        "text": "Write our home phone number in giant letters on the poster."
+      },
+      {
+        "id": "p3",
+        "text": "Skip explaining how our project works."
+      }
+    ],
+    "predictionNote": "Correct. Great showcase boards celebrate ideas and testing while keeping private details safe."
+  },
+  "offline": {
+    "summary": "Set up a tabletop classroom Tech & Nature Fair displaying your paper nature flowchart, waste sorter tree, and smart device drawing, and present for 2 minutes to classmates.",
+    "safetyNote": "Use first names only or team nicknames on classroom fair posters; give encouraging peer feedback.",
+    "checklist": [
+      "Arrange your favourite Grade 3 paper artifacts neatly on your fair table.",
+      "Practice explaining one bug you fixed or one sensor rule you designed.",
+      "Visit two classmates' boards and give one kind, specific compliment."
+    ],
+    "recordingPrompt": "Record one highlight from your classroom Tech & Nature Fair:",
+    "observationChips": [
+      "I explained how our decision tree handled the tricky waste edge case.",
+      "Visitors tested our 6-step nature flowchart with zero bugs.",
+      "We checked our poster to make sure zero private contact info was shown."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Collected Unit 3.1–3.4 student paper artifacts",
+      "Peer/teacher feedback checklist slips"
+    ],
+    "offlineInstructions": [
+      "Host an informal 30-minute gallery walk where learners present their projects in pairs.",
+      "Assess using the formative 4-tier rubric (concept accuracy, reasoning, clarity, responsible use)."
+    ],
+    "expectedSolutions": [
+      "q1: Matching each Grade 3 unit skill to its real project example.",
+      "q2 (IPO/Concept review): Algorithm = ordered steps; Decision Tree = Yes/No sorting; IPO = Input-Process-Output; Digital Safety = protect private info & remember machines lack feelings.",
+      "q3 (Poster privacy audit): Keep safe items on poster; remove private details."
+    ],
+    "misconceptions": [
+      "Treating the showcase as a competition; celebrate every learner's growth and reasoning."
+    ],
+    "differentiation": [
+      "Support: Present just one favourite artifact with 2 prompt cards.",
+      "Extension: Connect how Grade 3's skills lead into Grade 4 loops and binary codes."
+    ],
+    "review": "Teacher Review Required: verify Grade 3 showcase presentation and formative portfolio review.",
+    "noDeviceOption": "Present paper portfolio binder at classroom gallery walk."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "match",
+      "prompt": "Connect each Grade 3 unit big idea to the project you built.",
+      "pairs": [
+        {
+          "id": "u1",
+          "left": "Unit 3.1: Algorithms & Debugging",
+          "right": "Six-step Nature Flowchart with zero sequence bugs"
+        },
+        {
+          "id": "u2",
+          "left": "Unit 3.2: Attributes & Trees",
+          "right": "Smart Classroom Waste Sorter Yes/No tree"
+        },
+        {
+          "id": "u3",
+          "left": "Unit 3.3: Sensors & IPO",
+          "right": "Smart Plant Pot or School Bag Input-Process-Output design"
+        },
+        {
+          "id": "u4",
+          "left": "Unit 3.4: Digital Safety",
+          "right": "Private vs. Public & Non-Sentient Machine boundaries"
+        }
+      ],
+      "hint": "Match each unit topic on the left to the matching Grade 3 project on the right."
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "choice",
+      "prompt": "What is the best way to explain a Smart Plant Pot to visitors at the Tech & Nature Fair?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Show its Input sensor (moisture), its Rule (if dry, glow light), its Output (LED), and two test cases."
+        },
+        {
+          "id": "b",
+          "text": "Tell visitors the pot has magical human feelings."
+        },
+        {
+          "id": "c",
+          "text": "Only show the colour of the pot without explaining how it works."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Great inventors explain the Input, Process, Output, and testing clearly.",
+      "feedback": {
+        "correct": "Excellent. Explaining Input, Rule, Output, and test cases helps everyone understand your design.",
+        "incorrect": "Visitors learn best when you show the actual Input, Rule, Output, and how you tested it."
+      }
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "privacy",
+      "prompt": "Independent Fair Check: sort what belongs ON your public Tech & Nature Fair poster vs. what stays OFF.",
+      "config": {
+        "mode": "classify",
+        "categories": [
+          {
+            "id": "on",
+            "label": "Safe ON Showcase Poster"
+          },
+          {
+            "id": "off",
+            "label": "Keep OFF Public Poster"
+          }
+        ],
+        "cards": [
+          {
+            "id": "p1",
+            "text": "Your illustrated 6-step butterfly flowchart",
+            "expectedCategory": "on",
+            "explanation": "Original nature diagrams are wonderful to display."
+          },
+          {
+            "id": "p2",
+            "text": "A teammate's home street address",
+            "expectedCategory": "off",
+            "explanation": "Never put personal addresses on public display posters."
+          },
+          {
+            "id": "p3",
+            "text": "Your Smart Plant Pot IPO diagram & test cases",
+            "expectedCategory": "on",
+            "explanation": "Clear design diagrams show off your engineering thinking."
+          },
+          {
+            "id": "p4",
+            "text": "A parent's mobile number",
+            "expectedCategory": "off",
+            "explanation": "Personal contact numbers stay private."
+          }
+        ]
+      },
+      "hint": "Display projects and diagrams proudly; keep addresses and phone numbers off public posters."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Which Grade 3 project are you proudest of, and what is one thing you learned from testing or debugging it?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "I am proud of my Smart Waste Sorter because testing unseen cards helped us fix an edge case.",
+        "I am proud of my 6-step Nature Flowchart because debugging made every step clear and accurate."
+      ],
+      "rubric": [
+        "Names a Grade 3 project",
+        "Explains a learning takeaway from testing or debugging"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Unit 3.4 Capstone Artifact: Assemble your Tech & Nature Fair Showcase Poster (4–6 tiles).",
+      "artifactKind": "showcase-poster",
+      "minSteps": 4,
+      "maxSteps": 6,
+      "suggestedSteps": [
+        {
+          "id": "f-u1",
+          "label": "Unit 3.1: Bug-Free 6-Step Nature Flowchart",
+          "icon": "sprout"
+        },
+        {
+          "id": "f-u2",
+          "label": "Unit 3.2: Tested Waste Sorter Yes/No Tree",
+          "icon": "check"
+        },
+        {
+          "id": "f-u3",
+          "label": "Unit 3.3: Labelled Smart Plant Pot / Bag IPO",
+          "icon": "water"
+        },
+        {
+          "id": "f-u4",
+          "label": "Unit 3.4: Privacy & Machine Boundaries Pledge",
+          "icon": "sun"
+        },
+        {
+          "id": "f-peer",
+          "label": "Peer & Teacher Showcase Rubric Ready",
+          "icon": "flower"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Tech and Nature Fair",
+    "explanation": "You have reached the final project of Grade 3. At our Tech & Nature Fair, explorers share what they built, explain how they tested it, and keep personal information off public posters.",
+    "everydayExample": "Grade 3 Showcase. Bring together your algorithms, decision tree, smart device design, and digital kindness checklist into one proud Tech & Nature Fair Board.",
+    "keyRule": "Correct. Great showcase boards celebrate ideas and testing while keeping private details safe."
+  },
+  "workedExample": {
+    "title": "Worked Example: Tech and Nature Fair",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Synthesise Grade 3 artifacts (nature flowchart, decision tree, smart device IPO, and safe-sharing rule) into a clear showcase presentation.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Great showcase boards celebrate ideas and testing while keeping private details safe.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Match each unit topic on the left to the matching Grade 3 project on the right.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

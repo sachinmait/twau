@@ -1,0 +1,350 @@
+{
+  "missionId": "G3-U3-M3",
+  "lessonVersion": 1,
+  "title": "Visual Blocks",
+  "scenario": "Kiko wants a garden story character to hop and chime when tapped; and pause safely when it bumps a rock. Build your first event-driven visual block program.",
+  "objective": "Arrange event-trigger and action blocks in a safe visual interpreter and verify the computed execution trace.",
+  "companion": "Kiko",
+  "connect": {
+    "story": "An Event is something that happens; like a tap on a screen or bumping into a stone. Event blocks tell a program WHICH actions to run when that event occurs.",
+    "priorLink": "Unit 3.3 Bridge: connecting touch/bump sensors to visual code blocks (browser-native equivalent to ScratchJr).",
+    "predictionQuestion": "If you attach 'Hop' and 'Chime' under 'On Tap', when will the character hop?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Only when the Tap event happens."
+      },
+      {
+        "id": "p2",
+        "text": "When the Bump event happens instead."
+      },
+      {
+        "id": "p3",
+        "text": "Never—event blocks do nothing."
+      }
+    ],
+    "predictionNote": "Correct. Choosing the right Event Trigger makes sure actions run at the right moment."
+  },
+  "offline": {
+    "summary": "Arrange paper code cards ('On Tap', 'On Bump', 'Clap', 'Hop', 'Stop') on your desk and have a partner act out the exact block sequence when you tap the desk.",
+    "safetyNote": "Tap the desk gently; keep movement inside personal space.",
+    "checklist": [
+      "Place an Event card ('On Tap') on the left, then 2 Action cards to its right.",
+      "Have your partner wait still until you tap the desk, then act out each card in order.",
+      "Swap the Event card to 'On Bump' and test again."
+    ],
+    "recordingPrompt": "Note how your paper event-block program worked:",
+    "observationChips": [
+      "My partner stayed still until the exact Trigger event happened.",
+      "The action cards ran strictly from left to right.",
+      "Putting the wrong Event card stopped the tap from triggering."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Printed paper code cards (On Tap, On Bump, Hop, Chime, Stop, Glow)",
+      "Optional classroom ScratchJr as alternative"
+    ],
+    "offlineInstructions": [
+      "Explain that CT Quest's Visual Logic Blocks teach the same event-action logic as ScratchJr without requiring external downloads or accounts.",
+      "Have pairs test both matching and non-matching events."
+    ],
+    "expectedSolutions": [
+      "q1: 'An event triggers a set of actions when something happens (like a tap or bump)'.",
+      "q2 (Tap Event): Event = On Tap; Actions = Hop → Chime.",
+      "q3 (Bump Safety Event): Event = On Bump; Actions = Stop → Turn Around → Glow."
+    ],
+    "misconceptions": [
+      "Forgetting to select the matching Event trigger block so the action runs on the wrong input."
+    ],
+    "differentiation": [
+      "Support: Test a single action under On Tap first, then add the second action.",
+      "Extension: Try the Replay Variant for a garden greeting animation."
+    ],
+    "review": "Confirm learner reads the computed trace table for both matching and non-matching events.",
+    "noDeviceOption": "Act out both programs with paper code strips."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "What does an Event block like 'On Tap' do in a visual block program?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It waits for a trigger (like a tap) and then runs the attached actions in order."
+        },
+        {
+          "id": "b",
+          "text": "It deletes all other blocks."
+        },
+        {
+          "id": "c",
+          "text": "It makes the computer guess random steps."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think of 'On Tap' as a doorbell trigger.",
+      "feedback": {
+        "correct": "Correct. Event blocks start their attached actions whenever that trigger occurs.",
+        "incorrect": "Event blocks listen for a specific trigger like a tap or bump and run their steps in order."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "blocks",
+      "prompt": "Build an On Tap program so the garden friend runs: Hop → Chime when tapped (and stays still on Bump).",
+      "config": {
+        "mode": "event",
+        "availableEvents": [
+          {
+            "id": "on_tap",
+            "label": "When Character is Tapped (On Tap)"
+          },
+          {
+            "id": "on_bump",
+            "label": "When Bumping Obstacle (On Bump)"
+          }
+        ],
+        "availableActions": [
+          {
+            "id": "hop",
+            "label": "Hop"
+          },
+          {
+            "id": "chime",
+            "label": "Play Chime"
+          },
+          {
+            "id": "stop",
+            "label": "Stop Safely"
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "s1",
+            "label": "User taps character",
+            "event": "on_tap",
+            "conditions": {},
+            "expectedTrace": [
+              "hop",
+              "chime"
+            ]
+          },
+          {
+            "id": "s2",
+            "label": "Character bumps stone",
+            "event": "on_bump",
+            "conditions": {},
+            "expectedTrace": []
+          }
+        ]
+      },
+      "hint": "Choose 'On Tap' as the Event Trigger, then add '+ Hop' and '+ Play Chime'."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "blocks",
+      "prompt": "Independent challenge: build an On Bump safety rule so the robot runs: Stop Safely → Turn Around → Glow Light whenever it bumps a stone.",
+      "config": {
+        "mode": "event",
+        "availableEvents": [
+          {
+            "id": "on_tap",
+            "label": "When Character is Tapped (On Tap)"
+          },
+          {
+            "id": "on_bump",
+            "label": "When Bumping Obstacle (On Bump)"
+          }
+        ],
+        "availableActions": [
+          {
+            "id": "stop",
+            "label": "Stop Safely"
+          },
+          {
+            "id": "turn",
+            "label": "Turn Around"
+          },
+          {
+            "id": "glow",
+            "label": "Glow Light"
+          },
+          {
+            "id": "hop",
+            "label": "Hop"
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "s1",
+            "label": "Robot bumps stone",
+            "event": "on_bump",
+            "conditions": {},
+            "expectedTrace": [
+              "stop",
+              "turn",
+              "glow"
+            ]
+          },
+          {
+            "id": "s2",
+            "label": "Screen tapped (no bump)",
+            "event": "on_tap",
+            "conditions": {},
+            "expectedTrace": []
+          }
+        ]
+      },
+      "hint": "Switch the Event Trigger to 'On Bump', then add Stop Safely → Turn Around → Glow Light.",
+      "replayVariant": {
+        "label": "Replay Variant: Garden Welcome Tap",
+        "prompt": "Program an On Tap greeting: Wave → Glow Light → Play Chime.",
+        "config": {
+          "mode": "event",
+          "availableEvents": [
+            {
+              "id": "on_tap",
+              "label": "When Tapped (On Tap)"
+            },
+            {
+              "id": "on_bump",
+              "label": "When Bumped (On Bump)"
+            }
+          ],
+          "availableActions": [
+            {
+              "id": "wave",
+              "label": "Wave"
+            },
+            {
+              "id": "glow",
+              "label": "Glow Light"
+            },
+            {
+              "id": "chime",
+              "label": "Play Chime"
+            }
+          ],
+          "scenarios": [
+            {
+              "id": "s1",
+              "label": "User taps character",
+              "event": "on_tap",
+              "conditions": {},
+              "expectedTrace": [
+                "wave",
+                "glow",
+                "chime"
+              ]
+            }
+          ]
+        },
+        "hint": "Pick On Tap, then add Wave, Glow Light, and Play Chime in order."
+      }
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Why did the trace table show '(no output)' when a different event happened?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Because the actions were attached to On Bump, so On Tap did not trigger them.",
+        "Event blocks only run when their exact matching trigger occurs."
+      ],
+      "rubric": [
+        "Links trigger event to whether actions execute"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Record your Event Block Program Card (3–5 steps).",
+      "artifactKind": "sequence-flowchart",
+      "minSteps": 3,
+      "maxSteps": 5,
+      "suggestedSteps": [
+        {
+          "id": "b-ev",
+          "label": "Event: When Bumping Obstacle",
+          "icon": "check"
+        },
+        {
+          "id": "b-stop",
+          "label": "Action 1: Stop Safely",
+          "icon": "step"
+        },
+        {
+          "id": "b-turn",
+          "label": "Action 2: Turn Around",
+          "icon": "step"
+        },
+        {
+          "id": "b-glow",
+          "label": "Action 3: Glow Light",
+          "icon": "sun"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Visual Blocks",
+    "explanation": "An Event is something that happens; like a tap on a screen or bumping into a stone. Event blocks tell a program WHICH actions to run when that event occurs.",
+    "everydayExample": "Kiko wants a garden story character to hop and chime when tapped; and pause safely when it bumps a rock. Build your first event-driven visual block program.",
+    "keyRule": "Correct. Choosing the right Event Trigger makes sure actions run at the right moment."
+  },
+  "workedExample": {
+    "title": "Worked Example: Visual Blocks",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Arrange event-trigger and action blocks in a safe visual interpreter and verify the computed execution trace.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Choosing the right Event Trigger makes sure actions run at the right moment.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think of 'On Tap' as a doorbell trigger.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

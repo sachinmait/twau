@@ -1,0 +1,1437 @@
+{
+  "schemaVersion": 1,
+  "curriculumVersion": "1.0.0-proposed",
+  "source": "source-curriculum.txt",
+  "notes": "Proposed lesson blocks and proportional screen budgets; preserve annual scope, teachers can split blocks into sessions. Worksheet exists in app; unplugged tasks remain offline.",
+  "grades": [
+    {
+      "grade": 3,
+      "annualHours": 50,
+      "weeks": 32,
+      "pluggedRatio": 0.2,
+      "world": "Nature & Logic Explorers",
+      "units": [
+        {
+          "id": "3.1",
+          "term": 1,
+          "hours": 12,
+          "weeks": [
+            1,
+            8
+          ],
+          "pluggedMinutes": 144,
+          "unpluggedMinutes": 576,
+          "title": "Decomposition & Everyday Algorithms",
+          "integration": "TWAU / Math: plant germination, water cycle, routines, directions",
+          "objective": "Break big tasks into ordered steps; identify and repair sequence errors",
+          "artifact": "Illustrated six-step nature flowchart",
+          "missions": [
+            {
+              "id": "G3-U1-M1",
+              "weeks": [
+                1,
+                2
+              ],
+              "title": "Everyday algorithms",
+              "engine": "sequence",
+              "digitalActivity": "Put lemon-water steps in valid order, then transfer to another routine",
+              "offlineTask": "Arrange recipe cards and explain dependencies",
+              "interactiveWorksheet": "Record/produce in-app: Illustrated ordered steps and explanation",
+              "evidence": "Illustrated ordered steps and explanation",
+              "objective": "Everyday algorithms: Put lemon-water steps in valid order, then transfer to another routine",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 36,
+              "unpluggedMinutes": 144,
+              "totalMinutes": 180
+            },
+            {
+              "id": "G3-U1-M2",
+              "weeks": [
+                3,
+                4
+              ],
+              "title": "Decomposition in nature",
+              "engine": "sequence",
+              "digitalActivity": "Explore butterfly life-cycle stages; break a defined nature process into actions",
+              "offlineTask": "Make life-cycle stage cards and discuss the cycle",
+              "interactiveWorksheet": "Record/produce in-app: Labeled stage sequence",
+              "evidence": "Labeled stage sequence",
+              "objective": "Decomposition in nature: Explore butterfly life-cycle stages; break a defined nature process into actions",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 36,
+              "unpluggedMinutes": 144,
+              "totalMinutes": 180
+            },
+            {
+              "id": "G3-U1-M3",
+              "weeks": [
+                5,
+                6
+              ],
+              "title": "Grid navigation",
+              "engine": "grid",
+              "digitalActivity": "Program a robot through a garden grid with obstacles; step through trace",
+              "offlineTask": "Use safe floor grid and partner robot with eyes open or supervised alternative",
+              "interactiveWorksheet": "Record/produce in-app: Arrow sequence and path trace",
+              "evidence": "Arrow sequence and path trace",
+              "objective": "Grid navigation: Program a robot through a garden grid with obstacles; step through trace",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 36,
+              "unpluggedMinutes": 144,
+              "totalMinutes": 180
+            },
+            {
+              "id": "G3-U1-M4",
+              "weeks": [
+                7,
+                8
+              ],
+              "title": "Debugging lab",
+              "engine": "sequence",
+              "digitalActivity": "Find and repair scrambled recipe/science stages; build six-step flowchart",
+              "offlineTask": "Exchange scrambled cards for peer debugging",
+              "interactiveWorksheet": "Record/produce in-app: Six-step nature flowchart with valid sequence",
+              "evidence": "Six-step nature flowchart with valid sequence",
+              "objective": "Debugging lab: Find and repair scrambled recipe/science stages; build six-step flowchart",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 36,
+              "unpluggedMinutes": 144,
+              "totalMinutes": 180
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "term": 1,
+          "hours": 13,
+          "weeks": [
+            9,
+            16
+          ],
+          "pluggedMinutes": 156,
+          "unpluggedMinutes": 624,
+          "title": "Sorting, Attributes & Decision Trees",
+          "integration": "TWAU / Math: flora, fauna, waste, shapes",
+          "objective": "Group objects by shared attributes; build and test Yes/No trees",
+          "artifact": "Smart classroom waste sorter",
+          "missions": [
+            {
+              "id": "G3-U2-M1",
+              "weeks": [
+                9,
+                10
+              ],
+              "title": "Attribute hunt",
+              "engine": "sort-pattern",
+              "digitalActivity": "Sort local leaves/seeds/items by a chosen feature; change rule",
+              "offlineTask": "Collect/sort safe classroom or natural objects",
+              "interactiveWorksheet": "Record/produce in-app: Attribute table and categories",
+              "evidence": "Attribute table and categories",
+              "objective": "Attribute hunt: Sort local leaves/seeds/items by a chosen feature; change rule",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 39,
+              "unpluggedMinutes": 156,
+              "totalMinutes": 195
+            },
+            {
+              "id": "G3-U2-M2",
+              "weeks": [
+                11,
+                12
+              ],
+              "title": "Pattern rules",
+              "engine": "sort-pattern",
+              "digitalActivity": "Extend textile, rangoli and number patterns, explain repetition",
+              "offlineTask": "Make a repeating paper tile or floor pattern",
+              "interactiveWorksheet": "Record/produce in-app: Pattern rule and next elements",
+              "evidence": "Pattern rule and next elements",
+              "objective": "Pattern rules: Extend textile, rangoli and number patterns, explain repetition",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 39,
+              "unpluggedMinutes": 156,
+              "totalMinutes": 195
+            },
+            {
+              "id": "G3-U2-M3",
+              "weeks": [
+                13,
+                14
+              ],
+              "title": "Yes/No decision trees",
+              "engine": "tree",
+              "digitalActivity": "Arrange question nodes, classify animals or waste; test unseen items",
+              "offlineTask": "Draw a paper tree and test with peer cards",
+              "interactiveWorksheet": "Record/produce in-app: Decision tree and test outcomes",
+              "evidence": "Decision tree and test outcomes",
+              "objective": "Yes/No decision trees: Arrange question nodes, classify animals or waste; test unseen items",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 39,
+              "unpluggedMinutes": 156,
+              "totalMinutes": 195
+            },
+            {
+              "id": "G3-U2-M4",
+              "weeks": [
+                15,
+                16
+              ],
+              "title": "Smart classroom waste sorter",
+              "engine": "project",
+              "digitalActivity": "Design sortable wet/dry waste model with tree engine embedded and explain edge cases",
+              "offlineTask": "Build paper sorting station using clean sample cards",
+              "interactiveWorksheet": "Record/produce in-app: Tested decision tree and teacher review checklist",
+              "evidence": "Tested decision tree and teacher review checklist",
+              "objective": "Smart classroom waste sorter: Design sortable wet/dry waste model with tree engine embedded and explain edge cases",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 39,
+              "unpluggedMinutes": 156,
+              "totalMinutes": 195
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "term": 2,
+          "hours": 13,
+          "weeks": [
+            17,
+            24
+          ],
+          "pluggedMinutes": 156,
+          "unpluggedMinutes": 624,
+          "title": "Smart vs. Regular Machines",
+          "integration": "TWAU / Science: senses and electronic sensors",
+          "objective": "Explain input-process-output; distinguish ordinary tools and sensor-driven machines",
+          "artifact": "Smart school bag or plant pot design",
+          "missions": [
+            {
+              "id": "G3-U3-M1",
+              "weeks": [
+                17,
+                18
+              ],
+              "title": "Machine vs human",
+              "engine": "ipo",
+              "digitalActivity": "Compare broom, manual fan and sensor door; match inputs/process/outputs",
+              "offlineTask": "Observe classroom tools and discuss human action",
+              "interactiveWorksheet": "Record/produce in-app: Comparison cards",
+              "evidence": "Comparison cards",
+              "objective": "Machine vs human: Compare broom, manual fan and sensor door; match inputs/process/outputs",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 39,
+              "unpluggedMinutes": 156,
+              "totalMinutes": 195
+            },
+            {
+              "id": "G3-U3-M2",
+              "weeks": [
+                19,
+                20
+              ],
+              "title": "Sensor safari",
+              "engine": "ipo",
+              "digitalActivity": "Match camera/microphone/touch sensor to input and human sense analogy",
+              "offlineTask": "Inspect safe devices without recording anyone",
+              "interactiveWorksheet": "Record/produce in-app: Sensor-input-output diagram",
+              "evidence": "Sensor-input-output diagram",
+              "objective": "Sensor safari: Match camera/microphone/touch sensor to input and human sense analogy",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 39,
+              "unpluggedMinutes": 156,
+              "totalMinutes": 195
+            },
+            {
+              "id": "G3-U3-M3",
+              "weeks": [
+                21,
+                22
+              ],
+              "title": "Visual blocks",
+              "engine": "blocks",
+              "digitalActivity": "Create a tap/bump event that changes a character action",
+              "offlineTask": "Arrange paper code cards or optional ScratchJr",
+              "interactiveWorksheet": "Record/produce in-app: Event block program and trace",
+              "evidence": "Event block program and trace",
+              "objective": "Visual blocks: Create a tap/bump event that changes a character action",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 39,
+              "unpluggedMinutes": 156,
+              "totalMinutes": 195
+            },
+            {
+              "id": "G3-U3-M4",
+              "weeks": [
+                23,
+                24
+              ],
+              "title": "Smart device design",
+              "engine": "project",
+              "digitalActivity": "Assemble virtual bag or pot from sensor and output cards with IPO diagram",
+              "offlineTask": "Sketch a smart school bag or pot on paper",
+              "interactiveWorksheet": "Record/produce in-app: Labeled device design with test cases",
+              "evidence": "Labeled device design with test cases",
+              "objective": "Smart device design: Assemble virtual bag or pot from sensor and output cards with IPO diagram",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 39,
+              "unpluggedMinutes": 156,
+              "totalMinutes": 195
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "term": 2,
+          "hours": 12,
+          "weeks": [
+            25,
+            32
+          ],
+          "pluggedMinutes": 144,
+          "unpluggedMinutes": 576,
+          "title": "Digital Safety & Machine Boundaries",
+          "integration": "TWAU / Value Education: safety, empathy, community",
+          "objective": "Protect personal information; recognize computers do not have feelings",
+          "artifact": "Tech and Nature Fair",
+          "missions": [
+            {
+              "id": "G3-U4-M1",
+              "weeks": [
+                25,
+                26
+              ],
+              "title": "Private vs public",
+              "engine": "privacy",
+              "digitalActivity": "Sort fictional sharing cards and choose whom to ask",
+              "offlineTask": "Roleplay with imaginary examples only",
+              "interactiveWorksheet": "Record/produce in-app: Safe-sharing decisions and reasons",
+              "evidence": "Safe-sharing decisions and reasons",
+              "objective": "Private vs public: Sort fictional sharing cards and choose whom to ask",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 36,
+              "unpluggedMinutes": 144,
+              "totalMinutes": 180
+            },
+            {
+              "id": "G3-U4-M2",
+              "weeks": [
+                27,
+                28
+              ],
+              "title": "Do robots have feelings?",
+              "engine": "privacy",
+              "digitalActivity": "Compare pet, classmate, smart speaker in scenarios; choose truthful explanations",
+              "offlineTask": "Roleplay machines responding to instructions",
+              "interactiveWorksheet": "Record/produce in-app: Comparison and reason checklist",
+              "evidence": "Comparison and reason checklist",
+              "objective": "Do robots have feelings?: Compare pet, classmate, smart speaker in scenarios; choose truthful explanations",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 36,
+              "unpluggedMinutes": 144,
+              "totalMinutes": 180
+            },
+            {
+              "id": "G3-U4-M3",
+              "weeks": [
+                29,
+                30
+              ],
+              "title": "Healthy screen habits",
+              "engine": "privacy",
+              "digitalActivity": "Build a balanced fictional routine clock, choose rest/offline moments",
+              "offlineTask": "Design daily routine with family/teacher discussion",
+              "interactiveWorksheet": "Record/produce in-app: Routine clock and reflection",
+              "evidence": "Routine clock and reflection",
+              "objective": "Healthy screen habits: Build a balanced fictional routine clock, choose rest/offline moments",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 36,
+              "unpluggedMinutes": 144,
+              "totalMinutes": 180
+            },
+            {
+              "id": "G3-U4-M4",
+              "weeks": [
+                31,
+                32
+              ],
+              "title": "Tech and Nature Fair",
+              "engine": "project",
+              "digitalActivity": "Compile tree and smart device evidence into showcase board",
+              "offlineTask": "Present projects to classmates",
+              "interactiveWorksheet": "Record/produce in-app: Showcase poster and peer/teacher checklist",
+              "evidence": "Showcase poster and peer/teacher checklist",
+              "objective": "Tech and Nature Fair: Compile tree and smart device evidence into showcase board",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 36,
+              "unpluggedMinutes": 144,
+              "totalMinutes": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 4,
+      "annualHours": 50,
+      "weeks": 32,
+      "pluggedRatio": 0.2,
+      "world": "Code & Pattern Builders",
+      "units": [
+        {
+          "id": "4.1",
+          "term": 1,
+          "hours": 13,
+          "weeks": [
+            1,
+            8
+          ],
+          "pluggedMinutes": 156,
+          "unpluggedMinutes": 624,
+          "title": "Loops & Conditionals",
+          "integration": "TWAU / Math: weather, traffic, repeated addition",
+          "objective": "Use repeat loops and If-Then-Else rules",
+          "artifact": "Automated traffic and pedestrian crossing",
+          "missions": [
+            {
+              "id": "G4-U1-M1",
+              "weeks": [
+                1,
+                2
+              ],
+              "title": "Power of loops",
+              "engine": "blocks",
+              "digitalActivity": "Compress repeated actions into repeat blocks, compare trace",
+              "offlineTask": "Clap or dance in repeated sequences",
+              "interactiveWorksheet": "Record/produce in-app: Equivalent loop and expanded steps",
+              "evidence": "Equivalent loop and expanded steps",
+              "objective": "Power of loops: Compress repeated actions into repeat blocks, compare trace",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 39,
+              "unpluggedMinutes": 156,
+              "totalMinutes": 195
+            },
+            {
+              "id": "G4-U1-M2",
+              "weeks": [
+                3,
+                4
+              ],
+              "title": "If-Then-Else daily life",
+              "engine": "blocks",
+              "digitalActivity": "Build rain/umbrella vs dry/cap conditions and test both paths",
+              "offlineTask": "Roleplay weather decision rules",
+              "interactiveWorksheet": "Record/produce in-app: Conditional tree and two cases",
+              "evidence": "Conditional tree and two cases",
+              "objective": "If-Then-Else daily life: Build rain/umbrella vs dry/cap conditions and test both paths",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 39,
+              "unpluggedMinutes": 156,
+              "totalMinutes": 195
+            },
+            {
+              "id": "G4-U1-M3",
+              "weeks": [
+                5,
+                6
+              ],
+              "title": "Block coding logic",
+              "engine": "blocks",
+              "digitalActivity": "Create conditional event-based game and test alternatives",
+              "offlineTask": "Paper logic cards or optional Scratch/Code.org",
+              "interactiveWorksheet": "Record/produce in-app: Block program and run outcome",
+              "evidence": "Block program and run outcome",
+              "objective": "Block coding logic: Create conditional event-based game and test alternatives",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 39,
+              "unpluggedMinutes": 156,
+              "totalMinutes": 195
+            },
+            {
+              "id": "G4-U1-M4",
+              "weeks": [
+                7,
+                8
+              ],
+              "title": "Traffic and pedestrian simulator",
+              "engine": "traffic",
+              "digitalActivity": "Build safe crossing sequence and test requests",
+              "offlineTask": "Model crossing with colored cards",
+              "interactiveWorksheet": "Record/produce in-app: Simulation and safety checklist",
+              "evidence": "Simulation and safety checklist",
+              "objective": "Traffic and pedestrian simulator: Build safe crossing sequence and test requests",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 39,
+              "unpluggedMinutes": 156,
+              "totalMinutes": 195
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "term": 1,
+          "hours": 12,
+          "weeks": [
+            9,
+            16
+          ],
+          "pluggedMinutes": 144,
+          "unpluggedMinutes": 576,
+          "title": "How Computers Represent Information",
+          "integration": "TWAU / Math: place value, symmetry, tally, graphs",
+          "objective": "Represent numbers and pictures using binary/pixels; collect school data",
+          "artifact": "Pixel postcard exchange",
+          "missions": [
+            {
+              "id": "G4-U2-M1",
+              "weeks": [
+                9,
+                10
+              ],
+              "title": "Binary basics",
+              "engine": "binary",
+              "digitalActivity": "Toggle five bits to represent 1–31; explain place values",
+              "offlineTask": "Use five binary dot cards",
+              "interactiveWorksheet": "Record/produce in-app: Bit table and decoding answers",
+              "evidence": "Bit table and decoding answers",
+              "objective": "Binary basics: Toggle five bits to represent 1–31; explain place values",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 36,
+              "unpluggedMinutes": 144,
+              "totalMinutes": 180
+            },
+            {
+              "id": "G4-U2-M2",
+              "weeks": [
+                11,
+                12
+              ],
+              "title": "Pixel encoding",
+              "engine": "binary",
+              "digitalActivity": "Draw/encode 8×8 landmark pixel art; decode rows",
+              "offlineTask": "Make 8×8 grid picture on paper",
+              "interactiveWorksheet": "Record/produce in-app: 8 rows of 8 bits and picture",
+              "evidence": "8 rows of 8 bits and picture",
+              "objective": "Pixel encoding: Draw/encode 8×8 landmark pixel art; decode rows",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 36,
+              "unpluggedMinutes": 144,
+              "totalMinutes": 180
+            },
+            {
+              "id": "G4-U2-M3",
+              "weeks": [
+                13,
+                14
+              ],
+              "title": "School data collection",
+              "engine": "chart",
+              "digitalActivity": "Build tally and bar graph with non-identifying sample data",
+              "offlineTask": "Aggregate transport modes or fruit preferences",
+              "interactiveWorksheet": "Record/produce in-app: Table, labeled chart and finding",
+              "evidence": "Table, labeled chart and finding",
+              "objective": "School data collection: Build tally and bar graph with non-identifying sample data",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 36,
+              "unpluggedMinutes": 144,
+              "totalMinutes": 180
+            },
+            {
+              "id": "G4-U2-M4",
+              "weeks": [
+                15,
+                16
+              ],
+              "title": "Pixel postcard exchange",
+              "engine": "binary",
+              "digitalActivity": "Encode hidden picture and decode partner's entered string locally",
+              "offlineTask": "Exchange anonymous binary postcards",
+              "interactiveWorksheet": "Record/produce in-app: Decoded postcard and original code",
+              "evidence": "Decoded postcard and original code",
+              "objective": "Pixel postcard exchange: Encode hidden picture and decode partner's entered string locally",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 36,
+              "unpluggedMinutes": 144,
+              "totalMinutes": 180
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "term": 2,
+          "hours": 13,
+          "weeks": [
+            17,
+            24
+          ],
+          "pluggedMinutes": 156,
+          "unpluggedMinutes": 624,
+          "title": "Rules vs Examples",
+          "integration": "TWAU / Science: animal habitats, food groups",
+          "objective": "Contrast rigid instructions with learning from examples",
+          "artifact": "Diverse training dataset",
+          "missions": [
+            {
+              "id": "G4-U3-M1",
+              "weeks": [
+                17,
+                18
+              ],
+              "title": "Rule-based robot",
+              "engine": "rule-vs-example",
+              "digitalActivity": "Test bird rules against penguin and bat; adjust rule",
+              "offlineTask": "Sort animal cards using rigid rules",
+              "interactiveWorksheet": "Record/produce in-app: Counterexamples and revised rule",
+              "evidence": "Counterexamples and revised rule",
+              "objective": "Rule-based robot: Test bird rules against penguin and bat; adjust rule",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 39,
+              "unpluggedMinutes": 156,
+              "totalMinutes": 195
+            },
+            {
+              "id": "G4-U3-M2",
+              "weeks": [
+                19,
+                20
+              ],
+              "title": "Learning from examples",
+              "engine": "rule-vs-example",
+              "digitalActivity": "Choose training cards and compare sample learner on new examples",
+              "offlineTask": "Play Guess the Animal classifier cards",
+              "interactiveWorksheet": "Record/produce in-app: Examples, predictions, failures",
+              "evidence": "Examples, predictions, failures",
+              "objective": "Learning from examples: Choose training cards and compare sample learner on new examples",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 39,
+              "unpluggedMinutes": 156,
+              "totalMinutes": 195
+            },
+            {
+              "id": "G4-U3-M3",
+              "weeks": [
+                21,
+                22
+              ],
+              "title": "Pattern confidence",
+              "engine": "classifier",
+              "digitalActivity": "Compare clear vs blurred/noisy supplied images or labeled simulation; explain uncertainty",
+              "offlineTask": "Compare printed clear and obscured object cards",
+              "interactiveWorksheet": "Record/produce in-app: Prediction comparison and uncertainty note",
+              "evidence": "Prediction comparison and uncertainty note",
+              "objective": "Pattern confidence: Compare clear vs blurred/noisy supplied images or labeled simulation; explain uncertainty",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 39,
+              "unpluggedMinutes": 156,
+              "totalMinutes": 195
+            },
+            {
+              "id": "G4-U3-M4",
+              "weeks": [
+                23,
+                24
+              ],
+              "title": "Training dataset builder",
+              "engine": "classifier",
+              "digitalActivity": "Curate 15 diverse supplied or drawn class examples; inspect representation",
+              "offlineTask": "Draw diverse category examples for peer",
+              "interactiveWorksheet": "Record/produce in-app: Dataset inventory and reason for variety",
+              "evidence": "Dataset inventory and reason for variety",
+              "objective": "Training dataset builder: Curate 15 diverse supplied or drawn class examples; inspect representation",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 39,
+              "unpluggedMinutes": 156,
+              "totalMinutes": 195
+            }
+          ]
+        },
+        {
+          "id": "4.4",
+          "term": 2,
+          "hours": 12,
+          "weeks": [
+            25,
+            32
+          ],
+          "pluggedMinutes": 144,
+          "unpluggedMinutes": 576,
+          "title": "Spotting Fakes & Verification",
+          "integration": "TWAU / Social Studies: fact, opinion, news, rumors",
+          "objective": "Spot possible manipulation and practice Stop-Look-Ask verification",
+          "artifact": "Digital Detective poster",
+          "missions": [
+            {
+              "id": "G4-U4-M1",
+              "weeks": [
+                25,
+                26
+              ],
+              "title": "Can computers make things up?",
+              "engine": "media-check",
+              "digitalActivity": "Review fictional images, flag cues, distinguish evidence from guesses",
+              "offlineTask": "Discuss sample silly images and what can/cannot be concluded",
+              "interactiveWorksheet": "Record/produce in-app: Clue-versus-proof worksheet",
+              "evidence": "Clue-versus-proof worksheet",
+              "objective": "Can computers make things up?: Review fictional images, flag cues, distinguish evidence from guesses",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 36,
+              "unpluggedMinutes": 144,
+              "totalMinutes": 180
+            },
+            {
+              "id": "G4-U4-M2",
+              "weeks": [
+                27,
+                28
+              ],
+              "title": "Stop, Look, Ask",
+              "engine": "media-check",
+              "digitalActivity": "Inspect fictional claim, check source and ask teacher",
+              "offlineTask": "Roleplay verifying a rumour with trusted adult",
+              "interactiveWorksheet": "Record/produce in-app: Verification checklist",
+              "evidence": "Verification checklist",
+              "objective": "Stop, Look, Ask: Inspect fictional claim, check source and ask teacher",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 36,
+              "unpluggedMinutes": 144,
+              "totalMinutes": 180
+            },
+            {
+              "id": "G4-U4-M3",
+              "weeks": [
+                29,
+                30
+              ],
+              "title": "Kindness & digital footprints",
+              "engine": "privacy",
+              "digitalActivity": "Choose responses to fictional online messages and trace sharing copies",
+              "offlineTask": "Discuss empathy and persistence of copies",
+              "interactiveWorksheet": "Record/produce in-app: Kindness and footprint decision map",
+              "evidence": "Kindness and footprint decision map",
+              "objective": "Kindness & digital footprints: Choose responses to fictional online messages and trace sharing copies",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 36,
+              "unpluggedMinutes": 144,
+              "totalMinutes": 180
+            },
+            {
+              "id": "G4-U4-M4",
+              "weeks": [
+                31,
+                32
+              ],
+              "title": "Digital Detective exhibition",
+              "engine": "project",
+              "digitalActivity": "Create in-app poster from verification and kindness examples",
+              "offlineTask": "Present a poster to peers",
+              "interactiveWorksheet": "Record/produce in-app: Digital Detective poster",
+              "evidence": "Digital Detective poster",
+              "objective": "Digital Detective exhibition: Create in-app poster from verification and kindness examples",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 36,
+              "unpluggedMinutes": 144,
+              "totalMinutes": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 5,
+      "annualHours": 75,
+      "weeks": 32,
+      "pluggedRatio": 0.5,
+      "world": "Data & AI Investigators",
+      "units": [
+        {
+          "id": "5.1",
+          "term": 1,
+          "hours": 19,
+          "weeks": [
+            1,
+            8
+          ],
+          "pluggedMinutes": 570,
+          "unpluggedMinutes": 570,
+          "title": "Advanced Block Coding & System Simulations",
+          "integration": "Science / Math: matter, water, X/Y coordinates",
+          "objective": "Use variables, thresholds and nested conditionals to model systems",
+          "artifact": "Water/climate simulation",
+          "missions": [
+            {
+              "id": "G5-U1-M1",
+              "weeks": [
+                1,
+                3
+              ],
+              "title": "Coordinates and events",
+              "engine": "ecosystem",
+              "digitalActivity": "Animate a food chain with coordinates/events; inspect energy flow",
+              "offlineTask": "Draw local food chain and grid",
+              "interactiveWorksheet": "Record/produce in-app: Coordinate trace and diagram",
+              "evidence": "Coordinate trace and diagram",
+              "objective": "Coordinates and events: Animate a food chain with coordinates/events; inspect energy flow",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 214,
+              "unpluggedMinutes": 214,
+              "totalMinutes": 428
+            },
+            {
+              "id": "G5-U1-M2",
+              "weeks": [
+                4,
+                6
+              ],
+              "title": "Variables and thresholds",
+              "engine": "irrigation",
+              "digitalActivity": "Set moisture, threshold 30, run controlled steps with conditional logic",
+              "offlineTask": "Model water balance with tokens and record changes",
+              "interactiveWorksheet": "Record/produce in-app: Moisture/water-use table and code rule",
+              "evidence": "Moisture/water-use table and code rule",
+              "objective": "Variables and thresholds: Set moisture, threshold 30, run controlled steps with conditional logic",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 214,
+              "unpluggedMinutes": 214,
+              "totalMinutes": 428
+            },
+            {
+              "id": "G5-U1-M3",
+              "weeks": [
+                7,
+                8
+              ],
+              "title": "Water saving simulation",
+              "engine": "irrigation",
+              "digitalActivity": "Compare two irrigation settings with fixed conditions and graph water use",
+              "offlineTask": "Design conservation plan and compare scenarios",
+              "interactiveWorksheet": "Record/produce in-app: Simulation report and measurable results",
+              "evidence": "Simulation report and measurable results",
+              "objective": "Water saving simulation: Compare two irrigation settings with fixed conditions and graph water use",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 142,
+              "unpluggedMinutes": 142,
+              "totalMinutes": 284
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "term": 1,
+          "hours": 19,
+          "weeks": [
+            9,
+            16
+          ],
+          "pluggedMinutes": 570,
+          "unpluggedMinutes": 570,
+          "title": "Data Collection, Cleaning & Anomaly Detection",
+          "integration": "Science / Social Studies: weather, resource audit, averages",
+          "objective": "Create structured tables, clean data and spot trends",
+          "artifact": "Data storytelling report",
+          "missions": [
+            {
+              "id": "G5-U2-M1",
+              "weeks": [
+                9,
+                11
+              ],
+              "title": "School audit",
+              "engine": "chart",
+              "digitalActivity": "Plan fields and record non-identifying aggregate electricity/waste observations",
+              "offlineTask": "Log school measurements over two weeks",
+              "interactiveWorksheet": "Record/produce in-app: Audit schema and observation table",
+              "evidence": "Audit schema and observation table",
+              "objective": "School audit: Plan fields and record non-identifying aggregate electricity/waste observations",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 214,
+              "unpluggedMinutes": 214,
+              "totalMinutes": 428
+            },
+            {
+              "id": "G5-U2-M2",
+              "weeks": [
+                12,
+                14
+              ],
+              "title": "Data cleaning lab",
+              "engine": "data-clean",
+              "digitalActivity": "Flag missing, impossible and duplicate rows; explain decisions",
+              "offlineTask": "Review sample audit sheets for errors",
+              "interactiveWorksheet": "Record/produce in-app: Before/after table and decision log",
+              "evidence": "Before/after table and decision log",
+              "objective": "Data cleaning lab: Flag missing, impossible and duplicate rows; explain decisions",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 214,
+              "unpluggedMinutes": 214,
+              "totalMinutes": 428
+            },
+            {
+              "id": "G5-U2-M3",
+              "weeks": [
+                15,
+                16
+              ],
+              "title": "Data storytelling",
+              "engine": "chart",
+              "digitalActivity": "Create charts with cleaned values and three evidence-based recommendations",
+              "offlineTask": "Present findings to peers or school staff",
+              "interactiveWorksheet": "Record/produce in-app: Chart and data storytelling report",
+              "evidence": "Chart and data storytelling report",
+              "objective": "Data storytelling: Create charts with cleaned values and three evidence-based recommendations",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 142,
+              "unpluggedMinutes": 142,
+              "totalMinutes": 284
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "term": 2,
+          "hours": 19,
+          "weeks": [
+            17,
+            24
+          ],
+          "pluggedMinutes": 570,
+          "unpluggedMinutes": 570,
+          "title": "Training & Testing an AI Classifier",
+          "integration": "Science: plant health, sound, material properties",
+          "objective": "Split training/testing; interpret model scores and accuracy",
+          "artifact": "Train-test stress test report",
+          "missions": [
+            {
+              "id": "G5-U3-M1",
+              "weeks": [
+                17,
+                18
+              ],
+              "title": "Anatomy of ML",
+              "engine": "classifier",
+              "digitalActivity": "Walk through dataset-training-model-prediction with real local feature model",
+              "offlineTask": "Act out teacher-labeled sample/model/test roles",
+              "interactiveWorksheet": "Record/produce in-app: Data pipeline and split inventory",
+              "evidence": "Data pipeline and split inventory",
+              "objective": "Anatomy of ML: Walk through dataset-training-model-prediction with real local feature model",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 142,
+              "unpluggedMinutes": 142,
+              "totalMinutes": 284
+            },
+            {
+              "id": "G5-U3-M2",
+              "weeks": [
+                19,
+                21
+              ],
+              "title": "Hands-on training",
+              "engine": "classifier",
+              "digitalActivity": "Fit real browser classifier with locally bundled non-personal object images or synthetic sound examples",
+              "offlineTask": "Collect teacher-approved non-personal examples or use supplied objects; optional Teachable Machine if approved",
+              "interactiveWorksheet": "Record/produce in-app: Model config, predictions, independent test",
+              "evidence": "Model config, predictions, independent test",
+              "objective": "Hands-on training: Fit real browser classifier with locally bundled non-personal object images or synthetic sound examples",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 214,
+              "unpluggedMinutes": 214,
+              "totalMinutes": 428
+            },
+            {
+              "id": "G5-U3-M3",
+              "weeks": [
+                22,
+                24
+              ],
+              "title": "Stress testing",
+              "engine": "classifier",
+              "digitalActivity": "Compare clear/altered backgrounds and record held-out accuracy and failures",
+              "offlineTask": "Test object variations without filming people",
+              "interactiveWorksheet": "Record/produce in-app: Accuracy table and failure analysis",
+              "evidence": "Accuracy table and failure analysis",
+              "objective": "Stress testing: Compare clear/altered backgrounds and record held-out accuracy and failures",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 214,
+              "unpluggedMinutes": 214,
+              "totalMinutes": 428
+            }
+          ]
+        },
+        {
+          "id": "5.4",
+          "term": 2,
+          "hours": 18,
+          "weeks": [
+            25,
+            32
+          ],
+          "pluggedMinutes": 540,
+          "unpluggedMinutes": 540,
+          "title": "Data Bias & Fairness Lab",
+          "integration": "Social Studies / Civics: fairness, inclusion, representation",
+          "objective": "Explain skewed training effects and improve representation",
+          "artifact": "AI Model Audit Fair",
+          "missions": [
+            {
+              "id": "G5-U4-M1",
+              "weeks": [
+                25,
+                26
+              ],
+              "title": "Biased classifier",
+              "engine": "fairness",
+              "digitalActivity": "Train skewed fruit examples and evaluate underrepresented color/angle",
+              "offlineTask": "Sort deliberately imbalanced sample cards",
+              "interactiveWorksheet": "Record/produce in-app: Dataset counts, errors by condition",
+              "evidence": "Dataset counts, errors by condition",
+              "objective": "Biased classifier: Train skewed fruit examples and evaluate underrepresented color/angle",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 135,
+              "unpluggedMinutes": 135,
+              "totalMinutes": 270
+            },
+            {
+              "id": "G5-U4-M2",
+              "weeks": [
+                27,
+                28
+              ],
+              "title": "Real-world bias cases",
+              "engine": "ethics",
+              "digitalActivity": "Inspect fictional accent/voice assistant data gaps and propose inclusive sample coverage",
+              "offlineTask": "Discuss regional language inclusion without recording voices",
+              "interactiveWorksheet": "Record/produce in-app: Reasoning and safeguard worksheet",
+              "evidence": "Reasoning and safeguard worksheet",
+              "objective": "Real-world bias cases: Inspect fictional accent/voice assistant data gaps and propose inclusive sample coverage",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 135,
+              "unpluggedMinutes": 135,
+              "totalMinutes": 270
+            },
+            {
+              "id": "G5-U4-M3",
+              "weeks": [
+                29,
+                30
+              ],
+              "title": "Debiasing challenge",
+              "engine": "fairness",
+              "digitalActivity": "Balance examples; try to exceed 85% on evaluation, report independent holdout and limitations",
+              "offlineTask": "Design balanced dataset plan",
+              "interactiveWorksheet": "Record/produce in-app: Before/after and per-group test table",
+              "evidence": "Before/after and per-group test table",
+              "objective": "Debiasing challenge: Balance examples; try to exceed 85% on evaluation, report independent holdout and limitations",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 135,
+              "unpluggedMinutes": 135,
+              "totalMinutes": 270
+            },
+            {
+              "id": "G5-U4-M4",
+              "weeks": [
+                31,
+                32
+              ],
+              "title": "Model audit fair",
+              "engine": "project",
+              "digitalActivity": "Assemble baseline, improved results, limitations and recommendations",
+              "offlineTask": "Demonstrate experiment to class",
+              "interactiveWorksheet": "Record/produce in-app: Model audit poster and teacher rubric",
+              "evidence": "Model audit poster and teacher rubric",
+              "objective": "Model audit fair: Assemble baseline, improved results, limitations and recommendations",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 135,
+              "unpluggedMinutes": 135,
+              "totalMinutes": 270
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "grade": 6,
+      "annualHours": 75,
+      "weeks": 32,
+      "pluggedRatio": 0.5,
+      "world": "Responsible AI Innovators",
+      "units": [
+        {
+          "id": "6.1",
+          "term": 1,
+          "hours": 18,
+          "weeks": [
+            1,
+            8
+          ],
+          "pluggedMinutes": 540,
+          "unpluggedMinutes": 540,
+          "title": "Inside Neural Networks & Computer Vision",
+          "integration": "Science / Math: eye, neurons, weighted sums, probability",
+          "objective": "Explain simplified how feature extraction and neural layer voting work",
+          "artifact": "Feature and model simulation",
+          "missions": [
+            {
+              "id": "G6-U1-M1",
+              "weeks": [
+                1,
+                3
+              ],
+              "title": "Pixel matrices and edges",
+              "engine": "pixels-edges",
+              "digitalActivity": "Change pixel values and apply simple edge filter; inspect intermediate response",
+              "offlineTask": "Identify digit patterns from partial pixel grids",
+              "interactiveWorksheet": "Record/produce in-app: Input/output matrices with explanation",
+              "evidence": "Input/output matrices with explanation",
+              "objective": "Pixel matrices and edges: Change pixel values and apply simple edge filter; inspect intermediate response",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 202,
+              "unpluggedMinutes": 202,
+              "totalMinutes": 404
+            },
+            {
+              "id": "G6-U1-M2",
+              "weeks": [
+                4,
+                6
+              ],
+              "title": "Human neural network",
+              "engine": "neural",
+              "digitalActivity": "Change features and weights, calculate weighted votes and threshold output",
+              "offlineTask": "Act as input, hidden and output nodes with tokens",
+              "interactiveWorksheet": "Record/produce in-app: Weight calculation and layer diagram",
+              "evidence": "Weight calculation and layer diagram",
+              "objective": "Human neural network: Change features and weights, calculate weighted votes and threshold output",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 203,
+              "unpluggedMinutes": 203,
+              "totalMinutes": 406
+            },
+            {
+              "id": "G6-U1-M3",
+              "weeks": [
+                7,
+                8
+              ],
+              "title": "Connecting ML to interactive apps",
+              "engine": "classifier",
+              "digitalActivity": "Train toy local text sentiment model or smart-game classifier and test limitations",
+              "offlineTask": "Roleplay labels and predictions; optional ML for Kids/Scratch if approved",
+              "interactiveWorksheet": "Record/produce in-app: Interactive model test and counterexamples",
+              "evidence": "Interactive model test and counterexamples",
+              "objective": "Connecting ML to interactive apps: Train toy local text sentiment model or smart-game classifier and test limitations",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 135,
+              "unpluggedMinutes": 135,
+              "totalMinutes": 270
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "term": 1,
+          "hours": 20,
+          "weeks": [
+            9,
+            16
+          ],
+          "pluggedMinutes": 600,
+          "unpluggedMinutes": 600,
+          "title": "Generative AI, Hallucinations & Critical Literacy",
+          "integration": "Language / Social Studies: sources, persuasive writing, media",
+          "objective": "Understand next-word prediction, hallucinations, deepfakes and attribution",
+          "artifact": "AI verification and prompt report",
+          "missions": [
+            {
+              "id": "G6-U2-M1",
+              "weeks": [
+                9,
+                11
+              ],
+              "title": "Next-word prediction",
+              "engine": "text-predict",
+              "digitalActivity": "Count next-word transitions, sample with seeded probability, compare plausible results",
+              "offlineTask": "Play dice/frequency word game",
+              "interactiveWorksheet": "Record/produce in-app: Frequency table and predictions",
+              "evidence": "Frequency table and predictions",
+              "objective": "Next-word prediction: Count next-word transitions, sample with seeded probability, compare plausible results",
+              "teacherReviewRequired": false,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 225,
+              "unpluggedMinutes": 225,
+              "totalMinutes": 450
+            },
+            {
+              "id": "G6-U2-M2",
+              "weeks": [
+                12,
+                14
+              ],
+              "title": "AI fact-checker lab",
+              "engine": "fact-check",
+              "digitalActivity": "Audit fictional or teacher-approved historical/science claims and suspicious media using reviewed local source cards",
+              "offlineTask": "Compare statements against approved textbook sources",
+              "interactiveWorksheet": "Record/produce in-app: Claim-evidence-citation table",
+              "evidence": "Claim-evidence-citation table",
+              "objective": "AI fact-checker lab: Audit fictional or teacher-approved historical/science claims and suspicious media using reviewed local source cards",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 225,
+              "unpluggedMinutes": 225,
+              "totalMinutes": 450
+            },
+            {
+              "id": "G6-U2-M3",
+              "weeks": [
+                15,
+                16
+              ],
+              "title": "Prompt engineering and honesty",
+              "engine": "prompt-ethics",
+              "digitalActivity": "Improve vague prompt cards, evaluate academic honesty situations, practice attribution",
+              "offlineTask": "Discuss acceptable brainstorming vs plagiarism",
+              "interactiveWorksheet": "Record/produce in-app: Revised prompt, attribution and rationale",
+              "evidence": "Revised prompt, attribution and rationale",
+              "objective": "Prompt engineering and honesty: Improve vague prompt cards, evaluate academic honesty situations, practice attribution",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 150,
+              "unpluggedMinutes": 150,
+              "totalMinutes": 300
+            }
+          ]
+        },
+        {
+          "id": "6.3",
+          "term": 2,
+          "hours": 15,
+          "weeks": [
+            17,
+            22
+          ],
+          "pluggedMinutes": 450,
+          "unpluggedMinutes": 450,
+          "title": "AI Ethics, Privacy & Society",
+          "integration": "Social Studies / Civics: future of work, privacy, civic responsibility",
+          "objective": "Evaluate automation trade-offs and define human review",
+          "artifact": "Classroom AI ethics charter",
+          "missions": [
+            {
+              "id": "G6-U3-M1",
+              "weeks": [
+                17,
+                18
+              ],
+              "title": "Data trails and privacy",
+              "engine": "ethics",
+              "digitalActivity": "Trace hypothetical app data and limit permissions",
+              "offlineTask": "Map fictional data flows on paper",
+              "interactiveWorksheet": "Record/produce in-app: Data flow and minimal-data checklist",
+              "evidence": "Data flow and minimal-data checklist",
+              "objective": "Data trails and privacy: Trace hypothetical app data and limit permissions",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 150,
+              "unpluggedMinutes": 150,
+              "totalMinutes": 300
+            },
+            {
+              "id": "G6-U3-M2",
+              "weeks": [
+                19,
+                20
+              ],
+              "title": "Automation debate",
+              "engine": "ethics",
+              "digitalActivity": "Compare essay grading or diagnosis automation scenarios; place human review checkpoints",
+              "offlineTask": "Structured classroom debate; no clinical advice",
+              "interactiveWorksheet": "Record/produce in-app: Trade-off table and human-review rule",
+              "evidence": "Trade-off table and human-review rule",
+              "objective": "Automation debate: Compare essay grading or diagnosis automation scenarios; place human review checkpoints",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 150,
+              "unpluggedMinutes": 150,
+              "totalMinutes": 300
+            },
+            {
+              "id": "G6-U3-M3",
+              "weeks": [
+                21,
+                22
+              ],
+              "title": "AI ethics charter",
+              "engine": "project",
+              "digitalActivity": "Create five responsible-use rules with reason and examples",
+              "offlineTask": "Discuss and agree classroom norms",
+              "interactiveWorksheet": "Record/produce in-app: Classroom charter and review",
+              "evidence": "Classroom charter and review",
+              "objective": "AI ethics charter: Create five responsible-use rules with reason and examples",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 150,
+              "unpluggedMinutes": 150,
+              "totalMinutes": 300
+            }
+          ]
+        },
+        {
+          "id": "6.4",
+          "term": 2,
+          "hours": 22,
+          "weeks": [
+            23,
+            32
+          ],
+          "pluggedMinutes": 660,
+          "unpluggedMinutes": 660,
+          "title": "Interdisciplinary Community Capstone",
+          "integration": "Science / Math / Social Studies / CT-AI",
+          "objective": "Solve a local community challenge using data and algorithmic/AI thinking",
+          "artifact": "Team pitch, live demo, ethics card",
+          "missions": [
+            {
+              "id": "G6-U4-M1",
+              "weeks": [
+                23,
+                24
+              ],
+              "title": "Empathize and define",
+              "engine": "project",
+              "digitalActivity": "Choose local challenge, define stakeholder need and success criterion",
+              "offlineTask": "Interview staff/peers with teacher guidance; anonymize notes",
+              "interactiveWorksheet": "Record/produce in-app: Problem statement and success criteria",
+              "evidence": "Problem statement and success criteria",
+              "objective": "Empathize and define: Choose local challenge, define stakeholder need and success criterion",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 132,
+              "unpluggedMinutes": 132,
+              "totalMinutes": 264
+            },
+            {
+              "id": "G6-U4-M2",
+              "weeks": [
+                25,
+                26
+              ],
+              "title": "Data gathering",
+              "engine": "project",
+              "digitalActivity": "Enter or import at least 50 non-identifying observations; validate data summary",
+              "offlineTask": "Gather real measurements, aggregate counts or de-identified survey responses",
+              "interactiveWorksheet": "Record/produce in-app: Dataset summary and source/consent checklist",
+              "evidence": "Dataset summary and source/consent checklist",
+              "objective": "Data gathering: Enter or import at least 50 non-identifying observations; validate data summary",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 132,
+              "unpluggedMinutes": 132,
+              "totalMinutes": 264
+            },
+            {
+              "id": "G6-U4-M3",
+              "weeks": [
+                27,
+                29
+              ],
+              "title": "Prototype build",
+              "engine": "project",
+              "digitalActivity": "Choose and configure decision tree, simulation or local classifier inline; compare expected/actual",
+              "offlineTask": "Build prototype using classroom materials or optional approved tools",
+              "interactiveWorksheet": "Record/produce in-app: Working prototype or documented local demo",
+              "evidence": "Working prototype or documented local demo",
+              "objective": "Prototype build: Choose and configure decision tree, simulation or local classifier inline; compare expected/actual",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 198,
+              "unpluggedMinutes": 198,
+              "totalMinutes": 396
+            },
+            {
+              "id": "G6-U4-M4",
+              "weeks": [
+                30,
+                31
+              ],
+              "title": "Bias and failure testing",
+              "engine": "project",
+              "digitalActivity": "Test at least three failure/fairness risks and propose human safeguards",
+              "offlineTask": "Peer test and discuss accessibility/limitations",
+              "interactiveWorksheet": "Record/produce in-app: Risk table and mitigations",
+              "evidence": "Risk table and mitigations",
+              "objective": "Bias and failure testing: Test at least three failure/fairness risks and propose human safeguards",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 132,
+              "unpluggedMinutes": 132,
+              "totalMinutes": 264
+            },
+            {
+              "id": "G6-U4-M5",
+              "weeks": [
+                32,
+                32
+              ],
+              "title": "Capstone demo day",
+              "engine": "project",
+              "digitalActivity": "Prepare five-minute pitch, live prototype demo and ethics card in portfolio",
+              "offlineTask": "Present team demo and teacher assesses",
+              "interactiveWorksheet": "Record/produce in-app: Pitch slides/printable board, ethics card and rubric",
+              "evidence": "Pitch slides/printable board, ethics card and rubric",
+              "objective": "Capstone demo day: Prepare five-minute pitch, live prototype demo and ethics card in portfolio",
+              "teacherReviewRequired": true,
+              "completionMode": "objective-check-plus-artifact",
+              "pluggedMinutes": 66,
+              "unpluggedMinutes": 66,
+              "totalMinutes": 132
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "missionId": "G4-U3-M3",
+  "lessonVersion": 1,
+  "title": "Pattern Confidence",
+  "scenario": "Kiko is testing how a demo classifier reacts to a crystal-clear mango photo vs. a dim, blurry, or half-cropped photo. Inspect the uncertainty scores.",
+  "objective": "Observe how input quality (clear vs. blurry/dim/cropped) changes classifier certainty and explain why uncertainty invites human checking.",
+  "companion": "Kiko",
+  "connect": {
+    "story": "When an image is bright and clear, a classifier finds strong matching patterns. When an image is blurry, dim, or partly hidden, the model becomes uncertain; and can even guess confidently wrong.",
+    "priorLink": "Unit 4.3: understanding prediction confidence and uncertainty (Grade 4 controlled simulation previewing Grade 5's real local kNN classifier).",
+    "predictionQuestion": "If a photo of a green guava is very blurry and taken in dim light, what should we expect from a simple image classifier?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Its prediction becomes uncertain or wrong; we should collect clearer examples or check with a human."
+      },
+      {
+        "id": "p2",
+        "text": "It is guaranteed 100% accurate even in pitch darkness."
+      },
+      {
+        "id": "p3",
+        "text": "Blurriness makes predictions more accurate."
+      }
+    ],
+    "predictionNote": "Correct. Unclear inputs create uncertainty; and a high score still never guarantees perfection."
+  },
+  "offline": {
+    "summary": "Compare printed clear object cards vs. partially covered or tracing-paper-blurred cards in pairs, rating how sure you feel (High / Medium / Uncertain) before unveiling the card.",
+    "safetyNote": "Paper card viewing activity.",
+    "checklist": [
+      "Hold up a clear drawing of a leaf/fruit and record how quickly your partner recognises it.",
+      "Cover half the card or place thin tracing paper over it and ask your partner again.",
+      "Discuss what extra information (better light, full view) removes the uncertainty."
+    ],
+    "recordingPrompt": "Record one finding from comparing clear vs. obscured cards:",
+    "observationChips": [
+      "Clear lighting and full framing made guesses steady and accurate.",
+      "A half-cropped or blurry card looked like two different fruits at once.",
+      "When uncertainty is high, asking for a clearer image or human check is best."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Clear and partially masked fruit/leaf picture cards",
+      "Thin tracing paper"
+    ],
+    "offlineInstructions": [
+      "Note explicitly that q2 is a labelled controlled educational simulation for Grade 4; Grade 5 builds and trains a live browser-local kNN classifier."
+    ],
+    "expectedSolutions": [
+      "q1: 'Collect clearer/more varied inputs and do not trust uncertain guesses blindly'.",
+      "q2 (Controlled Simulation): Inspect ≥3 condition cards (Clear, Dim, Blurry, Cropped) and conclude that blurry/dim/cropped inputs raise uncertainty and mistakes.",
+      "q3 (Sort): Clear helpful inputs vs. Challenging/noisy inputs."
+    ],
+    "misconceptions": [
+      "Believing a percentage score means 'truth'; a model can sometimes output a high score even when wrong."
+    ],
+    "differentiation": [
+      "Support: Click all 4 condition buttons in order and compare the score badges.",
+      "Extension: Ask why cropping out a leaf stem could confuse a fruit classifier."
+    ],
+    "review": "Confirm learner inspects clear vs blurry/dim/cropped cards and explains uncertainty accurately.",
+    "noDeviceOption": "Run the clear vs. tracing-paper-blurred card comparison on paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "What does a low prediction score (like 52% vs 48%) tell a careful explorer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The classifier is uncertain; it needs clearer input, more varied examples, or a human check."
+        },
+        {
+          "id": "b",
+          "text": "The guess is definitely 100% right."
+        },
+        {
+          "id": "c",
+          "text": "The computer is tired and needs a nap."
+        }
+      ],
+      "answerId": "a",
+      "hint": "52% vs 48% is almost a coin flip.",
+      "feedback": {
+        "correct": "Correct. Uncertainty is a helpful warning signal inviting better inputs or human review.",
+        "incorrect": "A close score like 52% shows uncertainty; not certainty or tiredness."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "classifier-demo",
+      "prompt": "Controlled Simulation: inspect all 4 fruit photo conditions (Clear, Dim, Blurry, Cropped) and compare the simulated predictions.",
+      "config": {
+        "mode": "quality-sim",
+        "simulationBanner": "Labelled Educational Simulation (Grade 4): These pre-measured sample scores demonstrate how image clarity affects prediction certainty. In Grade 5 you will train a live kNN classifier directly in your browser.",
+        "qualityCards": [
+          {
+            "id": "c-clear",
+            "label": "Card 1: Ripe Mango",
+            "condition": "clear",
+            "trueClass": "Mango",
+            "simulatedPrediction": "Mango",
+            "simulatedScorePercent": 92,
+            "note": "Bright daylight and full shape give clear colour and edge clues."
+          },
+          {
+            "id": "c-dim",
+            "label": "Card 2: Mango in Dim Shade",
+            "condition": "dim",
+            "trueClass": "Mango",
+            "simulatedPrediction": "Mango",
+            "simulatedScorePercent": 64,
+            "note": "Dim lighting hides warm yellow colour clues, dropping the score noticeably."
+          },
+          {
+            "id": "c-blur",
+            "label": "Card 3: Blurry Motion Photo",
+            "condition": "blurry",
+            "trueClass": "Mango",
+            "simulatedPrediction": "Orange",
+            "simulatedScorePercent": 55,
+            "note": "Motion blur smudges the oval outline into a round blob; causing an uncertain wrong guess."
+          },
+          {
+            "id": "c-crop",
+            "label": "Card 4: Half-Cropped Edge",
+            "condition": "cropped",
+            "trueClass": "Mango",
+            "simulatedPrediction": "Banana",
+            "simulatedScorePercent": 58,
+            "note": "Showing only a thin yellow slice removes shape clues, confusing it with a banana."
+          }
+        ],
+        "questionPrompt": "Based on the four simulated cards above, what is the most accurate conclusion?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "Dim, blurry, or cropped inputs remove key clues, lowering certainty and causing wrong predictions."
+          },
+          {
+            "id": "b",
+            "text": "Blurry photos gave higher scores than clear daylight photos."
+          },
+          {
+            "id": "c",
+            "text": "The classifier always predicted Mango no matter what."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Click at least 3 condition cards above (Clear, Dim, Blurry, Cropped) and compare their scores and guesses."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "sort-pattern",
+      "prompt": "Independent challenge: sort these 4 sample inputs into 'Clear Clues' vs. 'Uncertain / Needs Better Input'.",
+      "config": {
+        "mode": "sort",
+        "attributeName": "input clarity",
+        "categories": [
+          {
+            "id": "clear",
+            "label": "Clear Input Clues"
+          },
+          {
+            "id": "uncertain",
+            "label": "Uncertain / Noisy Input"
+          }
+        ],
+        "items": [
+          {
+            "id": "i1",
+            "label": "Whole neem leaf on plain light paper",
+            "attributes": {
+              "q": "clear"
+            },
+            "allowedCategories": [
+              "clear"
+            ]
+          },
+          {
+            "id": "i2",
+            "label": "Clear front view of a guava in daylight",
+            "attributes": {
+              "q": "clear"
+            },
+            "allowedCategories": [
+              "clear"
+            ]
+          },
+          {
+            "id": "i3",
+            "label": "Shaky blurry photo taken in a dark cupboard",
+            "attributes": {
+              "q": "uncertain"
+            },
+            "allowedCategories": [
+              "uncertain"
+            ]
+          },
+          {
+            "id": "i4",
+            "label": "Tiny corner of a leaf covered by a finger",
+            "attributes": {
+              "q": "uncertain"
+            },
+            "allowedCategories": [
+              "uncertain"
+            ]
+          }
+        ]
+      },
+      "hint": "Separate sharp, whole, well-lit inputs from shaky, dark, or covered inputs."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Why should a human double-check a classifier when an input image is dim, blurry, or partially hidden?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "When lighting or focus is poor, key shape and colour clues disappear so the model's score drops and errors rise.",
+        "Unclear examples invite us to take a clearer picture or ask a human rather than trusting a shaky guess."
+      ],
+      "rubric": [
+        "Links poor image quality to lost clues and higher uncertainty"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Pattern Confidence & Uncertainty Note Card (3–4 steps).",
+      "artifactKind": "dataset-card",
+      "minSteps": 3,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "pc-1",
+          "label": "Clear full view in good light → high steady score",
+          "icon": "sun"
+        },
+        {
+          "id": "pc-2",
+          "label": "Dim or blurry view → lost clues & low certainty",
+          "icon": "check"
+        },
+        {
+          "id": "pc-3",
+          "label": "Cropped view → can confuse similar-coloured objects",
+          "icon": "step"
+        },
+        {
+          "id": "pc-4",
+          "label": "Rule: When uncertain, improve input or check with a human",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Pattern Confidence",
+    "explanation": "When an image is bright and clear, a classifier finds strong matching patterns. When an image is blurry, dim, or partly hidden, the model becomes uncertain; and can even guess confidently wrong.",
+    "everydayExample": "Kiko is testing how a demo classifier reacts to a crystal-clear mango photo vs. a dim, blurry, or half-cropped photo. Inspect the uncertainty scores.",
+    "keyRule": "Correct. Unclear inputs create uncertainty; and a high score still never guarantees perfection."
+  },
+  "workedExample": {
+    "title": "Worked Example: Pattern Confidence",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Observe how input quality (clear vs. blurry/dim/cropped) changes classifier certainty and explain why uncertainty invites human checking.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Unclear inputs create uncertainty; and a high score still never guarantees perfection.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "52% vs 48% is almost a coin flip.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "missionId": "G6-U4-M3",
+  "lessonVersion": 1,
+  "title": "Prototype Build",
+  "scenario": "Turn your Capstone data into a working local prototype. Choose the right computational approach (Decision Tree, Threshold Simulation, or Local kNN Classifier), configure its parameters inline, and compare expected vs. actual test outcomes.",
+  "objective": "Select and configure an appropriate local algorithmic/ML prototype template, test it on held-out cases, and compare expected vs. actual behaviour.",
+  "companion": "Kiko",
+  "connect": {
+    "story": "Smart innovators choose the SIMPLEST transparent tool that solves the problem. Sometimes a 3-rule Decision Tree or Moisture Threshold works better and is easier to explain than a complex ML model.",
+    "priorLink": "Grades 3–6 CT/AI toolbox: decision trees, conditional simulations, and local kNN classifiers.",
+    "predictionQuestion": "When is a transparent Decision Tree or Threshold Rule BETTER than a machine-learning classifier for a school capstone?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "When clear, exact rules exist (like 'turn off fan if room is empty and temp < 28°C') so every decision is 100% transparent and predictable."
+      },
+      {
+        "id": "p2",
+        "text": "Never; you must always use the most complicated AI even when a simple rule works better."
+      },
+      {
+        "id": "p3",
+        "text": "Only when you have zero observations."
+      }
+    ],
+    "predictionNote": "Correct. Pick the clearest, most reliable tool for the job; don't overcomplicate with AI where a clean rule shines."
+  },
+  "offline": {
+    "summary": "Build a physical or paper companion model of your prototype (e.g., laminated sorting tree chart, classroom reminder sign, or test-card flow) and run 5 test cases with a peer team.",
+    "safetyNote": "Build safe classroom prototypes using local materials only; no unapproved cloud accounts or cameras.",
+    "checklist": [
+      "Justify why you picked Decision Tree, Threshold Simulation, or Local Classifier.",
+      "Write down Expected Output BEFORE running each of your 5 test cases.",
+      "Record Actual Output honestly; including any test case that surprised you."
+    ],
+    "recordingPrompt": "Record one difference between Expected and Actual prototype outcomes:",
+    "observationChips": [
+      "Expected our threshold of 30 to catch all peak hours; actual test showed 2 borderline cases at 29.",
+      "Decision Tree prototype was super easy for classmates and teachers to inspect and verify.",
+      "Documented both working cases and edge-case misses honestly for Phase 4 testing."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Paper prototype cards / poster materials"
+    ],
+    "offlineInstructions": [
+      "Guide teams to justify their model choice (Tree vs Simulation vs Local Classifier) rather than defaulting blindly to 'AI'."
+    ],
+    "expectedSolutions": [
+      "q1: 'Choose the simplest transparent model that fits the data and test expected vs actual honestly'.",
+      "q2 (Capstone Phase 3 Prototype Workbench): Choose a local template, tune its threshold/parameter, and enter Expected Outcome (≥10 chars) and Actual Observed Outcome (≥10 chars)."
+    ],
+    "misconceptions": [
+      "Assuming 'more complex AI' is automatically better than a clear rule or simulation."
+    ],
+    "differentiation": [
+      "Support: Match your problem: Yes/No sorting -> Decision Tree; numeric cutoff -> Threshold Simulation; visual/text categories -> Local Classifier.",
+      "Extension: Run a second test with a different parameter value and record how accuracy or alerts changed."
+    ],
+    "review": "Teacher Review Required: inspect working local prototype configuration and expected vs. actual test log.",
+    "noDeviceOption": "Draw your Decision Tree / Threshold Rule flowchart and 5-row Expected vs Actual table on paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why should a Capstone team record their **Expected Outcome** BEFORE running prototype tests and compare it with the **Actual Observed Outcome**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Comparing predictions against real test outputs reveals bugs, threshold mismatches, and hidden assumptions honestly."
+        },
+        {
+          "id": "b",
+          "text": "So you can erase any test case that disagrees with your expectation."
+        },
+        {
+          "id": "c",
+          "text": "Because prototypes always work perfectly on the very first try."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Scientists never change their data to fit their guess; they compare expected vs. actual to improve the prototype.",
+      "feedback": {
+        "correct": "Correct. Discrepancies between expected and actual behaviour drive the best improvements.",
+        "incorrect": "Testing compares what you expected against what actually happened so you can fix real flaws."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "capstone",
+      "prompt": "Capstone Phase 3 (Prototype Build): Choose your inline local prototype template, configure your parameter/threshold, and log Expected vs. Actual test results.",
+      "config": {
+        "phase": "prototype",
+        "disclaimer": "100% Local Browser Prototype: No cloud servers or external accounts required. Teacher review evaluates prototype fit and honest expected-vs-actual testing.",
+        "prototypeTemplates": [
+          {
+            "id": "decision-tree",
+            "title": "Transparent Decision Tree",
+            "summary": "Best for clear Yes/No community sorting rules (e.g., waste bin or library triage)."
+          },
+          {
+            "id": "threshold-sim",
+            "title": "Threshold & Variable Simulation",
+            "summary": "Best for numeric cutoffs & water/energy saving alerts (e.g., moisture < 30 or idle fan > 15 min)."
+          },
+          {
+            "id": "local-knn",
+            "title": "Browser-Local kNN Classifier",
+            "summary": "Best for multi-feature object/pattern classification trained on balanced local observations."
+          }
+        ]
+      },
+      "hint": "Select one of the 3 prototype templates, tune the parameter slider, and write ≥10 characters each for Expected Outcome and Actual Observed Outcome."
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Why did your team choose this specific prototype template (Decision Tree, Simulation, or Local Classifier), and what did testing reveal?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "We chose a Threshold Simulation / Decision Tree because teachers and classmates can inspect every rule transparently.",
+        "Testing expected vs. actual outcomes showed one edge case we need to guard against in Phase 4."
+      ],
+      "rubric": [
+        "Justifies prototype choice clearly",
+        "Compares expected vs actual test behaviour honestly"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Save your Capstone Phase 3 Local Prototype & Test Comparison Card (4 steps).",
+      "artifactKind": "capstone-pitch-board",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "c3-1",
+          "label": "Template selected: transparent local rule/simulation/kNN fit to problem",
+          "icon": "step"
+        },
+        {
+          "id": "c3-2",
+          "label": "Configured parameter/threshold on browser-local workbench",
+          "icon": "sun"
+        },
+        {
+          "id": "c3-3",
+          "label": "Ran held-out test cases comparing Expected vs Actual output",
+          "icon": "check"
+        },
+        {
+          "id": "c3-4",
+          "label": "Logged edge cases honestly for Phase 4 bias & failure testing",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Prototype Build",
+    "explanation": "Smart innovators choose the SIMPLEST transparent tool that solves the problem. Sometimes a 3-rule Decision Tree or Moisture Threshold works better and is easier to explain than a complex ML model.",
+    "everydayExample": "Turn your Capstone data into a working local prototype. Choose the right computational approach (Decision Tree, Threshold Simulation, or Local kNN Classifier), configure its parameters inline, and compare expected vs. actual test outcomes.",
+    "keyRule": "Correct. Pick the clearest, most reliable tool for the job; don't overcomplicate with AI where a clean rule shines."
+  },
+  "workedExample": {
+    "title": "Worked Example: Prototype Build",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Select and configure an appropriate local algorithmic/ML prototype template, test it on held-out cases, and compare expected vs. actual behaviour.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Pick the clearest, most reliable tool for the job; don't overcomplicate with AI where a clean rule shines.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Scientists never change their data to fit their guess; they compare expected vs. actual to improve the prototype.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

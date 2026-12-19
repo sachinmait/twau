@@ -1,0 +1,288 @@
+{
+  "missionId": "G6-U1-M3",
+  "lessonVersion": 1,
+  "title": "Connecting ML to Interactive Apps",
+  "scenario": "Train a real browser-local bag-of-words text sentiment classifier for a classroom feedback app; then intentionally try to break it with negation ('not helpful') and mixed phrases to discover its real limitations.",
+  "objective": "Train a local word-frequency text classifier, evaluate it on disjoint test sentences, test tricky counterexamples, and explain bag-of-words limitations.",
+  "companion": "Binni",
+  "connect": {
+    "story": "Many interactive apps connect a lightweight ML model to buttons or messages. Here you'll train a 100% browser-local Naive Bayes word-count classifier; and see firsthand why counting isolated words gets fooled by 'not good' or sarcasm.",
+    "priorLink": "Science / Math: conditional probability, word frequency counts, and testing edge-case failures.",
+    "predictionQuestion": "A simple bag-of-words classifier sees the sentence 'The game was NOT fun or helpful.' Why might it mistakenly predict POSITIVE?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Because it counts individual words ('fun', 'helpful') separately and ignores how 'not' flips their meaning."
+      },
+      {
+        "id": "p2",
+        "text": "Because it understands sarcasm perfectly."
+      },
+      {
+        "id": "c3",
+        "text": "Because English sentences cannot contain the word 'not'."
+      }
+    ],
+    "predictionNote": "Sharp ML debugging. Bag-of-words models treat sentences like a shuffled jar of words, losing word order and negation."
+  },
+  "offline": {
+    "summary": "Roleplay a 'Jar of Words' classifier in pairs: cut feedback sentences into individual word slips, shake them in a cup so word order disappears, and see how easily 'not great' looks identical to 'great'.",
+    "safetyNote": "Use classroom app feedback phrases only; never write personal comments about classmates.",
+    "checklist": [
+      "Label 8 short app-feedback sentences as Positive or Negative on paper.",
+      "Cut one negation phrase ('not helpful') into single words and notice how order is lost.",
+      "Write 2 counterexamples that break a simple word-count app."
+    ],
+    "recordingPrompt": "Record one counterexample sentence that tricked your word-count classifier:",
+    "observationChips": [
+      "'This app is not helpful at all' triggered positive because of the word 'helpful'.",
+      "Adding more labelled examples improved normal phrases, yet negation still caused mistakes.",
+      "Real apps need human review or clearer buttons instead of blindly trusting sentiment scores."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Sentence strips & scissors for Jar-of-Words negation demo"
+    ],
+    "offlineInstructions": [
+      "Emphasise that this is a genuine browser-local Laplace-smoothed Naive Bayes classifier; no cloud LLM; and optional external tools (ML for Kids / Scratch) are never required."
+    ],
+    "expectedSolutions": [
+      "q1: 'Bag-of-words counts isolated words without understanding grammar, negation, or sarcasm'.",
+      "q2 (Local Toy Text Classifier Lab): Click 'Train & Test Local Sentiment Model', inspect why straightforward sentences match while negation counterexample ('not helpful') misses, test a custom phrase, and choose Option A."
+    ],
+    "misconceptions": [
+      "Assuming a high percentage model score (e.g., 80%) means the app genuinely understands human emotion."
+    ],
+    "differentiation": [
+      "Support: Look at the 'Words Matched' column in the prediction table to see exactly which isolated words drove the prediction.",
+      "Extension: Try adding two new negative training phrases containing 'broken' or 'confusing' and see how the custom test score shifts."
+    ],
+    "review": "Objective check verifies local text model evaluation and counterexample failure diagnosis.",
+    "noDeviceOption": "Run the Jar-of-Words tally on paper for 4 test phrases and record which counterexample failed."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Before connecting a toy sentiment classifier to a school suggestion box, why should developers test negation & sarcasm counterexamples?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Counterexamples reveal real failure modes (like 'not helpful' being misread as positive) before users rely on the app."
+        },
+        {
+          "id": "b",
+          "text": "Counterexamples are only needed if accuracy is 0%."
+        },
+        {
+          "id": "c",
+          "text": "Because word-count models already understand every joke and idiom."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Remember our Grade 5 stress-test lesson: good engineers try to break their own models before launch.",
+      "feedback": {
+        "correct": "Correct. Deliberate counterexample testing exposes hidden language pitfalls early.",
+        "incorrect": "Simple word-count classifiers easily miss negation and sarcasm; so testing counterexamples is essential."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "text-classifier",
+      "prompt": "Train & evaluate our browser-local Naive Bayes sentiment classifier on classroom app reviews, inspect the tricky negation counterexample in the disjoint test table, and test your own tricky phrase.",
+      "config": {
+        "disclaimer": "100% Browser-Local Bag-of-Words Classifier (Laplace-smoothed Naive Bayes): Zero cloud APIs or external LLMs. Notice how isolated word counts work well on clear phrases yet struggle with negation.",
+        "starterTrain": [
+          {
+            "id": "tr1",
+            "text": "Great clear buttons and helpful guide",
+            "label": "positive"
+          },
+          {
+            "id": "tr2",
+            "text": "Fun puzzle easy to use and awesome",
+            "label": "positive"
+          },
+          {
+            "id": "tr3",
+            "text": "Love the bright chart very helpful",
+            "label": "positive"
+          },
+          {
+            "id": "tr4",
+            "text": "Excellent practice clear and smooth",
+            "label": "positive"
+          },
+          {
+            "id": "tr5",
+            "text": "Slow screen confusing buttons and hard",
+            "label": "negative"
+          },
+          {
+            "id": "tr6",
+            "text": "Broken link frustrating bug and stuck",
+            "label": "negative"
+          },
+          {
+            "id": "tr7",
+            "text": "Boring confusing layout very slow",
+            "label": "negative"
+          },
+          {
+            "id": "tr8",
+            "text": "Tiny text hard to read and glitchy",
+            "label": "negative"
+          }
+        ],
+        "disjointTest": [
+          {
+            "id": "te1",
+            "text": "Clear helpful chart and fun practice",
+            "label": "positive"
+          },
+          {
+            "id": "te2",
+            "text": "Confusing slow buttons and frustrating bug",
+            "label": "negative"
+          },
+          {
+            "id": "te3",
+            "text": "Easy smooth layout I love it",
+            "label": "positive"
+          },
+          {
+            "id": "te4",
+            "text": "Not fun not clear and not helpful",
+            "label": "negative",
+            "note": "Negation counterexample: contains 'fun', 'clear', 'helpful' negated by 'not'."
+          }
+        ],
+        "counterexamplePrompt": "Try typing your own tricky sentence (e.g., negation or mixed praise/bug) to test live:",
+        "questionPrompt": "Look at test sentence #4 ('Not fun not clear and not helpful'). Why did the bag-of-words classifier misclassify it as positive?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "It counted isolated positive words ('fun', 'clear', 'helpful') without linking 'not' to the word right after it."
+          },
+          {
+            "id": "b",
+            "text": "It read the test label and chose the opposite on purpose."
+          },
+          {
+            "id": "c",
+            "text": "Because the training set had zero negative examples."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Click 'Train & Test Local Sentiment Model', inspect Row #4 in the Disjoint Test table, then select Option A.",
+      "hintLadder": {
+        "recall": "Bag-of-words models treat every word independently; ignoring how 'not' reverses the next word.",
+        "highlight": "Check the highlighted 'Miss' row for 'Not fun not clear and not helpful' and read its Matched Words column.",
+        "workedExample": "Click Train & Test Local Sentiment Model, then select Option A.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Connecting ML to Interactive Apps\" should you check first?"
+      }
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Summarise your Unit 6.1 findings: how do pixel filters, weighted neural sums, and local word-count classifiers all show that AI works through math patterns rather than conscious understanding?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "All three models compute numbers (edge sums, weighted votes, word probabilities) and can fail on edge cases like negation.",
+        "Understanding the math underneath helps designers add safety checks and never overtrust automated scores."
+      ],
+      "rubric": [
+        "Connects mathematical features/weights/counts to concrete limitations",
+        "Uses accurate non-anthropomorphic language"
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Assemble your Unit 6.1 Feature & Model Simulation Report (4 steps).",
+      "artifactKind": "neural-feature-report",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "u61-1",
+          "label": "Vision layer: 3×3 pixel edge kernels isolate borders numerically",
+          "icon": "sun"
+        },
+        {
+          "id": "u61-2",
+          "label": "Neural vote layer: Σ(x·w) + bias compared to threshold",
+          "icon": "step"
+        },
+        {
+          "id": "u61-3",
+          "label": "Text ML app: local Naive Bayes tested on disjoint messages",
+          "icon": "check"
+        },
+        {
+          "id": "u61-4",
+          "label": "Limitation proved: negation ('not helpful') tricks word-count models",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": false
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Connecting ML to Interactive Apps",
+    "explanation": "Many interactive apps connect a lightweight ML model to buttons or messages. Here you'll train a 100% browser-local Naive Bayes word-count classifier; and see firsthand why counting isolated words gets fooled by 'not good' or sarcasm.",
+    "everydayExample": "Train a real browser-local bag-of-words text sentiment classifier for a classroom feedback app; then intentionally try to break it with negation ('not helpful') and mixed phrases to discover its real limitations.",
+    "keyRule": "Sharp ML debugging. Bag-of-words models treat sentences like a shuffled jar of words, losing word order and negation."
+  },
+  "workedExample": {
+    "title": "Worked Example: Connecting ML to Interactive Apps",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Train a local word-frequency text classifier, evaluate it on disjoint test sentences, test tricky counterexamples, and explain bag-of-words limitations.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Sharp ML debugging. Bag-of-words models treat sentences like a shuffled jar of words, losing word order and negation.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Remember our Grade 5 stress-test lesson: good engineers try to break their own models before launch.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

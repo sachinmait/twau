@@ -1,0 +1,426 @@
+{
+  "missionId": "G3-U1-M4",
+  "lessonVersion": 1,
+  "title": "Debugging Lab",
+  "scenario": "A windy gust scrambled our classroom science cards. Help Nila spot the sequence bugs, repair them, and build your Unit 3.1 Six-Step Nature Flowchart.",
+  "objective": "Identify sequence errors ('bugs') in scrambled routines, repair them cleanly, and produce a bug-free six-step nature flowchart.",
+  "companion": "Nila",
+  "connect": {
+    "story": "In computing, a 'bug' is a mistake in instructions that makes a task go wrong. Debugging means testing calmly, spotting the exact wrong step, and fixing it.",
+    "priorLink": "Unit 3.1 Capstone: combining algorithms, nature decomposition, and step-by-step tracing.",
+    "predictionQuestion": "Look at this scrambled brushing-teeth routine: 1. Rinse mouth → 2. Put toothpaste on brush → 3. Brush teeth. Which step is in the wrong place?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "'Rinse mouth' is too early; it belongs AFTER brushing teeth."
+      },
+      {
+        "id": "p2",
+        "text": "All three steps are already in working order."
+      },
+      {
+        "id": "p3",
+        "text": "You should throw away all three cards."
+      }
+    ],
+    "predictionNote": "Nice catch. Debugging keeps the good steps and moves only what broke the sequence."
+  },
+  "offline": {
+    "summary": "Write a 4–6 step routine on paper cards, swap two cards on purpose to plant a bug, and exchange decks with a classmate to debug each other's algorithms.",
+    "safetyNote": "Use kind, encouraging peer feedback: describe the step that needs moving, never tease a classmate.",
+    "checklist": [
+      "Create a 6-step nature or classroom card deck and plant exactly ONE sequence bug.",
+      "Swap decks with a partner and trace their cards aloud to find the planted bug.",
+      "Explain why moving that card fixes the algorithm."
+    ],
+    "recordingPrompt": "Record one bug you found or fixed during peer card debugging:",
+    "observationChips": [
+      "Found a step that used an item before collecting it.",
+      "Swapped two scrambled nature stages back into real order.",
+      "Checked every adjacent pair from Step 1 to Step 6."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Blank cards for peer-debugging swap",
+      "A4 Nature Flowchart sheet (optional print)",
+      "Coloured pencils"
+    ],
+    "offlineInstructions": [
+      "Introduce 'bug' and 'debugging' using a funny scrambled morning routine on the board.",
+      "Have pairs swap intentionally scrambled science/recipe decks and trace them step by step.",
+      "Guide learners to finalize their Unit 3.1 assessment artifact: an illustrated 6-step Nature Flowchart with zero sequence bugs."
+    ],
+    "expectedSolutions": [
+      "q1: 'Put on shoes before putting on socks' is the sequence bug.",
+      "q2 (Seed germination debug): Soak or plant seed → Water soil → Root pushes down → Shoot sprouts up → Green leaves open.",
+      "q3 (6-step classroom compost debug): Collect fruit peels → Chop into small pieces → Place in compost bin → Add dry brown leaves → Turn & keep slightly damp → Wait for dark rich compost.",
+      "q5 (Unit 3.1 Artifact): Exactly 6 ordered steps of a nature process with zero sequence bugs."
+    ],
+    "misconceptions": [
+      "Treating bugs as failure rather than normal clues; emphasise that programmers expect bugs and verify fixes methodically."
+    ],
+    "differentiation": [
+      "Support: Highlight the single out-of-place card in q2 before attempting the 6-step q3 debug.",
+      "Extension: Try the Replay Variant (6-step Monsoon Water Cycle debug) and explain why the cycle loops."
+    ],
+    "review": "Unit 3.1 Capstone Artifact Check: Verify the learner's 6-step Nature Flowchart has 6 distinct, causally valid steps with zero sequence bugs.",
+    "noDeviceOption": "Debug printed scrambled card strips and draw the final 6-step Nature Flowchart in a notebook."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Spot the bug. Which pair of morning steps is in an impossible order?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Put on shoes, then put on socks"
+        },
+        {
+          "id": "b",
+          "text": "Wake up, then brush teeth"
+        },
+        {
+          "id": "c",
+          "text": "Pack books, then zip the school bag"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ask which item goes on your feet first before the other.",
+      "hintLadder": {
+        "recall": "You cannot pull socks underneath shoes that are already on.",
+        "highlight": "Check the shoes-and-socks option.",
+        "workedExample": "'Put on shoes, then put on socks' is the sequence bug.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Debugging Lab\" should you check first?"
+      },
+      "feedback": {
+        "correct": "Bug spotted. Socks must go on before shoes.",
+        "incorrect": "That routine actually works in order; look for the pair where the first step blocks the second."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "reorder",
+      "prompt": "Debug this scrambled bean-seed germination sequence so every biological stage happens in true order.",
+      "cards": [
+        {
+          "id": "plant",
+          "text": "Plant bean seed in soil"
+        },
+        {
+          "id": "water",
+          "text": "Water the soil gently"
+        },
+        {
+          "id": "root",
+          "text": "Tiny root pushes downward"
+        },
+        {
+          "id": "shoot",
+          "text": "Green shoot sprouts above soil"
+        },
+        {
+          "id": "leaves",
+          "text": "First leaves open in sunlight"
+        }
+      ],
+      "initialOrder": [
+        "plant",
+        "shoot",
+        "water",
+        "root",
+        "leaves"
+      ],
+      "expectedOrder": [
+        "plant",
+        "water",
+        "root",
+        "shoot",
+        "leaves"
+      ],
+      "workedOrder": [
+        "plant",
+        "water",
+        "root",
+        "shoot",
+        "leaves"
+      ],
+      "hint": "A shoot cannot sprout before the soil is watered and the root pushes down.",
+      "hintLadder": {
+        "recall": "Water wakes up the planted seed; the root grows before the shoot appears.",
+        "highlight": "Move 'Green shoot sprouts above soil' down so it comes AFTER 'Tiny root pushes downward'.",
+        "workedExample": "Plant bean seed → Water soil → Tiny root pushes down → Green shoot sprouts → First leaves open.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Debugging Lab\" should you check first?"
+      },
+      "feedback": {
+        "correct": "Bug fixed. Now the seed gets water, grows its root, sprouts a shoot, and opens its leaves.",
+        "incorrect": "Check the biology: water comes before sprouting, and the root grows before the shoot rises above soil."
+      }
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "reorder",
+      "prompt": "Independent debugging challenge: repair this scrambled 6-step school garden compost sequence.",
+      "cards": [
+        {
+          "id": "collect",
+          "text": "Collect clean fruit & vegetable peels"
+        },
+        {
+          "id": "chop",
+          "text": "Tear or chop peels into small bits"
+        },
+        {
+          "id": "bin",
+          "text": "Place bits into the school compost bin"
+        },
+        {
+          "id": "brown",
+          "text": "Cover with dry brown garden leaves"
+        },
+        {
+          "id": "turn",
+          "text": "Turn and keep slightly damp each week"
+        },
+        {
+          "id": "soil",
+          "text": "Use finished dark compost on garden beds"
+        }
+      ],
+      "initialOrder": [
+        "collect",
+        "bin",
+        "soil",
+        "chop",
+        "brown",
+        "turn"
+      ],
+      "requiresBefore": [
+        [
+          "collect",
+          "chop"
+        ],
+        [
+          "chop",
+          "bin"
+        ],
+        [
+          "bin",
+          "brown"
+        ],
+        [
+          "brown",
+          "turn"
+        ],
+        [
+          "turn",
+          "soil"
+        ]
+      ],
+      "workedOrder": [
+        "collect",
+        "chop",
+        "bin",
+        "brown",
+        "turn",
+        "soil"
+      ],
+      "hint": "Finished compost cannot be used on garden beds until after peels are chopped, placed in the bin, covered, and turned.",
+      "hintLadder": {
+        "recall": "Check where 'Use finished dark compost' is sitting right now; it belongs at the very end.",
+        "highlight": "Move 'Tear or chop peels' right after 'Collect', and move 'Use finished dark compost' to Step 6.",
+        "workedExample": "Collect peels → Chop into small bits → Place in bin → Cover with dry leaves → Turn & keep damp → Use finished compost.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Debugging Lab\" should you check first?"
+      },
+      "feedback": {
+        "correct": "Zero bugs remaining. Every step of school composting is in clear causal order.",
+        "incorrect": "Trace carefully from collecting peels to finished compost; one step is still out of order."
+      },
+      "replayVariant": {
+        "label": "Replay Variant: 6-Step Monsoon Rain Scenario",
+        "prompt": "New challenge variant: debug this scrambled 6-step monsoon rain scenario from sunny lake to flowing stream.",
+        "cards": [
+          {
+            "id": "warm",
+            "text": "Sunlight warms water in lakes and ponds"
+          },
+          {
+            "id": "evap",
+            "text": "Water evaporates into invisible water vapor"
+          },
+          {
+            "id": "rise",
+            "text": "Warm vapor rises high into cooler air"
+          },
+          {
+            "id": "cloud",
+            "text": "Vapor cools and condenses into rain clouds"
+          },
+          {
+            "id": "rain",
+            "text": "Heavy droplets fall as monsoon rain"
+          },
+          {
+            "id": "flow",
+            "text": "Rainwater flows into soil, streams, and ponds"
+          }
+        ],
+        "initialOrder": [
+          "warm",
+          "cloud",
+          "evap",
+          "rise",
+          "flow",
+          "rain"
+        ],
+        "expectedOrder": [
+          "warm",
+          "evap",
+          "rise",
+          "cloud",
+          "rain",
+          "flow"
+        ],
+        "workedOrder": [
+          "warm",
+          "evap",
+          "rise",
+          "cloud",
+          "rain",
+          "flow"
+        ],
+        "hint": "Clouds form AFTER warm water evaporates and rises; rain falls BEFORE flowing into streams.",
+        "feedback": {
+          "correct": "Correct debugging. Your 6-step monsoon rain sequence is scientifically accurate.",
+          "incorrect": "Trace the heat and water path: warm → evaporate → rise → condense into clouds → rain → flow."
+        }
+      }
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Describe one sequence bug you fixed today and explain how you checked that your repaired order works.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "I moved 'Water the soil' before 'Tiny root pushes downward' because a dry seed cannot sprout.",
+        "I moved 'Use finished dark compost' to Step 6 because compost needs time to break down first.",
+        "I checked every pair from Step 1 to Step 6 to be sure no step needed something from later."
+      ],
+      "rubric": [
+        "Identifies the specific bug that was moved",
+        "Explains why the original order failed",
+        "Explains how the repaired sequence was verified"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Unit 3.1 Capstone Artifact: Compose an illustrated 6-Step Nature Flowchart with zero sequence bugs (select and order exactly 6 stages).",
+      "artifactKind": "sequence-flowchart",
+      "minSteps": 6,
+      "maxSteps": 6,
+      "suggestedSteps": [
+        {
+          "id": "n-pot",
+          "label": "Prepare clean garden pot with soil",
+          "icon": "soil"
+        },
+        {
+          "id": "n-seed",
+          "label": "Plant bean seed at gentle depth",
+          "icon": "seed"
+        },
+        {
+          "id": "n-water",
+          "label": "Water soil gently",
+          "icon": "water"
+        },
+        {
+          "id": "n-sun",
+          "label": "Place pot in warm morning sunlight",
+          "icon": "sun"
+        },
+        {
+          "id": "n-sprout",
+          "label": "Root anchors and green shoot sprouts",
+          "icon": "sprout"
+        },
+        {
+          "id": "n-flower",
+          "label": "Healthy leaves and flower bloom",
+          "icon": "flower"
+        },
+        {
+          "id": "n-egg",
+          "label": "Butterfly lays eggs on leaf",
+          "icon": "egg"
+        },
+        {
+          "id": "n-larva",
+          "label": "Caterpillar hatches and eats",
+          "icon": "larva"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Combining decomposition, order and flowcharts",
+    "explanation": "A flowchart uses ordered boxes and arrows to show a complete process clearly so another person can follow it without guessing.",
+    "everydayExample": "A classroom chart showing how rainwater travels from roof to gutter, leaf filter, tank and garden uses six ordered boxes joined by arrows.",
+    "keyRule": "Each box should name one clear action, connected by arrows in working order."
+  },
+  "workedExample": {
+    "title": "Worked Example: Checking a 4-Box Rainwater Flowchart",
+    "summary": "Watch how Binni verifies each arrow in a nature flowchart.",
+    "steps": [
+      {
+        "label": "1. Start with the source (Rain falls on roof)",
+        "detail": "Box 1 tells the reader where the process begins.",
+        "whyItWorks": "A clear starting box prevents confusion."
+      },
+      {
+        "label": "2. Check middle steps (Gutter -> Leaf filter -> Storage tank)",
+        "detail": "Each arrow shows what happens next.",
+        "whyItWorks": "Filtering leaves before the tank keeps stored water clean."
+      },
+      {
+        "label": "3. End with the outcome (Water the garden)",
+        "detail": "Box 4 shows the final result of the process.",
+        "whyItWorks": "Checking start, middle and end confirms no step is missing."
+      }
+    ]
+  }
+}

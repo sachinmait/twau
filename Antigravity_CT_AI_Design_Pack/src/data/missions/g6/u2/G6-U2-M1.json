@@ -1,0 +1,234 @@
+{
+  "missionId": "G6-U2-M1",
+  "lessonVersion": 1,
+  "title": "Next-Word Prediction",
+  "scenario": "How do text generators write fluent sentences; and why can they still invent fake facts ('hallucinations')? Inspect our corpus-derived next-word frequency table (exact 3:1 ratio!) and sample next words using seeded probability.",
+  "objective": "Count corpus next-word transitions, interpret exact percentage shares (e.g., 3:1 = 75% vs 25%), sample with seeded probability, and explain why plausible wording is not verified truth.",
+  "companion": "Nila",
+  "connect": {
+    "story": "This lab is an EXPLICITLY SIMPLIFIED word-frequency game; NOT a large language model (LLM) and NOT a thinking mind. Yet it illustrates one core truth about generative text AI: predicting likely next tokens optimises for fluency, NOT factual verification.",
+    "priorLink": "Language / Math: ratios (3:1), fractions to percentages (75% / 25%), and probability.",
+    "predictionQuestion": "In a small text corpus, the word 'sun' is followed by 'shines' 3 times and 'sets' 1 time. What are the exact next-word probabilities after 'sun'?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "'shines' = 3/4 (75%) and 'sets' = 1/4 (25%)."
+      },
+      {
+        "id": "p2",
+        "text": "'shines' = 50% and 'sets' = 50%."
+      },
+      {
+        "id": "p3",
+        "text": "'shines' = 100% because 'sets' never counts."
+      }
+    ],
+    "predictionNote": "Correct. 3 out of 4 occurrences = 75%, and 1 out of 4 = 25%."
+  },
+  "offline": {
+    "summary": "Play the Classroom Dice/Slip Next-Word Game: write 3 slips saying 'shines' and 1 slip saying 'sets' into an envelope labelled 'sun'; draw with replacement 8 times to experience 3:1 probabilistic continuation.",
+    "safetyNote": "Classroom probability game only; no live external chatbots or AI APIs.",
+    "checklist": [
+      "Tally every word that follows 'sun' and 'rain' in the 6-sentence mini-corpus.",
+      "Convert counts into exact fractions and percentages (3/4 = 75%, 1/4 = 25%).",
+      "Discuss why a system that picks plausible-sounding words can still produce false statements."
+    ],
+    "recordingPrompt": "Record one observation from your dice/frequency word game:",
+    "observationChips": [
+      "After 'sun', 'shines' appeared 3 times (75%) and 'sets' appeared 1 time (25%); exact 3:1 ratio.",
+      "Even with 75% weight on 'shines', probabilistic sampling occasionally picked 'sets'.",
+      "Fluent continuation comes from word frequencies; not from checking a textbook or knowing truth."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Paper envelopes & word slips for 3:1 frequency drawing game"
+    ],
+    "offlineInstructions": [
+      "State clearly: this interactive bigram table is a simplified educational frequency model, NOT an LLM; yet it accurately demonstrates why next-token probability is separate from factual truth."
+    ],
+    "expectedSolutions": [
+      "q1: 'Next-word prediction picks statistically plausible continuations from text patterns, not verified facts'.",
+      "q2 (3:1 Next-Word Frequency Lab): After 'sun', 'shines' = 3 (75%) and 'sets' = 1 (25%). Sample at least 2 seeded continuations and select Option A."
+    ],
+    "misconceptions": [
+      "Thinking generative AI looks up verified encyclopedia facts every time it writes a confident-sounding sentence.",
+      "Confusing a toy 2-word frequency model with a full neural LLM."
+    ],
+    "differentiation": [
+      "Support: Keep Context Word on 'sun', read the exact Count (3 vs 1) and Share (75% vs 25%) rows, and click 'Sample Next Word (Seeded)' twice.",
+      "Extension: Switch Context Word to 'rain' or 'garden' and compute the exact fraction for each candidate."
+    ],
+    "review": "Objective check verifies exact 3:1 frequency interpretation, seeded sampling, and non-LLM hallucination literacy.",
+    "noDeviceOption": "Build the bigram frequency table on paper from the 6 corpus sentences and sample with a 4-sided spinner or slips."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why can a generative AI write a super smooth, confident sentence containing a completely invented date or fake book title (an 'AI hallucination')?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because predicting statistically likely next words produces fluent patterns; it does not guarantee factual accuracy unless verified against real sources."
+        },
+        {
+          "id": "b",
+          "text": "Because AI systems have human feelings and like to tell jokes."
+        },
+        {
+          "id": "c",
+          "text": "Because fluent grammar always proves a sentence is true."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Fluency (sounding smooth) and accuracy (matching real-world facts) are two different things.",
+      "feedback": {
+        "correct": "Critical AI literacy mastered. Smooth wording is pattern prediction, never proof of truth.",
+        "incorrect": "Generative text models predict plausible word sequences; they do not automatically verify truth."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "text-predict",
+      "prompt": "Inspect this transparent 6-sentence classroom mini-corpus. Verify the exact 3:1 frequency table after `'sun'`, run at least 2 seeded samples, and answer the analysis question.",
+      "config": {
+        "disclaimer": "Explicitly Simplified Frequency Model (NOT an LLM, NOT conscious): Counts exact next-word pairs from the 6 classroom sentences below and samples deterministically using a local seeded PRNG.",
+        "corpusSentences": [
+          "The bright sun shines over the school garden.",
+          "Every morning the sun shines on green leaves.",
+          "After rain the sun shines warm and clear.",
+          "In evening the sun sets behind tall trees.",
+          "Cool rain helps the school garden grow.",
+          "Steady rain fills the garden pond."
+        ],
+        "focusWord": "sun",
+        "expectedTopWord": "shines",
+        "expectedTopPercent": 75,
+        "questionPrompt": "Inspecting the corpus table after 'sun' (`shines`: 3 = 75%, `sets`: 1 = 25%), what does this simplified frequency game teach us?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "Output choices come from statistical counts in training text (3:1 = 75% vs 25%), NOT from the computer understanding astronomy or verifying facts."
+          },
+          {
+            "id": "b",
+            "text": "This 6-sentence table is a full conscious LLM that understands weather."
+          },
+          {
+            "id": "c",
+            "text": "The word 'sets' has 0% chance of ever being sampled."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Click 'Sample Next Word (Seeded)' at least twice while viewing 'sun' (shines 75%, sets 25%), then choose Option A.",
+      "hintLadder": {
+        "recall": "Count how many times 'shines' vs 'sets' follows 'sun' in the 6 sentences above.",
+        "highlight": "3 out of 4 = 75% ('shines') and 1 out of 4 = 25% ('sets'). Click Sample at least twice, then select Option A.",
+        "workedExample": "Click Sample Next Word (Seeded) twice, then select Option A.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Next-Word Prediction\" should you check first?"
+      }
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Explain why two students asking the same text generator the same question can receive slightly different answers; and why BOTH answers still need fact-checking.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Probabilistic sampling picks from weighted next-word candidates, so runs can vary between likely options like 'shines' (75%) and 'sets' (25%).",
+        "Because next-word prediction optimises for plausible phrasing rather than verified sources, every factual claim must be checked."
+      ],
+      "rubric": [
+        "Explains probabilistic sampling accurately",
+        "Connects next-token prediction to need for human fact-checking"
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Next-Word Frequency & Hallucination Literacy Card (4 steps).",
+      "artifactKind": "ai-verification-report",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "nw-1",
+          "label": "Corpus tally: after 'sun', 'shines' = 3 (75%) & 'sets' = 1 (25%)",
+          "icon": "sun"
+        },
+        {
+          "id": "nw-2",
+          "label": "Seeded sampling chooses weighted candidates probabilistically",
+          "icon": "step"
+        },
+        {
+          "id": "nw-3",
+          "label": "Scope note: simplified bigram frequency model, NOT a full LLM",
+          "icon": "check"
+        },
+        {
+          "id": "nw-4",
+          "label": "Key rule: fluent text ≠ verified fact; always check real sources",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": false
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Next-Word Prediction",
+    "explanation": "This lab is an EXPLICITLY SIMPLIFIED word-frequency game; NOT a large language model (LLM) and NOT a thinking mind. Yet it illustrates one core truth about generative text AI: predicting likely next tokens optimises for fluency, NOT factual verification.",
+    "everydayExample": "How do text generators write fluent sentences; and why can they still invent fake facts ('hallucinations')? Inspect our corpus-derived next-word frequency table (exact 3:1 ratio!) and sample next words using seeded probability.",
+    "keyRule": "Correct. 3 out of 4 occurrences = 75%, and 1 out of 4 = 25%."
+  },
+  "workedExample": {
+    "title": "Worked Example: Next-Word Prediction",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Count corpus next-word transitions, interpret exact percentage shares (e.g., 3:1 = 75% vs 25%), sample with seeded probability, and explain why plausible wording is not verified truth.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. 3 out of 4 occurrences = 75%, and 1 out of 4 = 25%.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Fluency (sounding smooth) and accuracy (matching real-world facts) are two different things.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

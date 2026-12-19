@@ -1,0 +1,331 @@
+{
+  "missionId": "G3-U3-M1",
+  "lessonVersion": 1,
+  "title": "Machine vs. Human",
+  "scenario": "Binni is comparing a classroom broom, a ceiling fan, and an automatic sliding door. Help map each one's Input, Process, and Output; and spot which ones use sensors.",
+  "objective": "Explain the Input → Process → Output model and distinguish manual tools, switch-controlled machines, and sensor-driven machines.",
+  "companion": "Binni",
+  "connect": {
+    "story": "Not every helpful tool is a 'smart' machine; and even a sensor-driven sliding door is NOT thinking or alive; it simply follows an Input → Process → Output rule.",
+    "priorLink": "TWAU / Science: everyday tools at home and school.",
+    "predictionQuestion": "Which of these reacts automatically using an electronic sensor without anyone flipping a switch?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "An automatic sliding door with a motion sensor"
+      },
+      {
+        "id": "p2",
+        "text": "A wooden classroom broom"
+      },
+      {
+        "id": "p3",
+        "text": "A regular ceiling fan controlled only by a wall switch"
+      }
+    ],
+    "predictionNote": "Correct. The sliding door uses a motion sensor as its input; yet it still just follows a simple programmed rule, not human thought."
+  },
+  "offline": {
+    "summary": "Walk around the classroom safely and list 3 objects: one manual tool (chalk/broom), one switch machine (fan/light), and one sensor device (if present or pictured).",
+    "safetyNote": "Never touch electrical sockets or open switchboards; observe safely with your eyes only.",
+    "checklist": [
+      "Name one manual tool that needs human muscle the whole time.",
+      "Name one regular machine started by a human button or switch.",
+      "Discuss aloud why an automatic door is sensor-driven, not 'alive'."
+    ],
+    "recordingPrompt": "Record one classroom observation comparing manual tools and machines:",
+    "observationChips": [
+      "A broom stops moving the moment a person stops pushing it.",
+      "A ceiling fan runs only after a human flips the wall switch.",
+      "An automatic door senses motion and follows a built-in open rule."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Picture cards of a broom, ceiling fan, automatic sliding door, and hand-sanitizer dispenser"
+    ],
+    "offlineInstructions": [
+      "Act out Input → Process → Output using a classroom volunteer as a 'sliding door' reacting to a waved hand.",
+      "Clarify explicitly: automated sensor machines are not automatically AI and never have feelings."
+    ],
+    "expectedSolutions": [
+      "q1: 'Sensor-driven machines react to sensor inputs using rules, not feelings'.",
+      "q2 (IPO Map): Broom (Human push → Sweeps floor → Dust moves); Ceiling Fan (Wall switch ON → Electric motor spins → Cool airflow); Automatic Sliding Door (Motion sensor detects person → If motion then open rule → Door slides open).",
+      "q3 (Sort): Manual = Broom, Scissors; Switch/Regular = Ceiling fan, Toaster; Sensor-driven = Automatic door, Sensor tap."
+    ],
+    "misconceptions": [
+      "Calling any electronic or sensor-driven machine 'AI' or saying it 'decides like a person'."
+    ],
+    "differentiation": [
+      "Support: Focus on Input and Output first before adding the Process rule.",
+      "Extension: Ask what happens if the motion sensor is blocked by a sticker."
+    ],
+    "review": "Confirm learner accurately separates manual tools from sensor-driven automation.",
+    "noDeviceOption": "Complete the 3-row IPO table on paper using drawn cards."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why does an automatic sliding door open when someone walks near it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Its sensor detects motion (Input) and follows a programmed rule (Process) to slide open (Output)."
+        },
+        {
+          "id": "b",
+          "text": "The door feels excited to greet visitors."
+        },
+        {
+          "id": "c",
+          "text": "The door is guessing with no input at all."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think Input → Process → Output: machines follow rules, not feelings.",
+      "feedback": {
+        "correct": "Exactly. Sensors detect an input and follow a programmed rule; no feelings involved.",
+        "incorrect": "Machines do not have feelings or guess blindly; they respond to inputs using rules."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "ipo",
+      "prompt": "Map the Input, Process, and Output for a Broom, Ceiling Fan, and Automatic Sliding Door.",
+      "config": {
+        "rows": [
+          {
+            "id": "broom",
+            "deviceName": "Classroom Broom",
+            "deviceCategory": "manual-tool",
+            "expectedInput": "Human hand pushes handle",
+            "expectedProcess": "Bristles brush across floor",
+            "expectedOutput": "Dust moves into a pile"
+          },
+          {
+            "id": "fan",
+            "deviceName": "Ceiling Fan",
+            "deviceCategory": "timed-or-switch-machine",
+            "expectedInput": "Human flips wall switch ON",
+            "expectedProcess": "Electricity turns motor",
+            "expectedOutput": "Blades spin and blow air"
+          },
+          {
+            "id": "door",
+            "deviceName": "Automatic Sliding Door",
+            "deviceCategory": "sensor-smart-machine",
+            "expectedInput": "Motion sensor detects person",
+            "expectedProcess": "Rule: If motion detected, open",
+            "expectedOutput": "Door slides open smoothly"
+          }
+        ],
+        "inputOptions": [
+          "Human hand pushes handle",
+          "Human flips wall switch ON",
+          "Motion sensor detects person"
+        ],
+        "processOptions": [
+          "Bristles brush across floor",
+          "Electricity turns motor",
+          "Rule: If motion detected, open"
+        ],
+        "outputOptions": [
+          "Dust moves into a pile",
+          "Blades spin and blow air",
+          "Door slides open smoothly"
+        ]
+      },
+      "hint": "Match each device's trigger (Input) with what happens inside (Process) and the visible result (Output)."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "sort-pattern",
+      "prompt": "Independent challenge: sort these 6 everyday devices into Manual Tool, Regular Switch Machine, or Sensor-Driven Machine.",
+      "config": {
+        "mode": "sort",
+        "attributeName": "control type",
+        "categories": [
+          {
+            "id": "manual",
+            "label": "Manual Tool"
+          },
+          {
+            "id": "switch",
+            "label": "Switch Machine"
+          },
+          {
+            "id": "sensor",
+            "label": "Sensor-Driven Machine"
+          }
+        ],
+        "items": [
+          {
+            "id": "broom",
+            "label": "Classroom broom",
+            "attributes": {
+              "type": "manual"
+            },
+            "allowedCategories": [
+              "manual"
+            ]
+          },
+          {
+            "id": "pencil",
+            "label": "Pencil sharpener (hand)",
+            "attributes": {
+              "type": "manual"
+            },
+            "allowedCategories": [
+              "manual"
+            ]
+          },
+          {
+            "id": "fan",
+            "label": "Wall-switch ceiling fan",
+            "attributes": {
+              "type": "switch"
+            },
+            "allowedCategories": [
+              "switch"
+            ]
+          },
+          {
+            "id": "bell",
+            "label": "Push-button school bell",
+            "attributes": {
+              "type": "switch"
+            },
+            "allowedCategories": [
+              "switch"
+            ]
+          },
+          {
+            "id": "tap",
+            "label": "Motion-sensor water tap",
+            "attributes": {
+              "type": "sensor"
+            },
+            "allowedCategories": [
+              "sensor"
+            ]
+          },
+          {
+            "id": "lamp",
+            "label": "Dusk-sensor street light",
+            "attributes": {
+              "type": "sensor"
+            },
+            "allowedCategories": [
+              "sensor"
+            ]
+          }
+        ]
+      },
+      "hint": "Ask: does it need hand force, a human switch, or an automatic sensor (motion/light)?"
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Explain one difference between a regular ceiling fan and an automatic sensor door.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "A ceiling fan waits for a human to press a switch, while a sensor door detects motion automatically.",
+        "Neither the fan nor the sensor door has feelings; both just follow rules."
+      ],
+      "rubric": [
+        "Names both devices",
+        "Distinguishes switch input from sensor input"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Create a 3–5 step IPO Comparison Card showing how a sensor-driven machine works.",
+      "artifactKind": "smart-device-card",
+      "minSteps": 3,
+      "maxSteps": 5,
+      "suggestedSteps": [
+        {
+          "id": "i-sense",
+          "label": "Input: Sensor detects motion or light",
+          "icon": "sun"
+        },
+        {
+          "id": "i-rule",
+          "label": "Process: Check programmed If-rule",
+          "icon": "check"
+        },
+        {
+          "id": "i-out",
+          "label": "Output: Open door or turn on light",
+          "icon": "step"
+        },
+        {
+          "id": "i-stop",
+          "label": "Wait safely when input stops",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Machine vs. Human",
+    "explanation": "Not every helpful tool is a 'smart' machine; and even a sensor-driven sliding door is NOT thinking or alive; it simply follows an Input → Process → Output rule.",
+    "everydayExample": "Binni is comparing a classroom broom, a ceiling fan, and an automatic sliding door. Help map each one's Input, Process, and Output; and spot which ones use sensors.",
+    "keyRule": "Correct. The sliding door uses a motion sensor as its input; yet it still just follows a simple programmed rule, not human thought."
+  },
+  "workedExample": {
+    "title": "Worked Example: Machine vs. Human",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Explain the Input → Process → Output model and distinguish manual tools, switch-controlled machines, and sensor-driven machines.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. The sliding door uses a motion sensor as its input; yet it still just follows a simple programmed rule, not human thought.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think Input → Process → Output: machines follow rules, not feelings.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

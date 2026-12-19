@@ -1,0 +1,327 @@
+{
+  "missionId": "G3-U2-M2",
+  "lessonVersion": 1,
+  "title": "Pattern Rules",
+  "scenario": "Tara is admiring festive rangoli borders and woven handloom cloth. Help spot the repeating core in textile, rangoli, and number patterns.",
+  "objective": "Identify the repeating core of visual and numeric patterns and predict the next elements using the rule.",
+  "companion": "Tara",
+  "connect": {
+    "story": "Patterns appear everywhere; in handloom sarees, rangoli courtyards, leaf veins, and skip-counting in math. Finding the repeating core lets us predict what comes next.",
+    "priorLink": "TWAU / Math: rangoli borders, textile motifs, and number sequences.",
+    "predictionQuestion": "In the border Star, Dot, Dot, Star, Dot, Dot, what comes right after the second Dot?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Star — because the core (Star, Dot, Dot) repeats again."
+      },
+      {
+        "id": "p2",
+        "text": "Four Dots in a row."
+      },
+      {
+        "id": "p3",
+        "text": "We can never tell."
+      }
+    ],
+    "predictionNote": "Correct. Spotting the 3-item core (Star, Dot, Dot) lets you extend the border as far as you want."
+  },
+  "offline": {
+    "summary": "Create a repeating rangoli or textile strip on paper using coloured shapes, leaves, or stamp blocks, then cover the last two tiles and ask a partner to predict them.",
+    "safetyNote": "Use washable crayons, paper cutouts, or chalk on approved classroom mats.",
+    "checklist": [
+      "Design a repeating core of 2 or 3 shapes (e.g., Triangle–Circle–Circle).",
+      "Repeat your core at least 3 times in a neat row.",
+      "Hide the last 2 tiles and check whether a classmate can predict them and state your rule."
+    ],
+    "recordingPrompt": "Record the repeating rule you built offline:",
+    "observationChips": [
+      "My rangoli core repeated Lotus–Star–Star three times.",
+      "My partner spotted the rule after seeing two full repeats.",
+      "Skip-counting by 5s makes a growing number pattern."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Coloured paper shapes or square grid paper",
+      "Crayons/pencils"
+    ],
+    "offlineInstructions": [
+      "Display an Indian handloom border or rangoli strip and trace the repeating unit aloud.",
+      "Have learners create their own AB, ABB, or ABC tile strip and challenge a peer to extend it."
+    ],
+    "expectedSolutions": [
+      "q1: 'Lotus, Dot' (repeats AB).",
+      "q2 (Rangoli border): Next two tiles = Lotus, Star; Rule = Repeat (Lotus, Star, Dot).",
+      "q3 (Number pattern): 2, 4, 6, 8, 10 → Next two = 12, 14; Rule = Add 2 each step."
+    ],
+    "misconceptions": [
+      "Looking only at the last tile instead of finding the full repeating unit from the start."
+    ],
+    "differentiation": [
+      "Support: Clap the pattern aloud (Clap–Tap–Tap) to hear the core.",
+      "Extension: Try the Replay Variant skip-counting by 5s."
+    ],
+    "review": "Confirm learner states the explicit rule rather than guessing randomly.",
+    "noDeviceOption": "Draw both tile patterns and number strips on squared notebook paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Look at this handloom border: Diamond, Leaf, Diamond, Leaf, Diamond, Leaf. What is the repeating core?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Diamond, Leaf"
+        },
+        {
+          "id": "b",
+          "text": "Leaf, Leaf, Leaf"
+        },
+        {
+          "id": "c",
+          "text": "Diamond, Diamond"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Find the shortest group of tiles that repeats over and over.",
+      "feedback": {
+        "correct": "Correct. The 2-tile core 'Diamond, Leaf' repeats cleanly.",
+        "incorrect": "Look at the first two tiles: 'Diamond, Leaf' repeats again and again."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "sort-pattern",
+      "prompt": "Extend this rangoli tile border by filling the next 2 tiles and picking its repeating rule.",
+      "config": {
+        "mode": "pattern",
+        "sequence": [
+          "Lotus",
+          "Star",
+          "Dot",
+          "Lotus",
+          "Star",
+          "Dot"
+        ],
+        "blanksCount": 2,
+        "choices": [
+          "Lotus",
+          "Star",
+          "Dot"
+        ],
+        "expectedNext": [
+          "Lotus",
+          "Star"
+        ],
+        "ruleOptions": [
+          {
+            "id": "r1",
+            "text": "Repeat the 3-tile core: Lotus → Star → Dot"
+          },
+          {
+            "id": "r2",
+            "text": "Repeat only Lotus → Lotus"
+          },
+          {
+            "id": "r3",
+            "text": "Reverse the order every tile"
+          }
+        ],
+        "expectedRuleId": "r1"
+      },
+      "hint": "After Dot finishes the second group, the core starts over with Lotus, then Star."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "sort-pattern",
+      "prompt": "Independent challenge: extend this number sequence by 2 numbers and pick the rule.",
+      "config": {
+        "mode": "pattern",
+        "sequence": [
+          "2",
+          "4",
+          "6",
+          "8",
+          "10"
+        ],
+        "blanksCount": 2,
+        "choices": [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15"
+        ],
+        "expectedNext": [
+          "12",
+          "14"
+        ],
+        "ruleOptions": [
+          {
+            "id": "r1",
+            "text": "Add 2 to the previous number each time"
+          },
+          {
+            "id": "r2",
+            "text": "Add 1 to the previous number each time"
+          },
+          {
+            "id": "r3",
+            "text": "Repeat 2 and 4 forever"
+          }
+        ],
+        "expectedRuleId": "r1"
+      },
+      "hint": "Check the jump between every neighboring pair: 2→4 (+2), 4→6 (+2), 8→10 (+2).",
+      "replayVariant": {
+        "label": "Replay Variant: Skip-Counting by 5",
+        "prompt": "Extend this growing number pattern by 2 numbers and pick the rule.",
+        "config": {
+          "mode": "pattern",
+          "sequence": [
+            "5",
+            "10",
+            "15",
+            "20"
+          ],
+          "blanksCount": 2,
+          "choices": [
+            "22",
+            "25",
+            "30",
+            "35"
+          ],
+          "expectedNext": [
+            "25",
+            "30"
+          ],
+          "ruleOptions": [
+            {
+              "id": "r1",
+              "text": "Add 5 to the previous number each time"
+            },
+            {
+              "id": "r2",
+              "text": "Add 2 to the previous number each time"
+            },
+            {
+              "id": "r3",
+              "text": "Subtract 5 each time"
+            }
+          ],
+          "expectedRuleId": "r1"
+        },
+        "hint": "Each step jumps by +5: 20 + 5 = 25, then 25 + 5 = 30."
+      }
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Why is knowing a pattern rule faster than memorizing every single tile in a long border?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "One short repeating rule lets you predict tile 20 or tile 100 without memorizing all of them.",
+        "Finding the +2 rule let me predict 12 and 14 accurately."
+      ],
+      "rubric": [
+        "Names a pattern rule",
+        "Explains how the rule predicts future elements"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Pattern Rule Card with 3–5 steps showing how you spot and extend a pattern.",
+      "artifactKind": "sequence-flowchart",
+      "minSteps": 3,
+      "maxSteps": 5,
+      "suggestedSteps": [
+        {
+          "id": "p-look",
+          "label": "Inspect the first tiles or numbers",
+          "icon": "check"
+        },
+        {
+          "id": "p-core",
+          "label": "Find the repeating core or jump",
+          "icon": "step"
+        },
+        {
+          "id": "p-test",
+          "label": "Test the rule across the whole row",
+          "icon": "check"
+        },
+        {
+          "id": "p-ext",
+          "label": "Predict the next elements",
+          "icon": "flower"
+        },
+        {
+          "id": "p-share",
+          "label": "Challenge a classmate to decode it",
+          "icon": "step"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Pattern Rules",
+    "explanation": "Patterns appear everywhere; in handloom sarees, rangoli courtyards, leaf veins, and skip-counting in math. Finding the repeating core lets us predict what comes next.",
+    "everydayExample": "Tara is admiring festive rangoli borders and woven handloom cloth. Help spot the repeating core in textile, rangoli, and number patterns.",
+    "keyRule": "Correct. Spotting the 3-item core (Star, Dot, Dot) lets you extend the border as far as you want."
+  },
+  "workedExample": {
+    "title": "Worked Example: Pattern Rules",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Identify the repeating core of visual and numeric patterns and predict the next elements using the rule.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Spotting the 3-item core (Star, Dot, Dot) lets you extend the border as far as you want.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Find the shortest group of tiles that repeats over and over.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

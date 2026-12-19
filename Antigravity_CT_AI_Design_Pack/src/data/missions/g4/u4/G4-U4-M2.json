@@ -1,0 +1,284 @@
+{
+  "missionId": "G4-U4-M2",
+  "lessonVersion": 1,
+  "title": "Stop, Look, Ask",
+  "scenario": "A surprising fictional rumor popped up in a class storybook: 'All rain clouds turned into cotton candy.' Practice the 3-step Stop → Look → Ask verification habit.",
+  "objective": "Apply the 3-step Stop–Look–Ask verification routine to fictional claims and choose 'insufficient evidence / verify with trusted adult' when sources are missing.",
+  "companion": "Nila",
+  "connect": {
+    "story": "Exciting or scary rumors spread fast when people forward them without checking. One simple habit protects everyone: STOP before sharing → LOOK at the source → ASK a teacher or parent.",
+    "priorLink": "TWAU / Social Studies: separating verified facts from unverified rumors.",
+    "predictionQuestion": "What is the very FIRST step of Stop–Look–Ask when you see a shocking claim?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "STOP — pause and do not forward it right away."
+      },
+      {
+        "id": "p2",
+        "text": "Forward it to 10 friends immediately."
+      },
+      {
+        "id": "p3",
+        "text": "Believe it just because it uses exclamation marks!!!"
+      }
+    ],
+    "predictionNote": "Correct. Pausing first breaks the chain of rumors so you have time to Look and Ask."
+  },
+  "offline": {
+    "summary": "Roleplay receiving a silly fictional rumor ('The school garden mango tree grew purple square mangoes overnight.') and walk through Stop, Look, and Ask with a partner.",
+    "safetyNote": "Use strictly fictional playful rumors; never real school announcements or rumors about real classmates.",
+    "checklist": [
+      "Step 1 (STOP): Hold up a paper Stop hand before repeating the rumor.",
+      "Step 2 (LOOK): Ask 'Who wrote this? Where is the real evidence?'",
+      "Step 3 (ASK): Practice asking a teacher, librarian, or parent to help verify."
+    ],
+    "recordingPrompt": "Record one question you used during the LOOK or ASK step:",
+    "observationChips": [
+      "Who originally published this claim and can a trusted source confirm it?",
+      "If there is no trusted source, we treat it as 'Insufficient Evidence' and do not share.",
+      "Asking a teacher or parent saved us from spreading a false rumor."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "3 large prompt cards: STOP, LOOK, ASK",
+      "Fictional rumor scenario slips"
+    ],
+    "offlineInstructions": [
+      "Reinforce that 'Insufficient evidence; cannot confirm yet' is a smart scientific answer."
+    ],
+    "expectedSolutions": [
+      "q1: 'Stop before sharing → Look at the source & evidence → Ask a teacher or parent'.",
+      "q2 (Stop–Look–Ask Lab): Check all 3 Stop/Look/Ask boxes, flag missing source clues, and select 'Insufficient evidence; do not forward; ask a trusted adult'.",
+      "q3 (Order the 3 steps): Stop → Look → Ask."
+    ],
+    "misconceptions": [
+      "Feeling forced to guess 'True' or 'False' even when there is not enough evidence yet."
+    ],
+    "differentiation": [
+      "Support: Check off STOP, LOOK, and ASK one checkbox at a time.",
+      "Extension: Discuss why rumors often try to trigger strong excitement or urgency."
+    ],
+    "review": "Confirm learner completes all 3 Stop–Look–Ask steps and accepts 'insufficient evidence' accurately.",
+    "noDeviceOption": "Act out the 3-step Stop–Look–Ask card routine in pairs."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "What should you decide when a surprising fictional claim has NO named author and NO trusted source?",
+      "options": [
+        {
+          "id": "a",
+          "text": "There is insufficient evidence; do not forward it, and ask a teacher or parent to help check."
+        },
+        {
+          "id": "b",
+          "text": "Forward it anyway just in case."
+        },
+        {
+          "id": "c",
+          "text": "Assume it is 100% true because it sounds exciting."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Saying 'not enough evidence yet' is what great detectives and scientists do.",
+      "feedback": {
+        "correct": "Excellent. Refusing to forward unverified claims stops misinformation.",
+        "incorrect": "Without a trusted source, there is insufficient evidence; never forward unverified claims."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "media-check",
+      "prompt": "Apply all 3 Stop–Look–Ask checks to this fictional unverified message card.",
+      "config": {
+        "requireStopLookAskSteps": true,
+        "cases": [
+          {
+            "id": "rumor1",
+            "title": "Fictional Forwarded Rumor: Purple Square Mangoes",
+            "fictionalTag": "Fictional Classroom Example",
+            "sceneKind": "school-rumor",
+            "caption": "URGENT! Forward this to everyone! A secret park just grew glowing purple square mangoes!",
+            "sourceInfo": "Unknown forwarded chat; no date, no science source, urgent 'forward now' message",
+            "clues": [
+              {
+                "id": "r1",
+                "label": "Pressures you to 'URGENT! Forward right now!'",
+                "isGenuineClue": true
+              },
+              {
+                "id": "r2",
+                "label": "Unknown sender with zero verifiable source",
+                "isGenuineClue": true
+              },
+              {
+                "id": "r3",
+                "label": "Mentions a fruit name",
+                "isGenuineClue": false
+              }
+            ],
+            "verdictOptions": [
+              {
+                "id": "v1",
+                "text": "Insufficient evidence; Stop, do not forward, and ask a teacher/parent or check a trusted source."
+              },
+              {
+                "id": "v2",
+                "text": "Verified fact — forward to everyone right away."
+              }
+            ],
+            "expectedVerdictId": "v1",
+            "explanation": "Urgent forwarding pressure + missing source mean insufficient evidence; apply Stop, Look, Ask."
+          }
+        ]
+      },
+      "hint": "Check STOP, LOOK, and ASK, flag the urgency/unknown-sender clues, and choose 'Insufficient evidence'."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "reorder",
+      "prompt": "Independent challenge: put these 4 verification steps in the safest Stop–Look–Ask order.",
+      "cards": [
+        {
+          "id": "stop",
+          "text": "STOP — pause before reacting or forwarding"
+        },
+        {
+          "id": "look",
+          "text": "LOOK; inspect who created it and check for real sources"
+        },
+        {
+          "id": "ask",
+          "text": "ASK; check with a teacher, parent, or trusted reference"
+        },
+        {
+          "id": "decide",
+          "text": "DECIDE — share only after it is verified and helpful"
+        }
+      ],
+      "expectedOrder": [
+        "stop",
+        "look",
+        "ask",
+        "decide"
+      ],
+      "workedOrder": [
+        "stop",
+        "look",
+        "ask",
+        "decide"
+      ],
+      "hint": "Follow the exact Stop → Look → Ask → Decide sequence.",
+      "feedback": {
+        "correct": "Clear and calm. Stop → Look → Ask → Decide protects you and your community.",
+        "incorrect": "Check the exact order: pause first (Stop), inspect the source (Look), verify with a trusted adult (Ask), then Decide."
+      }
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Why do false rumors often say 'URGENT! Share right now!'?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Urgent messages try to rush people into sharing before they pause to Look at the source or Ask an adult.",
+        "Using Stop–Look–Ask slows down rushing and keeps us accurate."
+      ],
+      "rubric": [
+        "Identifies rushing/urgency tactic",
+        "Connects to pausing with Stop–Look–Ask"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Stop–Look–Ask Verification Checklist (3–4 steps).",
+      "artifactKind": "detective-poster",
+      "minSteps": 3,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "sla-1",
+          "label": "STOP: Pause—do not forward urgent rumors",
+          "icon": "check"
+        },
+        {
+          "id": "sla-2",
+          "label": "LOOK: Check original author, date & evidence",
+          "icon": "sun"
+        },
+        {
+          "id": "sla-3",
+          "label": "ASK: Verify with a teacher, parent, or library book",
+          "icon": "check"
+        },
+        {
+          "id": "sla-4",
+          "label": "Accept 'Insufficient Evidence' when unproven",
+          "icon": "step"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Stop, Look, Ask",
+    "explanation": "Exciting or scary rumors spread fast when people forward them without checking. One simple habit protects everyone: STOP before sharing → LOOK at the source → ASK a teacher or parent.",
+    "everydayExample": "A surprising fictional rumor popped up in a class storybook: 'All rain clouds turned into cotton candy.' Practice the 3-step Stop → Look → Ask verification habit.",
+    "keyRule": "Correct. Pausing first breaks the chain of rumors so you have time to Look and Ask."
+  },
+  "workedExample": {
+    "title": "Worked Example: Stop, Look, Ask",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Apply the 3-step Stop–Look–Ask verification routine to fictional claims and choose 'insufficient evidence / verify with trusted adult' when sources are missing.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Pausing first breaks the chain of rumors so you have time to Look and Ask.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Saying 'not enough evidence yet' is what great detectives and scientists do.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

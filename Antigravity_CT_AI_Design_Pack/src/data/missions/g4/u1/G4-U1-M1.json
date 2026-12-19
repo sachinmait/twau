@@ -1,0 +1,321 @@
+{
+  "missionId": "G4-U1-M1",
+  "lessonVersion": 1,
+  "title": "Power of Loops",
+  "scenario": "Binni wrote 12 repeated dance steps by hand. Help shorten repeated clapping and tapping steps into a single clean Repeat 4 loop and compare the traces.",
+  "objective": "Compress repeated actions into a Repeat loop and verify that Repeat 4 produces the exact same trace as writing the steps 4 times.",
+  "companion": "Binni",
+  "connect": {
+    "story": "In math, 3 + 3 + 3 + 3 is shortened to 4 × 3. In programming, repeating the same steps 4 times is shortened to a Repeat 4 loop.",
+    "priorLink": "TWAU / Math: multiplication as repeated addition and rhythm patterns.",
+    "predictionQuestion": "If you put [Clap, Clap, Tap] inside a 'Repeat 4 times' loop, how many total actions run?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "12 actions (3 actions × 4 repeats); identical to writing them out 4 times."
+      },
+      {
+        "id": "p2",
+        "text": "7 actions (3 + 4)."
+      },
+      {
+        "id": "p3",
+        "text": "Only 3 actions total."
+      }
+    ],
+    "predictionNote": "Exact. 4 repeats × 3 steps = 12 total actions, written with just 3 blocks inside one loop."
+  },
+  "offline": {
+    "summary": "Clap and tap a 12-beat classroom rhythm (Clap–Clap–Tap × 4), then write both the long 12-step version and the short 'Repeat 4 [Clap, Clap, Tap]' version on paper.",
+    "safetyNote": "Keep desk taps gentle and rhythm pace comfortable for everyone.",
+    "checklist": [
+      "Perform the 12-step rhythm aloud with a partner.",
+      "Circle the repeating 3-step core inside the 12-step list.",
+      "Rewrite it as one Repeat 4 loop and check that both produce the exact same claps."
+    ],
+    "recordingPrompt": "Record how your loop shortened the rhythm instructions:",
+    "observationChips": [
+      "Repeat 4 [Clap, Clap, Tap] produced the exact same 12 steps with far fewer cards.",
+      "Loops match multiplication (4 groups of 3 = 12).",
+      "Changing one step inside the loop updates all 4 repeats at once."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Paper rhythm cards (Clap, Tap, Snap)",
+      "Board or chart paper"
+    ],
+    "offlineInstructions": [
+      "Write 12 explicit dance steps on the board and ask learners how to shorten them using multiplication thinking.",
+      "Verify side by side that Repeat 4 × 1 action = 4 actions, and Repeat 4 × 3 actions = 12 actions."
+    ],
+    "expectedSolutions": [
+      "q1: '4 × 3 = 12 total actions'.",
+      "q2 (4 Claps): Repeat 4 times [Clap] → trace of 4 Claps using 1 action block.",
+      "q3 (12-step Dance Loop): Repeat 4 times [Clap, Clap, Tap] → 12 exact steps using at most 3 action blocks inside the loop."
+    ],
+    "misconceptions": [
+      "Adding repeat count + block count (4 + 3 = 7) instead of multiplying (4 × 3 = 12)."
+    ],
+    "differentiation": [
+      "Support: Start with Repeat 4 [Clap] before the 3-block rhythm.",
+      "Extension: Try the Replay Variant with Repeat 3 [Hop, Wave, Stomp]."
+    ],
+    "review": "Confirm learner uses Repeat loop rather than writing all 12 steps longhand.",
+    "noDeviceOption": "Write expanded vs. looped rhythm strips side by side on paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why do programmers use a 'Repeat 4' loop instead of copying the same 3 actions four times?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It produces the exact same trace using fewer blocks and makes changes faster and less buggy."
+        },
+        {
+          "id": "b",
+          "text": "It skips half of the actions automatically."
+        },
+        {
+          "id": "c",
+          "text": "Computers cannot run more than 4 blocks without loops."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Compare writing 12 identical cards versus 1 Repeat 4 card wrapping 3 actions.",
+      "feedback": {
+        "correct": "Correct. Loops produce the exact same behaviour with cleaner, shorter, easier-to-debug code.",
+        "incorrect": "A Repeat 4 loop runs all the same steps; it simply keeps the program shorter and easier to edit."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "blocks",
+      "prompt": "Guided loop: use Repeat 4 with just ONE action block to produce the exact trace [Clap → Clap → Clap → Clap].",
+      "config": {
+        "mode": "loop",
+        "requireLoop": true,
+        "maxBlocksAllowed": 1,
+        "maxRepeatCount": 12,
+        "availableActions": [
+          {
+            "id": "clap",
+            "label": "Clap"
+          },
+          {
+            "id": "tap",
+            "label": "Tap"
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "s1",
+            "label": "4 Claps trace equivalence",
+            "conditions": {},
+            "expectedTrace": [
+              "clap",
+              "clap",
+              "clap",
+              "clap"
+            ]
+          }
+        ]
+      },
+      "hint": "Keep Repeat Loop checked, set Repeat times to 4, and add one '+ Clap' block."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "blocks",
+      "prompt": "Independent challenge: compress the 12-step dance [Clap, Clap, Tap] × 4 into a Repeat 4 loop using at most 3 action blocks.",
+      "config": {
+        "mode": "loop",
+        "requireLoop": true,
+        "maxBlocksAllowed": 3,
+        "maxRepeatCount": 12,
+        "availableActions": [
+          {
+            "id": "clap",
+            "label": "Clap"
+          },
+          {
+            "id": "tap",
+            "label": "Tap"
+          },
+          {
+            "id": "hop",
+            "label": "Hop"
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "s1",
+            "label": "12-step dance trace",
+            "conditions": {},
+            "expectedTrace": [
+              "clap",
+              "clap",
+              "tap",
+              "clap",
+              "clap",
+              "tap",
+              "clap",
+              "clap",
+              "tap",
+              "clap",
+              "clap",
+              "tap"
+            ]
+          }
+        ]
+      },
+      "hint": "Set Repeat times to 4, then add Clap, Clap, Tap inside the loop (4 × 3 = 12 steps).",
+      "replayVariant": {
+        "label": "Replay Variant: 9-Step Rhythm Loop",
+        "prompt": "Compress [Hop, Clap, Tap] repeated 3 times (9 steps total) using a Repeat 3 loop.",
+        "config": {
+          "mode": "loop",
+          "requireLoop": true,
+          "maxBlocksAllowed": 3,
+          "maxRepeatCount": 12,
+          "availableActions": [
+            {
+              "id": "hop",
+              "label": "Hop"
+            },
+            {
+              "id": "clap",
+              "label": "Clap"
+            },
+            {
+              "id": "tap",
+              "label": "Tap"
+            }
+          ],
+          "scenarios": [
+            {
+              "id": "s1",
+              "label": "9-step rhythm",
+              "conditions": {},
+              "expectedTrace": [
+                "hop",
+                "clap",
+                "tap",
+                "hop",
+                "clap",
+                "tap",
+                "hop",
+                "clap",
+                "tap"
+              ]
+            }
+          ]
+        },
+        "hint": "Set Repeat times to 3, then add Hop, Clap, Tap."
+      }
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "How is a Repeat loop in coding similar to multiplication in mathematics?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Repeating 3 steps 4 times gives 4 × 3 = 12 total steps, just like repeated addition in math.",
+        "If I want 15 steps instead of 12, I only change Repeat 4 to Repeat 5."
+      ],
+      "rubric": [
+        "Connects repeat count × block count to total steps"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Loop vs. Expanded Steps Comparison Card (3–4 steps).",
+      "artifactKind": "sequence-flowchart",
+      "minSteps": 3,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "l-1",
+          "label": "Spot the 3-step core: Clap → Clap → Tap",
+          "icon": "check"
+        },
+        {
+          "id": "l-2",
+          "label": "Count full repeats: 4 times",
+          "icon": "step"
+        },
+        {
+          "id": "l-3",
+          "label": "Write short loop: Repeat 4 [Clap, Clap, Tap]",
+          "icon": "check"
+        },
+        {
+          "id": "l-4",
+          "label": "Verify trace produces 12 exact actions",
+          "icon": "sun"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Power of Loops",
+    "explanation": "In math, 3 + 3 + 3 + 3 is shortened to 4 × 3. In programming, repeating the same steps 4 times is shortened to a Repeat 4 loop.",
+    "everydayExample": "Binni wrote 12 repeated dance steps by hand. Help shorten repeated clapping and tapping steps into a single clean Repeat 4 loop and compare the traces.",
+    "keyRule": "Exact. 4 repeats × 3 steps = 12 total actions, written with just 3 blocks inside one loop."
+  },
+  "workedExample": {
+    "title": "Worked Example: Power of Loops",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Compress repeated actions into a Repeat loop and verify that Repeat 4 produces the exact same trace as writing the steps 4 times.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Exact. 4 repeats × 3 steps = 12 total actions, written with just 3 blocks inside one loop.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Compare writing 12 identical cards versus 1 Repeat 4 card wrapping 3 actions.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

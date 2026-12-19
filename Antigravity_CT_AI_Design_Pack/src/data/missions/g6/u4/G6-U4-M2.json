@@ -1,0 +1,203 @@
+{
+  "missionId": "G6-U4-M2",
+  "lessonVersion": 1,
+  "title": "Data Gathering",
+  "scenario": "Build your real, de-identified Capstone dataset. Log or safely import at least 50 genuine non-identifying community observations (or explore the clearly separated Synthetic Practice Mode while learning; knowing practice rows NEVER replace real field data!).",
+  "objective": "Collect, import, and validate at least 50 de-identified real observations with documented source provenance and consent safeguards.",
+  "companion": "Kiko",
+  "connect": {
+    "story": "Why require ≥50 real observations instead of 5? Tiny datasets swing wildly by chance. Equally important: NEVER fake missing rows; if you only have 49 observations, honest tools show `49/50` so your team collects the 50th genuinely.",
+    "priorLink": "Science / Math: sample size, arithmetic mean, safe CSV formatting, and research integrity.",
+    "predictionQuestion": "Your team has collected 49 genuine de-identified observations so far. What is the ONLY scientifically honest way to reach the 50-observation milestone?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Record 1 more real de-identified observation in school (never fabricate or copy fake rows, and never pass off Synthetic Practice rows as real data)."
+      },
+      {
+        "id": "p2",
+        "text": "Make up a fake 50th row at your desk."
+      },
+      {
+        "id": "p3",
+        "text": "Rename Synthetic Practice rows to look like real observations."
+      }
+    ],
+    "predictionNote": "True scientific honesty. Real evidence requires real observations; and CT Quest checks the exact 50-row threshold transparently."
+  },
+  "offline": {
+    "summary": "Gather ≥50 real, de-identified classroom or school observations over 1–2 weeks (e.g., aggregate counts at 4 bins, hourly room temperatures, or anonymous paper tallies) with teacher supervision.",
+    "safetyNote": "Collect aggregate or object measurements ONLY; zero student names, photos, emails, phone numbers, or biometric data.",
+    "checklist": [
+      "Use 3 consistent columns: `label, category, numeric_value` (zero PII headers!).",
+      "Collect at least 50 genuine observations across multiple days/times.",
+      "Ask your teacher to inspect your raw field sheet for provenance verification."
+    ],
+    "recordingPrompt": "Describe where and how your team gathered its real non-identifying observations:",
+    "observationChips": [
+      "Collected ≥50 aggregate observations across Morning, Recess, and Afternoon blocks.",
+      "Verified zero student names, faces, or personal identifiers appear in any row.",
+      "Kept Synthetic Practice Mode strictly separate from our real field dataset."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Field Tally Clipboards",
+      "Optional CSV template (`label,category,value`)"
+    ],
+    "offlineInstructions": [
+      "Verify data provenance directly: automated software can count ≥50 valid non-PII rows and reject formula/PII headers, but ONLY the teacher confirms observations came from genuine classroom/community fieldwork."
+    ],
+    "expectedSolutions": [
+      "q1: '49 real observations is unmet (49/50); collect 1 more genuine observation rather than fabricating data'.",
+      "q2 (Capstone Phase 2 Data Gathering): Log or paste/import ≥50 valid de-identified CSV rows (`label,category,value`), stay in Real Observations mode (not Synthetic Practice), check the consent/de-identification box, and write a provenance note (≥10 chars)."
+    ],
+    "misconceptions": [
+      "Submitting Synthetic Practice data or duplicated rows as if they were 50 genuine observations."
+    ],
+    "differentiation": [
+      "Support: Try Synthetic Practice Mode first to see how summary mean & categories work, then switch back to Real Observations to import your team's real CSV.",
+      "Extension: Compute category averages separately (e.g. Morning vs Recess) and check for anomalies like in Grade 5."
+    ],
+    "review": "Teacher Review Required: verify genuine field provenance of the ≥50 non-identifying observations and consent checklist.",
+    "noDeviceOption": "Maintain the 50-row de-identified field log in a paper notebook and tally summary counts by hand."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why does CT Quest keep **Synthetic Practice Mode** strictly separated from **Real De-Identified Observations**?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Practice data is helpful for learning how summaries work, but genuine community insights require real, teacher-verified field observations."
+        },
+        {
+          "id": "b",
+          "text": "Because synthetic practice rows cannot be averaged."
+        },
+        {
+          "id": "c",
+          "text": "Because real observations should always include student names."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think: Would fake numbers tell your school's real cafeteria or garden what actually happens there?",
+      "feedback": {
+        "correct": "Correct. Keep practice data clearly labelled and never confuse it with genuine field evidence.",
+        "incorrect": "Practice data is only for learning mechanics; real community conclusions require real de-identified data."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "capstone",
+      "prompt": "Capstone Phase 2 (Data Gathering): Enter or safely import at least 50 real, de-identified observations (`label,category,numeric_value`), verify summary statistics, and complete the consent & source provenance check.",
+      "config": {
+        "phase": "data",
+        "minRealObservations": 50,
+        "disclaimer": "Strict Capstone Integrity: Requires ≥50 real de-identified observations (49 shows unmet criterion rather than fabricating). CSV import automatically blocks oversized files, formula injection, and PII column headers (name/email/phone). Teacher review confirms genuine provenance."
+      },
+      "hint": "Paste or enter ≥50 valid `label,category,value` rows in Real Observations mode (not Synthetic Practice), check the de-identification/consent box, and describe your data-gathering method."
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Look at your dataset summary (count, mean, distinct categories): what real pattern surprised your team, and what cleaning or sampling gap did you notice?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Across our 50+ non-identifying observations, Recess and Afternoon categories showed much higher counts than Morning.",
+        "We checked every row for missing values, typos, and personal identifiers before computing averages."
+      ],
+      "rubric": [
+        "References actual count and category pattern",
+        "Confirms de-identification and data quality check"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Save your Capstone Phase 2 Dataset Summary & Source/Consent Card (4 steps).",
+      "artifactKind": "capstone-pitch-board",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "c2-1",
+          "label": "Logged ≥50 real non-identifying observations (no fake rows)",
+          "icon": "check"
+        },
+        {
+          "id": "c2-2",
+          "label": "Removed/blocked all PII headers and formula risks",
+          "icon": "step"
+        },
+        {
+          "id": "c2-3",
+          "label": "Computed mean & category breakdown honestly",
+          "icon": "sun"
+        },
+        {
+          "id": "c2-4",
+          "label": "Teacher provenance & school consent checklist verified",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Data Gathering",
+    "explanation": "Why require ≥50 real observations instead of 5? Tiny datasets swing wildly by chance. Equally important: NEVER fake missing rows; if you only have 49 observations, honest tools show `49/50` so your team collects the 50th genuinely.",
+    "everydayExample": "Build your real, de-identified Capstone dataset. Log or safely import at least 50 genuine non-identifying community observations (or explore the clearly separated Synthetic Practice Mode while learning; knowing practice rows NEVER replace real field data!).",
+    "keyRule": "True scientific honesty. Real evidence requires real observations; and CT Quest checks the exact 50-row threshold transparently."
+  },
+  "workedExample": {
+    "title": "Worked Example: Data Gathering",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Collect, import, and validate at least 50 de-identified real observations with documented source provenance and consent safeguards.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "True scientific honesty. Real evidence requires real observations; and CT Quest checks the exact 50-row threshold transparently.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think: Would fake numbers tell your school's real cafeteria or garden what actually happens there?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

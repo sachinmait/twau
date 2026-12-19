@@ -1,0 +1,225 @@
+{
+  "missionId": "G4-U2-M1",
+  "lessonVersion": 1,
+  "title": "Binary Basics",
+  "scenario": "Binni found five secret dot cards with values 16, 8, 4, 2, and 1. Toggle the bits ON (1) and OFF (0) to represent numbers 1–31 (and see how 00000 makes 0!).",
+  "objective": "Encode and decode 5-bit binary numbers (16, 8, 4, 2, 1 place values) across 1–31 with 0 explained.",
+  "companion": "Binni",
+  "connect": {
+    "story": "Computers store every number using just two states: OFF (0) and ON (1). With 5 place-value cards (16, 8, 4, 2, 1), each place doubles from right to left.",
+    "priorLink": "Math: place value and powers of 2.",
+    "predictionQuestion": "Which cards do you flip ON (1) to add up to 21 using 16, 8, 4, 2, 1?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "16 + 4 + 1 = 21 → Binary 10101"
+      },
+      {
+        "id": "p2",
+        "text": "16 + 8 = 24 → Binary 11000"
+      },
+      {
+        "id": "p3",
+        "text": "8 + 4 + 2 + 1 = 15 → Binary 01111"
+      }
+    ],
+    "predictionNote": "Exact. 16 + 0 + 4 + 0 + 1 = 21, written left-to-right as 10101."
+  },
+  "offline": {
+    "summary": "Make 5 paper binary dot cards (16 dots, 8 dots, 4 dots, 2 dots, 1 dot) and flip them face-up (1) or face-down (0) to show your partner's secret number between 1 and 31.",
+    "safetyNote": "Paper card craft activity.",
+    "checklist": [
+      "Place your 5 dot cards in exact left-to-right order: 16, 8, 4, 2, 1.",
+      "Flip cards face-up to show 21 (10101) and check the sum aloud.",
+      "Flip ALL 5 cards face-down (00000) to see how binary represents 0."
+    ],
+    "recordingPrompt": "Record one binary number you built with paper dot cards:",
+    "observationChips": [
+      "10101 equals 16 + 4 + 1 = 21.",
+      "All five cards ON (11111) adds up to 31, and all OFF (00000) equals 0.",
+      "Odd numbers always have the rightmost 1-card turned ON."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "5-card binary dot sets (16, 8, 4, 2, 1) per pair"
+    ],
+    "offlineInstructions": [
+      "Emphasise left-to-right bit order (16, 8, 4, 2, 1) and show both 1–31 and 00000 = 0.",
+      "Ask learners to spot why every odd number ends in 1."
+    ],
+    "expectedSolutions": [
+      "q1: '16, 8, 4, 2, 1 (each place doubles going right to left)'.",
+      "q2 (Encode 21): 10101 (16 + 4 + 1).",
+      "q3 (Encode 26): 11010 (16 + 8 + 2); Replay (Encode 13): 01101 (8 + 4 + 1)."
+    ],
+    "misconceptions": [
+      "Reversing bit order (1, 2, 4, 8, 16 left-to-right) or forgetting that 00000 represents 0."
+    ],
+    "differentiation": [
+      "Support: Start with the 16 card and subtract from target step by step.",
+      "Extension: Ask what the 6th card to the left would be (32!)."
+    ],
+    "review": "Confirm learner computes exact sums from 16/8/4/2/1 place weights.",
+    "noDeviceOption": "Complete the 5-bit binary encoding table on paper with dot cards."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "What is the largest number you can make with 5 binary cards (16, 8, 4, 2, 1) when all five are ON (11111)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "31 (16 + 8 + 4 + 2 + 1), while 00000 represents 0"
+        },
+        {
+          "id": "b",
+          "text": "5 (1 + 1 + 1 + 1 + 1)"
+        },
+        {
+          "id": "c",
+          "text": "100"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Add all five place values together: 16 + 8 + 4 + 2 + 1.",
+      "feedback": {
+        "correct": "Exact. 11111 = 31, and 00000 = 0; giving 32 possible values in 5 bits.",
+        "incorrect": "Add the place values 16 + 8 + 4 + 2 + 1 to get 31."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "binary",
+      "prompt": "Guided binary challenge: flip the 5 binary cards (16, 8, 4, 2, 1) to represent decimal 21.",
+      "config": {
+        "mode": "bits5",
+        "targetDecimal": 21,
+        "explainZeroNote": "Remember: all OFF (00000) equals 0; our 5 cards cover 0–31."
+      },
+      "hint": "Start with 16 (21 − 16 = 5 left). Now add 4 and 1 → 10101."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "binary",
+      "prompt": "Independent challenge: encode decimal 26 using the 5 binary cards.",
+      "config": {
+        "mode": "bits5",
+        "targetDecimal": 26
+      },
+      "hint": "16 + 8 = 24. How much more do you need to reach 26? Turn on the 2 card.",
+      "replayVariant": {
+        "label": "Replay Variant: Encode 13",
+        "prompt": "Encode decimal 13 using the 5 binary cards (16, 8, 4, 2, 1).",
+        "config": {
+          "mode": "bits5",
+          "targetDecimal": 13
+        },
+        "hint": "16 is too big. Try 8 + 4 + 1 = 13 (01101)."
+      }
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Notice any pattern in the rightmost card (Place 1) for odd numbers like 21 and 13 vs. even numbers like 26?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Every odd number (21, 13) has the 1-card turned ON, while even numbers (26) have the 1-card OFF because 16, 8, 4, and 2 are all even.",
+        "Binary place values double from right to left (1, 2, 4, 8, 16)."
+      ],
+      "rubric": [
+        "Explains odd/even rightmost bit pattern or place-value doubling"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Create your 5-Bit Binary Decoding Cheat-Sheet (3–4 steps).",
+      "artifactKind": "pixel-postcard",
+      "minSteps": 3,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "b-1",
+          "label": "Write weights left-to-right: 16 | 8 | 4 | 2 | 1",
+          "icon": "step"
+        },
+        {
+          "id": "b-2",
+          "label": "Turn ON (1) the largest card that fits",
+          "icon": "check"
+        },
+        {
+          "id": "b-3",
+          "label": "Example: 10101 = 16 + 4 + 1 = 21",
+          "icon": "sun"
+        },
+        {
+          "id": "b-4",
+          "label": "All OFF (00000) = 0; All ON (11111) = 31",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Binary Basics",
+    "explanation": "Computers store every number using just two states: OFF (0) and ON (1). With 5 place-value cards (16, 8, 4, 2, 1), each place doubles from right to left.",
+    "everydayExample": "Binni found five secret dot cards with values 16, 8, 4, 2, and 1. Toggle the bits ON (1) and OFF (0) to represent numbers 1–31 (and see how 00000 makes 0!).",
+    "keyRule": "Exact. 16 + 0 + 4 + 0 + 1 = 21, written left-to-right as 10101."
+  },
+  "workedExample": {
+    "title": "Worked Example: Binary Basics",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Encode and decode 5-bit binary numbers (16, 8, 4, 2, 1 place values) across 1–31 with 0 explained.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Exact. 16 + 0 + 4 + 0 + 1 = 21, written left-to-right as 10101.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Add all five place values together: 16 + 8 + 4 + 2 + 1.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

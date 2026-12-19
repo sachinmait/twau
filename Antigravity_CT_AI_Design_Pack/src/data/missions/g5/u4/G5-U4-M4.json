@@ -1,0 +1,230 @@
+{
+  "missionId": "G5-U4-M4",
+  "lessonVersion": 1,
+  "title": "Model Audit Fair",
+  "scenario": "This is the Grade 5 AI Model Audit Fair. Assemble your complete scientific audit board combining baseline vs. improved results, stress-test evidence, ethical limitations, and human safeguards to share with your class.",
+  "objective": "Synthesise dataset splits, baseline vs. improved subgroup accuracy, stress-test limitations, and responsible AI recommendations into an AI Model Audit Fair poster.",
+  "companion": "Tara",
+  "connect": {
+    "story": "Great scientists don't just brag about their highest score; they present a complete Model Audit Card showing how the model was trained, where it improved, where it can still fail, and when humans must step in.",
+    "priorLink": "Units 5.1–5.4 synthesis: simulations, honest data cleaning, browser-local kNN classifiers, and fairness audits.",
+    "predictionQuestion": "What makes a Grade 5 AI Model Audit Fair poster truly trustworthy to teachers, parents, and classmates?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Showing baseline vs. improved metrics, per-subgroup results, independent holdout tests, honest limitations, and human safeguards."
+      },
+      {
+        "id": "p2",
+        "text": "Hiding all mistakes and claiming the AI thinks like a human."
+      },
+      {
+        "id": "p3",
+        "text": "Testing on the training set so the score always reads 100%."
+      }
+    ],
+    "predictionNote": "True Grade 5 Data & AI Investigator standard. Transparent evidence plus clear limitations earns trust."
+  },
+  "offline": {
+    "summary": "Set up a classroom AI Model Audit Fair gallery walk: present your 4-part Model Audit Board (Baseline, Improved Model, Limitations, Safeguards) to peers and answer one 'What could still go wrong?' question.",
+    "safetyNote": "Share classroom object experiments only; no personal student photos, names, or voice recordings.",
+    "checklist": [
+      "Show your baseline vs. balanced model counts and subgroup accuracy numbers.",
+      "Demonstrate or walk through one real failure case and how you tested it honestly.",
+      "Present 2 clear human safeguards and invite peer/teacher rubric feedback."
+    ],
+    "recordingPrompt": "Record one thoughtful question a classmate or teacher asked at the Model Audit Fair:",
+    "observationChips": [
+      "Explained the difference between training split, locked benchmark, and fresh unseen holdout.",
+      "Demonstrated why vote score (neighbour agreement) is not a guarantee of certainty.",
+      "Shared concrete limitations and human-in-the-loop safeguards on our Audit Board."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Printed A4 Model Audit Boards (optional from in-app Print button)",
+      "Teacher Model Audit Rubric"
+    ],
+    "offlineInstructions": [
+      "Use the 4-point teacher rubric to assess: (1) Disjoint train/test discipline, (2) Honest subgroup/before-after reporting, (3) Clear limitation & non-sentience framing, (4) Actionable human safeguards."
+    ],
+    "expectedSolutions": [
+      "q1 (Match 4 Audit Sections): Match Baseline, Intervention, Holdout Verification, and Limitations & Safeguards accurately.",
+      "q2 (Audit Quality Check): Identify the honest Model Card summary over misleading/exaggerated claims.",
+      "q3 & q4: Completed reflection and 5-section Model Audit Fair Poster Artifact saved locally for teacher rubric review."
+    ],
+    "misconceptions": [
+      "Framing a small classroom kNN classifier as 'intelligent' or 'ready for high-stakes deployment'."
+    ],
+    "differentiation": [
+      "Support: Tap the 5 suggested Model Audit Board cards in order and customise the title with your team's anonymous nickname.",
+      "Extension: Add a 6th custom card proposing a follow-up experiment for Grade 6."
+    ],
+    "review": "Teacher Review Required: Grade 5 capstone Model Audit Fair poster and oral demo rubric assessment.",
+    "noDeviceOption": "Present the printed or hand-drawn 5-section Model Audit Board during the classroom gallery walk."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "match",
+      "prompt": "Match each section of an honest AI Model Audit Card to the evidence it belongs with.",
+      "pairs": [
+        {
+          "id": "m1",
+          "left": "Baseline Audit",
+          "right": "Skewed training counts + subgroup error rates before debiasing"
+        },
+        {
+          "id": "m2",
+          "left": "Dataset Intervention",
+          "right": "Adding balanced examples across underrepresented varieties/lighting"
+        },
+        {
+          "id": "m3",
+          "left": "Independent Verification",
+          "right": "Disjoint Locked Benchmark + Fresh Unseen Holdout accuracy"
+        },
+        {
+          "id": "m4",
+          "left": "Limitations & Safeguards",
+          "right": "Untested edge cases, uncertainty warning, and human review rule"
+        }
+      ],
+      "hint": "Connect each audit stage to its matching scientific evidence.",
+      "feedback": {
+        "correct": "Complete Model Audit Card structure verified.",
+        "incorrect": "Check each section: Baseline shows the before-state, Intervention shows the data fix, Verification shows disjoint holdout tests, and Limitations lists risks & human safeguards."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "choice",
+      "prompt": "Independent Capstone Audit Check: Which headline belongs on a truthful Grade 5 AI Model Audit Fair poster?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Balanced local kNN lifted benchmark accuracy above 85% and passed a 4-item fresh holdout; unseen fruit varieties and lighting shifts still require human checks."
+        },
+        {
+          "id": "b",
+          "text": "Our AI brain now understands every fruit perfectly and never needs a human again."
+        },
+        {
+          "id": "c",
+          "text": "We achieved 100% accuracy by testing the model on the exact same pictures it memorized during training."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Reject claims of AI consciousness or testing on training data; pick the transparent, evidence-backed summary.",
+      "feedback": {
+        "correct": "Model Audit Fair ready. Honest numbers, disjoint testing, and clear human safeguards define responsible AI.",
+        "incorrect": "Watch out for exaggerated 'AI understands' claims or data-leakage cheating (testing on training data)."
+      }
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Grade 5 Capstone Reflection: What is the single most important lesson you learned across simulations, data cleaning, local ML training, and fairness audits?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "AI models are only as fair and accurate as the cleaned, diverse training data behind them; and humans must verify results on independent tests.",
+        "High scores on a small test are a helpful goal, never a guarantee, so transparent limitations and human safeguards always matter."
+      ],
+      "rubric": [
+        "Synthesizes data quality, disjoint testing, and fairness/safeguards",
+        "Uses accurate non-anthropomorphic AI language"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Assemble your Grade 5 AI Model Audit Fair Capstone Poster (5–6 sections) ready for A4 print and teacher rubric review.",
+      "artifactKind": "model-audit-board",
+      "minSteps": 5,
+      "maxSteps": 6,
+      "suggestedSteps": [
+        {
+          "id": "cap-1",
+          "label": "Problem & Local Model: Browser-local kNN on 24×24 pixel features",
+          "icon": "step"
+        },
+        {
+          "id": "cap-2",
+          "label": "Baseline Findings: Skewed data caused high green-mango errors",
+          "icon": "sun"
+        },
+        {
+          "id": "cap-3",
+          "label": "Improved Dataset: Balanced subgroups exceeded >85% benchmark goal",
+          "icon": "sprout"
+        },
+        {
+          "id": "cap-4",
+          "label": "Independent Check: Fresh Unseen Holdout confirmed generalisation",
+          "icon": "check"
+        },
+        {
+          "id": "cap-5",
+          "label": "Limitations & Safeguards: Untested varieties + human review required",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Model Audit Fair",
+    "explanation": "Great scientists don't just brag about their highest score; they present a complete Model Audit Card showing how the model was trained, where it improved, where it can still fail, and when humans must step in.",
+    "everydayExample": "This is the Grade 5 AI Model Audit Fair. Assemble your complete scientific audit board combining baseline vs. improved results, stress-test evidence, ethical limitations, and human safeguards to share with your class.",
+    "keyRule": "True Grade 5 Data & AI Investigator standard. Transparent evidence plus clear limitations earns trust."
+  },
+  "workedExample": {
+    "title": "Worked Example: Model Audit Fair",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Synthesise dataset splits, baseline vs. improved subgroup accuracy, stress-test limitations, and responsible AI recommendations into an AI Model Audit Fair poster.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "True Grade 5 Data & AI Investigator standard. Transparent evidence plus clear limitations earns trust.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Connect each audit stage to its matching scientific evidence.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "missionId": "G5-U2-M1",
+  "lessonVersion": 1,
+  "title": "School Audit",
+  "scenario": "Nila's Grade 5 science team is planning a two-week school electricity and waste audit. Design a privacy-safe audit schema and record non-identifying aggregate room measurements.",
+  "objective": "Plan structured numeric fields with units, record non-identifying aggregate classroom resource measurements, and verify chart totals and averages.",
+  "companion": "Nila",
+  "connect": {
+    "story": "Good data analysis starts BEFORE you collect a single number: choosing clear columns, exact measurement units, and privacy-safe room-level aggregates instead of tracking individual people.",
+    "priorLink": "Science / Social Studies: weather tracking, school resource audits, and arithmetic mean.",
+    "predictionQuestion": "Which set of columns makes the cleanest, most privacy-safe school electricity & waste audit table?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Day, Room/Area, Fan Minutes (min), Temperature (°C), Classroom Waste (kg); aggregate room totals only."
+      },
+      {
+        "id": "p2",
+        "text": "Student Name, Home Phone, and random text notes without units."
+      },
+      {
+        "id": "p3",
+        "text": "One single column mixing temperatures, minutes, and kilograms together."
+      }
+    ],
+    "predictionNote": "Correct. Structured columns with explicit units and room-level aggregates protect privacy and make math accurate."
+  },
+  "offline": {
+    "summary": "Walk through your classroom or school hallway with your teacher to plan a 2-week resource observation sheet (fan runtime minutes, room temperature, and dry waste kg) using aggregate room labels only.",
+    "safetyNote": "Never touch electrical switches without teacher supervision; record aggregate room numbers only (no personal student data).",
+    "checklist": [
+      "Draw an audit schema table on paper with columns: Day, Area, Fan Minutes, Temp (°C), Waste (kg).",
+      "Agree on consistent units (minutes, °C, kg) and realistic plausible ranges.",
+      "Record Day 1 classroom observations with your team."
+    ],
+    "recordingPrompt": "Record your team's planned audit fields and one measurement rule:",
+    "observationChips": [
+      "Columns: Day, Area, fan_minutes (min), temperature_c (°C), waste_kg (kg).",
+      "Every column stores one data type and explicit unit so averages can be computed.",
+      "No student names or personal details appear anywhere in the audit log."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Paper audit log sheets",
+      "Classroom thermometer or daily weather board",
+      "Weighing scale (optional, teacher-supervised)"
+    ],
+    "offlineInstructions": [
+      "Emphasise data hygiene from Day 1: consistent units, one measurement per cell, and room-level aggregation."
+    ],
+    "expectedSolutions": [
+      "q1: 'Store pure numeric values with a single consistent unit per column (e.g., minutes)'.",
+      "q2 (Fan minutes chart): Total = 620 min across 4 rooms; Hallway/Classroom C highest (190 min).",
+      "q3 (Editable school audit workbench): Enter non-negative observations totaling ≥ 100 minutes and identify the aggregate privacy practice."
+    ],
+    "misconceptions": [
+      "Mixing hours and minutes in the same numeric column, which corrupts totals and averages."
+    ],
+    "differentiation": [
+      "Support: Check the computed Total, Average, and Highest pills directly below the interactive table.",
+      "Extension: Propose a realistic valid range (min/max) for each audit column to catch typos."
+    ],
+    "review": "Teacher Review Required: confirm classroom audit schema has clear units and zero personally identifying columns.",
+    "noDeviceOption": "Complete the structured audit schema and bar chart on squared paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "One teammate writes '2 hours' and another writes '120' in the `fan_minutes` column. Why is that a schema error?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Mixing units and text inside a numeric column breaks automatic totals and averages; every cell must use minutes (120)."
+        },
+        {
+          "id": "b",
+          "text": "Computers prefer random units in every row."
+        },
+        {
+          "id": "c",
+          "text": "2 hours is always smaller than 120 minutes."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think what happens if a spreadsheet tries to average '2 hours' + '120'.",
+      "feedback": {
+        "correct": "Correct. Consistent numeric units keep every calculation trustworthy.",
+        "incorrect": "Every row in a numeric column must use the same unit (minutes) without mixed text."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "chart",
+      "prompt": "Inspect this 4-room aggregate daily fan runtime audit and verify the pattern.",
+      "config": {
+        "title": "Daily Classroom Fan Runtime (Aggregate Room Audit)",
+        "xLabel": "School Area",
+        "yLabel": "Fan Runtime",
+        "unit": "min",
+        "editableValues": false,
+        "initialRows": [
+          {
+            "id": "room-a",
+            "label": "Classroom A",
+            "value": 150
+          },
+          {
+            "id": "room-b",
+            "label": "Classroom B",
+            "value": 130
+          },
+          {
+            "id": "room-c",
+            "label": "Science Lab",
+            "value": 190
+          },
+          {
+            "id": "lib",
+            "label": "Library",
+            "value": 150
+          }
+        ],
+        "questionPrompt": "Which evidence-based observation matches this room audit?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "Science Lab had the highest fan runtime (190 min), while the 4-room average was 155 min."
+          },
+          {
+            "id": "b",
+            "text": "Classroom B ran fans longer than every other room."
+          },
+          {
+            "id": "c",
+            "text": "Total fan runtime was 200 minutes."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Check the Highest bar (Science Lab = 190 min) and the Average pill (620 ÷ 4 = 155 min)."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "chart",
+      "prompt": "Independent challenge: Record or adjust non-identifying weekly paper/dry waste observations (in 100g units so total ≥ 50 units) for 4 school areas and verify our privacy-safe schema.",
+      "config": {
+        "title": "Weekly Classroom Dry Waste Audit (100g units)",
+        "xLabel": "School Area",
+        "yLabel": "Waste",
+        "unit": "x100g",
+        "editableValues": true,
+        "minTotal": 50,
+        "initialRows": [
+          {
+            "id": "a",
+            "label": "Classroom A",
+            "value": 24
+          },
+          {
+            "id": "b",
+            "label": "Classroom B",
+            "value": 18
+          },
+          {
+            "id": "c",
+            "label": "Art Room",
+            "value": 28
+          },
+          {
+            "id": "d",
+            "label": "Library",
+            "value": 10
+          }
+        ],
+        "questionPrompt": "Why is recording area totals (like 'Art Room: 28') better than recording individual students' names?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "Area-level aggregates reveal where recycling bins are needed while protecting student privacy."
+          },
+          {
+            "id": "b",
+            "text": "Because area totals never need units."
+          },
+          {
+            "id": "c",
+            "text": "Because aggregate data cannot be graphed."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Keep total ≥ 50 and choose the privacy-respecting aggregate option."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Describe your school audit schema: which columns, units, and valid ranges will prevent messy data?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Our audit schema tracks Day, Area, fan_minutes (0–480 min), temperature_c (10–50°C), and waste_kg (0–20 kg).",
+        "Using room-level aggregates lets us find resource trends without collecting personal student data."
+      ],
+      "rubric": [
+        "Lists explicit columns and units",
+        "Includes privacy-safe aggregate reasoning"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Create your School Audit Schema & Observation Card (4 steps).",
+      "artifactKind": "data-story-report",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "aud-1",
+          "label": "Define 5 structured columns with strict units",
+          "icon": "step"
+        },
+        {
+          "id": "aud-2",
+          "label": "Use aggregate room IDs only (zero student PII)",
+          "icon": "check"
+        },
+        {
+          "id": "aud-3",
+          "label": "Set plausible min/max validation bounds per column",
+          "icon": "sun"
+        },
+        {
+          "id": "aud-4",
+          "label": "Log daily readings and verify synced bar chart",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: School Audit",
+    "explanation": "Good data analysis starts BEFORE you collect a single number: choosing clear columns, exact measurement units, and privacy-safe room-level aggregates instead of tracking individual people.",
+    "everydayExample": "Nila's Grade 5 science team is planning a two-week school electricity and waste audit. Design a privacy-safe audit schema and record non-identifying aggregate room measurements.",
+    "keyRule": "Correct. Structured columns with explicit units and room-level aggregates protect privacy and make math accurate."
+  },
+  "workedExample": {
+    "title": "Worked Example: School Audit",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Plan structured numeric fields with units, record non-identifying aggregate classroom resource measurements, and verify chart totals and averages.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Structured columns with explicit units and room-level aggregates protect privacy and make math accurate.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think what happens if a spreadsheet tries to average '2 hours' + '120'.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

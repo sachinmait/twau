@@ -1,0 +1,232 @@
+{
+  "missionId": "G5-U1-M3",
+  "lessonVersion": 1,
+  "title": "Water Saving Simulation",
+  "scenario": "Now compare two irrigation policies under IDENTICAL fixed weather. Tune your threshold to keep the simulated school garden healthy on every step while saving litres of water compared to a wasteful 65% threshold.",
+  "objective": "Run controlled fair-test comparisons between two irrigation thresholds under fixed conditions, interpret water-use vs plant-health tradeoffs, and publish a Simulation Report.",
+  "companion": "Kiko",
+  "connect": {
+    "story": "A fair scientific experiment changes only ONE control variable at a time (the pump threshold) while keeping evaporation, rain, and starting moisture identical.",
+    "priorLink": "Science / Math: fair testing, controlled variables, water conservation, and bar graphs.",
+    "predictionQuestion": "Why must evaporation, rain, and initial moisture stay identical when comparing two irrigation thresholds?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "So any water savings come from the threshold rule itself, not from changing the weather."
+      },
+      {
+        "id": "p2",
+        "text": "So both simulations always produce the exact same number."
+      },
+      {
+        "id": "p3",
+        "text": "Weather does not affect plant moisture."
+      }
+    ],
+    "predictionNote": "Correct. Holding weather fixed isolates the effect of your threshold rule."
+  },
+  "offline": {
+    "summary": "Design a school garden water-conservation plan on paper comparing two watering schedules (high threshold vs balanced threshold) and list real-world factors our simple model leaves out.",
+    "safetyNote": "Classroom simulation only; consult local gardeners/teachers for real school plants.",
+    "checklist": [
+      "Write down the fixed conditions (initial moisture 40%, evaporation 6%/step, 8 steps).",
+      "Compare total litres used and healthy steps for Threshold 65% vs Threshold 35%.",
+      "List 2 real-world factors not included in this simple model (e.g., soil drainage, plant species)."
+    ],
+    "recordingPrompt": "Record how much simulated water your balanced threshold saved:",
+    "observationChips": [
+      "Threshold 32% kept 8/8 steps healthy using only 4 L instead of 8 L (50% water saved vs 65%!).",
+      "Threshold 65% overwatered the plant twice (>75%) and used twice as much water.",
+      "Real gardens also depend on soil type, shade, and plant species not in this model."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Paper conservation plan template",
+      "Coloured markers"
+    ],
+    "offlineInstructions": [
+      "Highlight how overly high thresholds cause overwatering (>75%) AND waste water, while overly low thresholds (<25%) cause dry stress."
+    ],
+    "expectedSolutions": [
+      "q1: 'Change only the threshold while keeping initial moisture, evaporation, and rain identical'.",
+      "q2 (Efficiency Compare): With initial=40, evap=6, rain=0, gain=18, steps=8, setting threshold between 31 and 40 (e.g. 32% uses 4 L; 35% uses 6 L) yields 8/8 healthy steps and 0 overwatered (vs 8 L and 2 overwatered for the 65% baseline).",
+      "q3: 'A balanced threshold (32–35%) stays inside the 25–75% healthy zone while avoiding both dry stress and wasted water'."
+    ],
+    "misconceptions": [
+      "Assuming 'more water is always healthier' without noticing the >75% overwatered zone."
+    ],
+    "differentiation": [
+      "Support: Try Threshold = 32% and compare the bars against the Scenario Comparison banner.",
+      "Extension: Find the lowest threshold that still keeps 8/8 steps healthy without dipping below 25%."
+    ],
+    "review": "Objective check verifies a water-saving threshold (≤6 L, 8/8 healthy, 0 overwatered) and fair-test interpretation.",
+    "noDeviceOption": "Complete the two-schedule comparison table by hand and plot both schedules on paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "In a fair simulation test comparing Policy A and Policy B, what should you keep constant?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Initial moisture, evaporation rate, rain, and number of steps."
+        },
+        {
+          "id": "b",
+          "text": "Nothing; change weather and threshold together for faster results."
+        },
+        {
+          "id": "c",
+          "text": "Only the chart colour."
+        }
+      ],
+      "answerId": "a",
+      "hint": "In science fair tests, change ONE independent variable (the threshold) and hold environment conditions fixed.",
+      "feedback": {
+        "correct": "Correct. Holding weather and starting moisture constant makes the comparison scientifically valid.",
+        "incorrect": "If you change weather between tests, you cannot tell whether the threshold or the weather saved water."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "irrigation",
+      "prompt": "Independent Water-Saving Challenge: Under fixed weather (Initial 40%, Evap −6%/step, 8 steps), tune your AUTO threshold so the plant stays healthy on ALL 8/8 steps using ≤ 6 L of water (zero overwatering).",
+      "config": {
+        "mode": "efficiency-compare",
+        "disclaimer": "Educational simulation model only; illustrates controlled variables and water-use tradeoffs, not real farming advice.",
+        "fixedEvaporation": 6,
+        "fixedRain": 0,
+        "pumpGain": 18,
+        "steps": 8,
+        "targetThreshold": 55,
+        "minHealthySteps": 8,
+        "maxWaterLiters": 6,
+        "questionPrompt": "Comparing your tuned threshold against the always-high 65% baseline, what did the simulation show?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "A balanced mid-range threshold (e.g., 32–40%) keeps 8/8 steps healthy while using much less water and avoiding overwatering."
+          },
+          {
+            "id": "b",
+            "text": "Raising the threshold to 75% saves the most water."
+          },
+          {
+            "id": "c",
+            "text": "Lowering the threshold to 15% keeps every step healthy."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Keep Initial Moisture at 40% and try lowering Threshold from 55% down to 32%, then click Run Full Simulation.",
+      "hintLadder": {
+        "recall": "Aim for the sweet spot: high enough to avoid dry stress (<25%), low enough to avoid wasting water.",
+        "highlight": "At Initial Moisture = 40% and Threshold = 32%, Total Water Used drops to 4 L with 8/8 Healthy Steps.",
+        "workedExample": "Set Initial Moisture = 40, Threshold = 32, click Run Full Simulation, then choose Option A.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Water Saving Simulation\" should you check first?"
+      }
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Summarise your simulation report: which threshold worked best, how many litres were saved vs 65%, and what limitation does this simplified model have?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "At threshold 32%, the simulated plant stayed healthy for 8/8 steps using 4 L (saving 4 L compared to threshold 65%).",
+        "One limitation of this simulation is that it ignores soil drainage, sunlight changes, and plant species."
+      ],
+      "rubric": [
+        "Reports quantitative water saved and healthy steps",
+        "Notes at least one real-world model limitation"
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Unit 5.1 Water & Climate Simulation Report (4 steps).",
+      "artifactKind": "simulation-report",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "sim-1",
+          "label": "Fixed test conditions: 40% start, −6%/step evap, 8 steps",
+          "icon": "sun"
+        },
+        {
+          "id": "sim-2",
+          "label": "Baseline (65% threshold): 8 L water & 2 overwatered steps",
+          "icon": "water"
+        },
+        {
+          "id": "sim-3",
+          "label": "Tuned policy (32% threshold): 8/8 healthy using only 4 L",
+          "icon": "sprout"
+        },
+        {
+          "id": "sim-4",
+          "label": "Limitation noted: real gardens need soil & crop checks",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": false
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Water Saving Simulation",
+    "explanation": "A fair scientific experiment changes only ONE control variable at a time (the pump threshold) while keeping evaporation, rain, and starting moisture identical.",
+    "everydayExample": "Now compare two irrigation policies under IDENTICAL fixed weather. Tune your threshold to keep the simulated school garden healthy on every step while saving litres of water compared to a wasteful 65% threshold.",
+    "keyRule": "Correct. Holding weather fixed isolates the effect of your threshold rule."
+  },
+  "workedExample": {
+    "title": "Worked Example: Water Saving Simulation",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Run controlled fair-test comparisons between two irrigation thresholds under fixed conditions, interpret water-use vs plant-health tradeoffs, and publish a Simulation Report.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Holding weather fixed isolates the effect of your threshold rule.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "In science fair tests, change ONE independent variable (the threshold) and hold environment conditions fixed.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

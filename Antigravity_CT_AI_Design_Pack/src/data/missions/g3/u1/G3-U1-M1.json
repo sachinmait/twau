@@ -1,0 +1,404 @@
+{
+  "missionId": "G3-U1-M1",
+  "lessonVersion": 1,
+  "title": "Everyday Algorithms",
+  "scenario": "Binni wants to make refreshing lemon water for friends after garden time. Help arrange the steps so the recipe actually works.",
+  "objective": "Break a familiar task into ordered steps and explain why one step must happen before another.",
+  "companion": "Binni",
+  "connect": {
+    "story": "In class today we are linking morning routines and recipes to computational thinking. When you tell someone how to make lemon water, does the order of every step matter?",
+    "priorLink": "TWAU & Everyday Routines: preparing food safely and following steps in order.",
+    "predictionQuestion": "Before you start, predict: if you stir the drink BEFORE pouring water into the glass, what happens?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "You end up stirring an empty glass; the recipe will not work yet."
+      },
+      {
+        "id": "p2",
+        "text": "The drink magically mixes itself anyway."
+      },
+      {
+        "id": "p3",
+        "text": "Order never matters in a recipe."
+      }
+    ],
+    "predictionNote": "Correct. Some steps have strict prerequisites (glass before water), while other steps (like adding lemon or sugar) can be swapped safely."
+  },
+  "offline": {
+    "summary": "Away from the screen, work with a partner using six paper recipe cards to test which steps can swap and which cannot.",
+    "safetyNote": "Use picture or word cards in class instead of knives or real food preparation.",
+    "checklist": [
+      "Place all six paper recipe cards in a working order on your desk.",
+      "Swap two cards with your partner and test aloud whether the recipe still works.",
+      "Find at least one pair of cards that CANNOT be swapped and tell your partner why."
+    ],
+    "recordingPrompt": "Record one observation from your offline card activity (no student names needed):",
+    "observationChips": [
+      "Getting a clean glass had to come first.",
+      "Adding lemon juice and sugar worked in either order.",
+      "Serving before stirring left the drink unmixed."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Six picture or word recipe cards per pair",
+      "Paper or classroom board",
+      "Pencil or crayons"
+    ],
+    "offlineInstructions": [
+      "Use picture cards instead of real food preparation.",
+      "Have pairs arrange a working sequence and act it out step by step.",
+      "Ask pairs to swap two cards and explain whether the recipe still works or breaks."
+    ],
+    "expectedSolutions": [
+      "q1: 'A list of clear steps to do a task'.",
+      "q2 (Lemon water): Multiple valid orders. 'Get a clean glass' must precede water, lemon juice, and sugar; water, lemon juice, and sugar (in any order) must precede 'Stir the drink'; 'Stir the drink' must precede 'Serve the drink'.",
+      "q3 (Seed planting): Get a pot → Add soil → Put the seed in the soil → Cover the seed with soil → Water gently."
+    ],
+    "misconceptions": [
+      "Every algorithm has only one exact order. In reality, independent steps (like lemon juice and sugar) can be swapped safely."
+    ],
+    "differentiation": [
+      "Support: Start with 3 core cards (glass, water, serve) before adding lemon, sugar, and stirring.",
+      "Extension: Find two DIFFERENT valid sequences for lemon water and explain why both work."
+    ],
+    "review": "Check that the learner names a prerequisite pair accurately and transfers sequencing to the seed-planting challenge.",
+    "noDeviceOption": "Complete all four stages with cut-out paper cards and draw the 3–6 step classroom flowchart on A4 paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "What is an algorithm?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A list of clear steps to do a task"
+        },
+        {
+          "id": "b",
+          "text": "Any colourful picture"
+        },
+        {
+          "id": "c",
+          "text": "A machine that has feelings"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think about how we give clear step-by-step instructions.",
+      "hintLadder": {
+        "recall": "Remember how a recipe tells you what to do first, next, and last.",
+        "highlight": "Look for the option that mentions clear steps to complete a task.",
+        "workedExample": "An algorithm is a list of clear steps to do a task (Option 1).",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Everyday Algorithms\" should you check first?"
+      },
+      "feedback": {
+        "correct": "Correct. An algorithm is a list of clear steps that helps a person or machine finish a task.",
+        "incorrect": "Check again: an algorithm describes clear steps to follow, not a picture or feelings."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "reorder",
+      "prompt": "Put these lemon water steps in a working order. More than one valid order can work.",
+      "cards": [
+        {
+          "id": "glass",
+          "text": "Get a clean glass"
+        },
+        {
+          "id": "water",
+          "text": "Pour water into the clean glass"
+        },
+        {
+          "id": "lemon",
+          "text": "Add lemon juice"
+        },
+        {
+          "id": "sugar",
+          "text": "Add sugar (if using this recipe)"
+        },
+        {
+          "id": "mix",
+          "text": "Stir the drink"
+        },
+        {
+          "id": "serve",
+          "text": "Serve the drink"
+        }
+      ],
+      "requiresBefore": [
+        [
+          "glass",
+          "water"
+        ],
+        [
+          "glass",
+          "lemon"
+        ],
+        [
+          "glass",
+          "sugar"
+        ],
+        [
+          "water",
+          "mix"
+        ],
+        [
+          "lemon",
+          "mix"
+        ],
+        [
+          "sugar",
+          "mix"
+        ],
+        [
+          "mix",
+          "serve"
+        ]
+      ],
+      "workedOrder": [
+        "glass",
+        "water",
+        "lemon",
+        "sugar",
+        "mix",
+        "serve"
+      ],
+      "hint": "You need a clean glass before adding ingredients, and ingredients must be inside before stirring.",
+      "hintLadder": {
+        "recall": "Ask: what container holds the water, lemon juice, and sugar?",
+        "highlight": "Put 'Get a clean glass' at Step 1 and 'Serve the drink' at Step 6.",
+        "workedExample": "One valid order is: Get a clean glass → Pour water → Add lemon juice → Add sugar → Stir the drink → Serve the drink.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Everyday Algorithms\" should you check first?"
+      },
+      "feedback": {
+        "correct": "Correct. Every prerequisite rule is satisfied; and notice you could even swap lemon and sugar.",
+        "incorrect": "Check which object or ingredient must be ready before the next step."
+      }
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "reorder",
+      "prompt": "Independent challenge: arrange the steps for planting a seed in this classroom pot activity.",
+      "cards": [
+        {
+          "id": "pot",
+          "text": "Get a pot"
+        },
+        {
+          "id": "soil",
+          "text": "Add soil to the pot"
+        },
+        {
+          "id": "seed",
+          "text": "Put the seed in the soil"
+        },
+        {
+          "id": "cover",
+          "text": "Cover the seed with soil"
+        },
+        {
+          "id": "water",
+          "text": "Water gently"
+        }
+      ],
+      "expectedOrder": [
+        "pot",
+        "soil",
+        "seed",
+        "cover",
+        "water"
+      ],
+      "workedOrder": [
+        "pot",
+        "soil",
+        "seed",
+        "cover",
+        "water"
+      ],
+      "hint": "What needs to be inside the pot before you place and cover the seed?",
+      "hintLadder": {
+        "recall": "A seed needs a pot filled with soil before it can be planted and watered.",
+        "highlight": "Start with 'Get a pot' then 'Add soil to the pot', and finish with 'Water gently'.",
+        "workedExample": "Worked order: Get a pot → Add soil to the pot → Put the seed in the soil → Cover the seed with soil → Water gently.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Everyday Algorithms\" should you check first?"
+      },
+      "feedback": {
+        "correct": "Correct. You applied step-by-step algorithm thinking to a brand-new nature task.",
+        "incorrect": "Think about what must happen before the seed is placed and covered."
+      },
+      "replayVariant": {
+        "label": "Replay Variant: Clean Hands Routine",
+        "prompt": "New challenge variant: arrange the steps for washing hands cleanly before lunch.",
+        "cards": [
+          {
+            "id": "wet",
+            "text": "Wet hands with clean water"
+          },
+          {
+            "id": "soap",
+            "text": "Apply soap"
+          },
+          {
+            "id": "scrub",
+            "text": "Scrub palms, fingers, and thumbs"
+          },
+          {
+            "id": "rinse",
+            "text": "Rinse off all soap with water"
+          },
+          {
+            "id": "dry",
+            "text": "Dry hands with a clean towel"
+          }
+        ],
+        "expectedOrder": [
+          "wet",
+          "soap",
+          "scrub",
+          "rinse",
+          "dry"
+        ],
+        "workedOrder": [
+          "wet",
+          "soap",
+          "scrub",
+          "rinse",
+          "dry"
+        ],
+        "hint": "Soap works best on wet hands, and you rinse before drying.",
+        "feedback": {
+          "correct": "Correct. Every hand-washing step is in the right order.",
+          "incorrect": "Check whether soap is rinsed away before using the towel."
+        }
+      }
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Pick one pair of steps from today. Explain why one step must happen before the other.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Get a clean glass must come before Pour water because otherwise the water would spill.",
+        "Add soil must come before Put the seed because the seed needs soil to sit in.",
+        "Stir the drink must come before Serve the drink so the lemon and sugar mix evenly."
+      ],
+      "rubric": [
+        "Names two specific steps from the task",
+        "States clearly which step comes first",
+        "Gives a sensible cause-and-effect reason"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your own illustrated flowchart (3 to 6 steps) for a familiar classroom or home routine.",
+      "artifactKind": "sequence-flowchart",
+      "minSteps": 3,
+      "maxSteps": 6,
+      "suggestedSteps": [
+        {
+          "id": "s-glass",
+          "label": "Get a clean glass",
+          "icon": "glass"
+        },
+        {
+          "id": "s-water",
+          "label": "Pour clean water",
+          "icon": "water"
+        },
+        {
+          "id": "s-lemon",
+          "label": "Squeeze lemon juice",
+          "icon": "lemon"
+        },
+        {
+          "id": "s-stir",
+          "label": "Stir with a spoon",
+          "icon": "stir"
+        },
+        {
+          "id": "s-serve",
+          "label": "Serve the drink",
+          "icon": "serve"
+        },
+        {
+          "id": "s-pot",
+          "label": "Add soil to pot",
+          "icon": "soil"
+        },
+        {
+          "id": "s-seed",
+          "label": "Place the seed",
+          "icon": "seed"
+        },
+        {
+          "id": "s-sprout",
+          "label": "Watch the sprout grow",
+          "icon": "sprout"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "What makes a clear algorithm",
+    "explanation": "An algorithm is a clear, ordered list of steps to finish a task. Some steps must happen before others (you need a clean plate before spreading butter on a chapati). Independent steps can happen in either order.",
+    "everydayExample": "When packing your school bag, you open the zip before putting books inside. Whether you put in your maths notebook or pencil box first does not break the task.",
+    "keyRule": "Put every required step before the step that depends on it."
+  },
+  "workedExample": {
+    "title": "Worked Example: Making a Vegetable Sandwich",
+    "summary": "Watch how Binni checks which steps must come first.",
+    "steps": [
+      {
+        "label": "1. Place two slices of bread on a clean plate",
+        "detail": "Start with the container and base item before adding fillings.",
+        "whyItWorks": "You cannot spread chutney or place cucumber slices before the bread is ready."
+      },
+      {
+        "label": "2. Add cucumber slices and tomato slices",
+        "detail": "Either cucumber or tomato can go first.",
+        "whyItWorks": "Both fillings are independent steps, so swapping them still makes a working sandwich."
+      },
+      {
+        "label": "3. Close with the second slice of bread",
+        "detail": "Finish the sandwich only after the fillings are inside.",
+        "whyItWorks": "Closing the bread first would stop the fillings from going inside."
+      }
+    ]
+  }
+}

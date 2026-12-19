@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <!-- Grade 5: Data & AI Investigators — school garden drip irrigation, moisture dial, data chart trellis, fruit/leaf tray -->
+  <rect width="400" height="300" fill="#F0E8F8"/>
+  <path d="M0 0 H400 V180 H0 Z" fill="#F7F5EE"/>
+
+  <!-- Data chart board -->
+  <g transform="translate(36 40)">
+    <rect x="0" y="0" width="146" height="114" rx="14" fill="#FFFFFF" stroke="#66418A" stroke-width="3"/>
+    <path d="M22 92 H126 M22 22 V92" stroke="#17253A" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="34" y="60" width="16" height="32" rx="4" fill="#BFA3DC" stroke="#66418A" stroke-width="2"/>
+    <rect x="58" y="42" width="16" height="50" rx="4" fill="#66418A" stroke="#17253A" stroke-width="2"/>
+    <rect x="82" y="52" width="16" height="40" rx="4" fill="#006A70" stroke="#17253A" stroke-width="2"/>
+    <rect x="106" y="30" width="16" height="62" rx="4" fill="#F59E0B" stroke="#17253A" stroke-width="2"/>
+  </g>
+
+  <!-- Drip irrigation station & moisture sensor gauge -->
+  <g transform="translate(212 36)">
+    <!-- Water tank -->
+    <rect x="88" y="8" width="54" height="66" rx="10" fill="#E7F0FF" stroke="#174EA6" stroke-width="2.5"/>
+    <rect x="92" y="34" width="46" height="36" rx="6" fill="#60A5FA"/>
+    <!-- Drip pipe -->
+    <path d="M88 54 H38 V88" stroke="#174EA6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Water drop -->
+    <path d="M38 98 C38 98 31 108 31 113 A7 7 0 0 0 45 113 C45 108 38 98 38 98 Z" fill="#2563EB"/>
+    <!-- Sensor gauge dial (pure visual, no text) -->
+    <circle cx="115" cy="112" r="24" fill="#FFFFFF" stroke="#66418A" stroke-width="3"/>
+    <path d="M98 118 A18 18 0 0 1 132 118" stroke="#D6CFC0" stroke-width="5" stroke-linecap="round"/>
+    <path d="M98 118 A18 18 0 0 1 116 95" stroke="#176B4D" stroke-width="5" stroke-linecap="round"/>
+    <path d="M115 112 L126 102" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="115" cy="112" r="4" fill="#17253A"/>
+  </g>
+
+  <!-- Workbench surface -->
+  <rect x="0" y="180" width="400" height="120" fill="#DFCEF2"/>
+  <rect x="0" y="180" width="400" height="10" fill="#BFA3DC"/>
+
+  <!-- Potted plant under drip -->
+  <g transform="translate(216 154)">
+    <path d="M10 42 H58 L52 84 H16 Z" fill="#C26D4A" stroke="#17253A" stroke-width="2.5"/>
+    <rect x="6" y="34" width="56" height="10" rx="4" fill="#D9825B" stroke="#17253A" stroke-width="2.5"/>
+    <path d="M34 34 V8" stroke="#176B4D" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="22" cy="16" rx="12" ry="6" transform="rotate(-25 22 16)" fill="#2E9E6E" stroke="#17253A" stroke-width="2"/>
+    <ellipse cx="46" cy="16" rx="12" ry="6" transform="rotate(25 46 16)" fill="#176B4D" stroke="#17253A" stroke-width="2"/>
+  </g>
+
+  <!-- Classifier specimen tray (varied fruits & cards) -->
+  <g transform="translate(36 208)">
+    <rect x="0" y="0" width="154" height="68" rx="14" fill="#FFFFFF" stroke="#66418A" stroke-width="2.5"/>
+    <circle cx="34" cy="34" r="15" fill="#F59E0B" stroke="#17253A" stroke-width="2"/>
+    <path d="M34 19 Q39 12 45 14" stroke="#176B4D" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="78" cy="34" r="15" fill="#22C55E" stroke="#17253A" stroke-width="2"/>
+    <path d="M78 19 Q83 12 89 14" stroke="#176B4D" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="108" y="20" width="28" height="28" rx="6" fill="#E7F0FF" stroke="#174EA6" stroke-width="2"/>
+    <circle cx="122" cy="34" r="6" fill="#174EA6"/>
+  </g>
+</svg>

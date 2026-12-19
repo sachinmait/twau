@@ -1,0 +1,289 @@
+{
+  "missionId": "G3-U4-M3",
+  "lessonVersion": 1,
+  "title": "Healthy Screen Habits",
+  "scenario": "Tara is planning a balanced 24-hour fictional day with plenty of sleep, school, outdoor play, reading, family meals, and mindful screen pauses.",
+  "objective": "Design a balanced fictional 24-hour daily routine that protects sleep, physical play, and offline rest without shame or punitive rules.",
+  "companion": "Tara",
+  "connect": {
+    "story": "Screens are useful tools for learning and creativity; and our eyes, brains, and bodies also need sleep, outdoor movement, family conversation, and screen-free time.",
+    "priorLink": "TWAU / Value Education: healthy daily routines and resting eyes/body.",
+    "predictionQuestion": "What helps keep screen time healthy during a busy school week?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Taking regular eye breaks, playing outdoors, and keeping bedtime screen-free."
+      },
+      {
+        "id": "p2",
+        "text": "Staying up past midnight watching videos."
+      },
+      {
+        "id": "p3",
+        "text": "Never taking a pause when eyes feel tired."
+      }
+    ],
+    "predictionNote": "Correct. Pausing cleanly and keeping bedtime restful helps you feel energetic the next day."
+  },
+  "offline": {
+    "summary": "Draw a colourful paper 24-hour 'Daily Routine Clock' showing sleep, school, outdoor play, family/meals, hobbies, and planned short screen time, and discuss it with family or teacher.",
+    "safetyNote": "Keep routines reflective and encouraging; every family's schedule is slightly different.",
+    "checklist": [
+      "Draw a paper circle or 24-block strip for one fictional school day.",
+      "Colour in sleep (9–11h), school, outdoor play, meals/family, and short focused screen time.",
+      "Choose one favourite offline break activity (stretching, looking out a window, drawing)."
+    ],
+    "recordingPrompt": "Record your favourite offline break activity from your paper routine:",
+    "observationChips": [
+      "Taking a 20-second look far away rests my eyes.",
+      "Outdoor play and drawing take up much more of my day than screens.",
+      "Stopping screens before bedtime helps me sleep better."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Paper circle template or 24-box strip",
+      "Coloured pencils"
+    ],
+    "offlineInstructions": [
+      "Frame routine design positively around energy, sleep, play, and choice; never guilt or surveillance.",
+      "Point out how Grade 3–4 CT Quest uses 80% unplugged / 20% digital learning by design."
+    ],
+    "expectedSolutions": [
+      "q1: 'Rest eyes, stretch, and take an offline break'.",
+      "q2 (24h Routine Clock): Any balanced fictional 24-hour allocation within healthy ranges (Sleep 9–11h, School & Homework 6–8h, Meals & Family 2–4h, Outdoor Play & Hobbies 2–5h, Mindful Screen Time 0–2h summing to 24h).",
+      "q3 (Habits sort): Healthy Habit vs Needs a Pause."
+    ],
+    "misconceptions": [
+      "Treating routine reflection as strict policing or shaming families with different schedules."
+    ],
+    "differentiation": [
+      "Support: Adjust only two sliders/numbers from the starter 24h routine.",
+      "Extension: Compare a school day routine with a weekend routine."
+    ],
+    "review": "Teacher Review Required: verify balanced reflective routine without judging real family life.",
+    "noDeviceOption": "Colour the 24-hour paper routine clock and write one offline break habit."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "What is a helpful habit when you finish a 15-minute digital activity?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pause, look away from the screen to rest your eyes, and stretch or switch to hands-on work."
+        },
+        {
+          "id": "b",
+          "text": "Stare closer at the screen without blinking."
+        },
+        {
+          "id": "c",
+          "text": "Skip outdoor play and sleep."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think about what helps eyes and bodies feel refreshed.",
+      "feedback": {
+        "correct": "Great habit. Short screen bursts paired with eye breaks and offline play keep learning comfortable.",
+        "incorrect": "Our eyes and bodies stay happiest with regular breaks, movement, and good sleep."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "privacy",
+      "prompt": "Adjust this fictional explorer's 24-hour routine clock so all 5 parts add up to 24 hours with healthy sleep, play, and rest.",
+      "config": {
+        "mode": "routine",
+        "totalHours": 24,
+        "guidanceNote": "Every family is unique; this fictional routine protects sleep, play, and mindful screen breaks.",
+        "slots": [
+          {
+            "id": "sleep",
+            "label": "Sleep & Night Rest (9–11h)",
+            "minHours": 9,
+            "maxHours": 11,
+            "defaultHours": 10
+          },
+          {
+            "id": "school",
+            "label": "School & Reading (6–8h)",
+            "minHours": 6,
+            "maxHours": 8,
+            "defaultHours": 7
+          },
+          {
+            "id": "family",
+            "label": "Meals, Chores & Family Time (2–4h)",
+            "minHours": 2,
+            "maxHours": 4,
+            "defaultHours": 3
+          },
+          {
+            "id": "play",
+            "label": "Outdoor Play, Art & Offline Hobbies (2–5h)",
+            "minHours": 2,
+            "maxHours": 5,
+            "defaultHours": 3
+          },
+          {
+            "id": "screen",
+            "label": "Mindful Screen Time (0–2h)",
+            "minHours": 0,
+            "maxHours": 2,
+            "defaultHours": 1
+          }
+        ]
+      },
+      "hint": "Check that all five numbers add up to exactly 24 hours and stay inside each healthy range."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "privacy",
+      "prompt": "Independent challenge: sort these fictional daily moments into 'Balanced Habit' vs. 'Time for a Screen Break'.",
+      "config": {
+        "mode": "classify",
+        "categories": [
+          {
+            "id": "balanced",
+            "label": "Balanced Habit"
+          },
+          {
+            "id": "break",
+            "label": "Time for a Screen Break"
+          }
+        ],
+        "cards": [
+          {
+            "id": "h1",
+            "text": "Putting the tablet away 1 hour before bedtime",
+            "expectedCategory": "balanced",
+            "explanation": "Screen-free wind-down helps brains rest for sleep."
+          },
+          {
+            "id": "h2",
+            "text": "Feeling sore eyes after sitting still for a long time",
+            "expectedCategory": "break",
+            "explanation": "Sore eyes are a clear body signal to pause and look away."
+          },
+          {
+            "id": "h3",
+            "text": "Using a learning activity for 15 minutes, then drawing offline",
+            "expectedCategory": "balanced",
+            "explanation": "Mixing short digital bursts with offline creativity is great balance."
+          }
+        ]
+      },
+      "hint": "Listen to body clues like tired eyes and bedtime rest."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "What is one screen-free activity you enjoy after finishing computer time?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "I like playing outdoors or drawing in my notebook after finishing a short computer session.",
+        "Resting my eyes and helping water plants makes a great screen break."
+      ],
+      "rubric": [
+        "Names a positive offline activity",
+        "Shows awareness of healthy balance"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Balanced Day Routine Card (4–5 parts).",
+      "artifactKind": "showcase-poster",
+      "minSteps": 4,
+      "maxSteps": 5,
+      "suggestedSteps": [
+        {
+          "id": "r-sleep",
+          "label": "Restful Sleep (9–11 hours)",
+          "icon": "sun"
+        },
+        {
+          "id": "r-learn",
+          "label": "School & Hands-On Discovery",
+          "icon": "sprout"
+        },
+        {
+          "id": "r-play",
+          "label": "Outdoor Play & Creative Hobbies",
+          "icon": "flower"
+        },
+        {
+          "id": "r-screen",
+          "label": "Short Focused Screen Learning + Eye Breaks",
+          "icon": "check"
+        },
+        {
+          "id": "r-family",
+          "label": "Screen-Free Family Meals & Bedtime",
+          "icon": "step"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Healthy Screen Habits",
+    "explanation": "Screens are useful tools for learning and creativity; and our eyes, brains, and bodies also need sleep, outdoor movement, family conversation, and screen-free time.",
+    "everydayExample": "Tara is planning a balanced 24-hour fictional day with plenty of sleep, school, outdoor play, reading, family meals, and mindful screen pauses.",
+    "keyRule": "Correct. Pausing cleanly and keeping bedtime restful helps you feel energetic the next day."
+  },
+  "workedExample": {
+    "title": "Worked Example: Healthy Screen Habits",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Design a balanced fictional 24-hour daily routine that protects sleep, physical play, and offline rest without shame or punitive rules.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Pausing cleanly and keeping bedtime restful helps you feel energetic the next day.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think about what helps eyes and bodies feel refreshed.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

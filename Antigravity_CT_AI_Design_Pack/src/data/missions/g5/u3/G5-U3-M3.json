@@ -1,0 +1,235 @@
+{
+  "missionId": "G5-U3-M3",
+  "lessonVersion": 1,
+  "title": "Stress Testing",
+  "scenario": "A classifier looks great on bright, clean desks; until lighting dims or backgrounds darken. Stress-test a bright-only Paper vs. Plastic model on clear vs. dim/altered conditions, log failures, and see what improves robustness.",
+  "objective": "Compare held-out accuracy across clear vs. dim/altered stress conditions, analyse nearest-neighbour failure causes, and compile a Train-Test Stress Test Report.",
+  "companion": "Binni",
+  "connect": {
+    "story": "In real engineering, you never stop after the first high accuracy score. Stress testing deliberately tests harder lighting, dim shadows, and darker backgrounds to expose fragile models before they fail in the real world.",
+    "priorLink": "Science: experimental stress tests, lighting/shadow effects, and material inspection.",
+    "predictionQuestion": "If you train a classifier ONLY on bright-desk photos and then test it on dim-shade objects, what usually happens?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Brightness (luminance) shifts drastically, so dim test items can land near the wrong neighbours and accuracy or vote scores drop."
+      },
+      {
+        "id": "p2",
+        "text": "The classifier automatically turns on a flashlight."
+      },
+      {
+        "id": "p3",
+        "text": "Lighting changes never affect pixel features."
+      }
+    ],
+    "predictionNote": "Correct. Changing lighting shifts the underlying pixel numbers; so training data needs realistic lighting coverage."
+  },
+  "offline": {
+    "summary": "Place classroom paper and plastic objects first on a bright white sheet and then on a dark shaded folder (without filming people); note how shadows change perceived brightness and contrast.",
+    "safetyNote": "Test inanimate objects only—do not film classmates.",
+    "checklist": [
+      "Observe a notebook sheet and a blue bottle on a bright desk surface.",
+      "Move both objects into shade / on a dark desk mat and note what changed visually.",
+      "Write down one failure risk if a recycling sorter only saw bright-desk examples."
+    ],
+    "recordingPrompt": "Record one stress-test failure risk you observed in class:",
+    "observationChips": [
+      "In dim shade, bright white paper looked much darker; closer to darker objects.",
+      "Adding dim-shade training specimens helped the kNN model recognise shaded items reliably.",
+      "We must always report clear-condition and stress-condition accuracy separately."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Bright white sheet & dark folder/mat as contrasting backgrounds",
+      "Paper & plastic objects"
+    ],
+    "offlineInstructions": [
+      "Have learners FIRST run the default bright-only training selection (6 items) to see clear vs dim-stress results, THEN add the 4 dim-shade specimens and re-test."
+    ],
+    "expectedSolutions": [
+      "q1: 'Report accuracy separately for normal (clear) vs stress (dim/dark) conditions so hidden failures are not averaged away'.",
+      "q2 (Stress Test Lab): Run Holdout Test on bright-only defaults, compare clear vs dim-stress rows in the Accuracy Breakdown table, optionally add dim-shade training examples and re-test, then choose Option A."
+    ],
+    "misconceptions": [
+      "Looking only at overall average accuracy and missing a 50% drop on dim stress items."
+    ],
+    "differentiation": [
+      "Support: Compare the 'clear' row and 'dim-stress' row in the Accuracy Breakdown by Condition table.",
+      "Extension: Try k=1 vs k=3 vs k=5 on the bright-only vs full training sets and record which k is most stable."
+    ],
+    "review": "Objective check verifies stress-test execution on authentic local material specimens and subgroup-condition reasoning.",
+    "noDeviceOption": "Fill out a two-column Stress Test Table (Clear Desk vs Dark/Dim Desk) for 6 classroom objects."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Suppose a model gets 4/4 (100%) on bright photos and 1/2 (50%) on dim photos; for an overall average of 5/6 (83%). Why should a stress-test report show BOTH rows separately?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because one overall average can hide a serious weakness on dim/altered conditions."
+        },
+        {
+          "id": "b",
+          "text": "Because 83% is impossible to compute."
+        },
+        {
+          "id": "c",
+          "text": "Because dim photos should always be deleted from the test set."
+        }
+      ],
+      "answerId": "a",
+      "hint": "If a school recycling kiosk sits in a shaded hallway, which number matters most; the bright-desk score or the dim-shade score?",
+      "feedback": {
+        "correct": "Correct. Disaggregated stress-test tables reveal hidden weak spots.",
+        "incorrect": "Deleting hard test cases hides bugs; reporting clear vs. dim accuracy separately exposes them honestly."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "classifier-lab",
+      "prompt": "Stress-Test Experiment: Start with the 6 BRIGHT-ONLY training images checked below, run Train + Holdout Test, and inspect the `clear` vs `dim-stress` breakdown. Then check the 4 dim-shade training examples, re-train, and compare.",
+      "config": {
+        "datasetKind": "material-objects",
+        "mode": "stress-test",
+        "defaultK": 3,
+        "defaultTrainIds": [
+          "mat-tr-p1",
+          "mat-tr-p2",
+          "mat-tr-p3",
+          "mat-tr-s1",
+          "mat-tr-s2",
+          "mat-tr-s3"
+        ],
+        "minTrainPerClass": 3,
+        "disclaimer": "Stress-Test Workbench: Compare the 'clear' (4 items) vs 'dim-stress' (2 items) rows in the condition breakdown table before and after adding dim-shade training specimens. Never edit or peek at the locked test set.",
+        "questionPrompt": "What is the scientifically honest way to fix poor performance on dim-shade stress-test items?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "Add representative dim-shade training examples to the training split and re-evaluate on the locked disjoint test set."
+          },
+          {
+            "id": "b",
+            "text": "Delete the dim-shade test items so the score jumps to 100%."
+          },
+          {
+            "id": "c",
+            "text": "Copy the test items directly into the training set."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Click Train + Run Independent Holdout Test, observe clear vs dim-stress, optionally add the dim training specimens to see improvement, and choose Option A.",
+      "hintLadder": {
+        "recall": "Never delete hard test cases or copy test items into training.",
+        "highlight": "Fix data gaps by adding diverse training examples, then re-testing on the locked test set.",
+        "workedExample": "Run Train + Run Independent Holdout Test (try both bright-only and Select All 10), then select Option A.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Stress Testing\" should you check first?"
+      }
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Write your failure analysis: how did dim/altered lighting affect your classifier's vote scores or errors, and what training improvement helped?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "When trained only on bright specimens, dim-stress items shifted in luminance and dropped accuracy/vote confidence.",
+        "Adding dim-shade training examples gave shaded test objects closer true neighbours without touching the locked test set."
+      ],
+      "rubric": [
+        "Compares clear vs dim-stress results",
+        "Recommends diverse training data rather than deleting test items"
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Assemble your Unit 5.3 Train-Test Stress Test Report (4 steps).",
+      "artifactKind": "ml-test-report",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "st-1",
+          "label": "Baseline (Bright-only training): tested on clear vs dim-stress",
+          "icon": "sun"
+        },
+        {
+          "id": "st-2",
+          "label": "Failure diagnosis: dim lighting shifted pixel luminance values",
+          "icon": "step"
+        },
+        {
+          "id": "st-3",
+          "label": "Fix: added dim-shade training specimens (test set kept locked)",
+          "icon": "check"
+        },
+        {
+          "id": "st-4",
+          "label": "Re-test verified improved dim-stress robustness & vote scores",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": false
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Stress Testing",
+    "explanation": "In real engineering, you never stop after the first high accuracy score. Stress testing deliberately tests harder lighting, dim shadows, and darker backgrounds to expose fragile models before they fail in the real world.",
+    "everydayExample": "A classifier looks great on bright, clean desks; until lighting dims or backgrounds darken. Stress-test a bright-only Paper vs. Plastic model on clear vs. dim/altered conditions, log failures, and see what improves robustness.",
+    "keyRule": "Correct. Changing lighting shifts the underlying pixel numbers; so training data needs realistic lighting coverage."
+  },
+  "workedExample": {
+    "title": "Worked Example: Stress Testing",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Compare held-out accuracy across clear vs. dim/altered stress conditions, analyse nearest-neighbour failure causes, and compile a Train-Test Stress Test Report.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Changing lighting shifts the underlying pixel numbers; so training data needs realistic lighting coverage.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "If a school recycling kiosk sits in a shaded hallway, which number matters most; the bright-desk score or the dim-shade score?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

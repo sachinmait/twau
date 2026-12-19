@@ -1,0 +1,235 @@
+{
+  "missionId": "G6-U3-M3",
+  "lessonVersion": 1,
+  "title": "AI Ethics Charter",
+  "scenario": "Bring together privacy, fairness, fact-checking, academic honesty, and human oversight. Draft your editable 5-Rule Classroom AI Ethics Charter; complete with clear reasons and concrete examples; ready for classroom discussion and A4 display.",
+  "objective": "Synthesise privacy, fairness, truthfulness, attribution, and human oversight into an actionable 5-rule Classroom AI Ethics Charter.",
+  "companion": "Tara",
+  "connect": {
+    "story": "A great charter isn't a vague poster full of buzzwords; each rule names a clear civic value, explains WHY it matters, and gives a concrete classroom example everyone can follow.",
+    "priorLink": "Social Studies / Civics: classroom constitutions, shared norms, rights and responsibilities.",
+    "predictionQuestion": "Which charter rule is strongest and most actionable for a Grade 6 classroom?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "'Verify & Cite: Never publish an AI-drafted claim until checked against an approved source; and credit both your source and any brainstorming help.'"
+      },
+      {
+        "id": "p2",
+        "text": "'Be good with computers.'"
+      },
+      {
+        "id": "p3",
+        "text": "'Trust every score above 80% automatically.'"
+      }
+    ],
+    "predictionNote": "Concrete and verifiable. Good ethics rules tell people exactly what action to take and why."
+  },
+  "offline": {
+    "summary": "Collaborate as a class to vote on and adopt 5 Classroom AI Ethics Charter rules, signing or displaying the agreed class norms (using anonymous class name 'Grade 6 Section A' if posted publicly).",
+    "safetyNote": "Do not display individual student full names on public corridor posters if school policy restricts it.",
+    "checklist": [
+      "Include all 5 pillars: Privacy/Data Minimisation, Fairness/Inclusion, Fact-Checking, Academic Honesty/Attribution, and Human Oversight.",
+      "Attach one real classroom example to each of the 5 rules.",
+      "Review the charter with your teacher and agree how to revisit it during the Unit 6.4 Capstone."
+    ],
+    "recordingPrompt": "Write the charter rule your class felt was MOST important:",
+    "observationChips": [
+      "Rule 1 (Privacy): Never enter personal student names, photos, or addresses into external tools.",
+      "Rule 2 (Truth): Verify every AI claim against reviewed sources before sharing.",
+      "Rule 5 (Human Accountability): Humans; not algorithms; stay responsible for fair decisions."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "A4 Printed Classroom AI Ethics Charter (optional from Print button)",
+      "Poster board"
+    ],
+    "offlineInstructions": [
+      "Use the learners' editable 5-rule charters to co-create one shared Classroom AI Ethics Charter displayed during Unit 6.4 Capstone weeks."
+    ],
+    "expectedSolutions": [
+      "q1 (Match 5 Charter Pillars): Match Privacy, Fairness, Verification, Academic Honesty, and Human Oversight to their concrete classroom examples.",
+      "q2 (Charter Quality Check): Select the specific, balanced 5-pillar charter standard.",
+      "q3 & q4: Completed reflection and editable 5-rule Classroom AI Ethics Charter saved in-app for teacher review."
+    ],
+    "misconceptions": [
+      "Writing vague one-word slogans ('Fairness.') without concrete classroom actions."
+    ],
+    "differentiation": [
+      "Support: Tap the 5 suggested pillar cards in the Charter Composer and customise any wording with your own example.",
+      "Extension: Add a 6th custom rule covering environmental/energy responsibility or accessibility."
+    ],
+    "review": "Teacher Review Required: Unit 6.3 Artifact; Classroom AI Ethics Charter.",
+    "noDeviceOption": "Draft and illustrate the 5-rule Classroom AI Ethics Charter on poster paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "match",
+      "prompt": "Match all five core AI Ethics Charter pillars to their concrete Grade 6 classroom action.",
+      "pairs": [
+        {
+          "id": "p1",
+          "left": "1. Privacy & Minimisation",
+          "right": "Keep student names, faces, and addresses out of datasets and external tools"
+        },
+        {
+          "id": "p2",
+          "left": "2. Fairness & Inclusion",
+          "right": "Audit subgroup errors and include diverse consented examples"
+        },
+        {
+          "id": "p3",
+          "left": "3. Truth & Verification",
+          "right": "Cross-check AI claims against reviewed sources; mark unverified claims Insufficient Evidence"
+        },
+        {
+          "id": "p4",
+          "left": "4. Academic Honesty",
+          "right": "Write in your own words and transparently attribute sources and brainstorming tools"
+        },
+        {
+          "id": "p5",
+          "left": "5. Human Oversight",
+          "right": "Keep trained humans accountable for grades, safety, and health decisions"
+        }
+      ],
+      "hint": "Connect each numbered pillar on the left to the concrete action that puts it into practice.",
+      "feedback": {
+        "correct": "All 5 Classroom AI Ethics Charter pillars matched cleanly.",
+        "incorrect": "Check each pillar against its exact classroom practice; Privacy, Fairness, Truth, Honesty, and Human Oversight."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "choice",
+      "prompt": "Independent Charter Review: A draft charter states 'Rule 3: Remember AI is conscious and knows best.' Why MUST the class revise this rule?",
+      "options": [
+        {
+          "id": "a",
+          "text": "AI systems are mathematical pattern models; not conscious beings; so claiming AI 'knows best' hides errors and removes human accountability."
+        },
+        {
+          "id": "b",
+          "text": "Because Rule 3 is too short."
+        },
+        {
+          "id": "c",
+          "text": "Because AI systems never use numbers."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Never anthropomorphize AI: humans; not math models; carry ethical responsibility.",
+      "feedback": {
+        "correct": "Essential charter principle. Rejecting AI consciousness claims keeps responsibility squarely with humans.",
+        "incorrect": "AI is software built from data and math, never a conscious decision-maker."
+      }
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Which of the five Classroom AI Ethics Charter rules will guide your team MOST during the Unit 6.4 Community Capstone, and why?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Privacy & Data Minimisation will guide our Capstone because we must collect ≥50 real observations with zero personal student identifiers.",
+        "Fairness & Human Oversight will guide our Capstone because we must test 3 failure/fairness risks and design human safeguards."
+      ],
+      "rubric": [
+        "Names a specific charter pillar",
+        "Connects the rule directly to real classroom or capstone behaviour"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Compose your Editable 5-Rule Classroom AI Ethics Charter (5–6 rules with reasons & examples); Unit 6.3 Artifact.",
+      "artifactKind": "ai-ethics-charter",
+      "minSteps": 5,
+      "maxSteps": 6,
+      "suggestedSteps": [
+        {
+          "id": "ch-1",
+          "label": "Rule 1 (Privacy): Use non-identifying aggregate data; never upload student PII",
+          "icon": "check"
+        },
+        {
+          "id": "ch-2",
+          "label": "Rule 2 (Fairness): Measure per-group errors & fix skewed training gaps",
+          "icon": "sprout"
+        },
+        {
+          "id": "ch-3",
+          "label": "Rule 3 (Truth): Fact-check every AI claim against reviewed primary sources",
+          "icon": "sun"
+        },
+        {
+          "id": "ch-4",
+          "label": "Rule 4 (Honesty): Write in our own words & disclose tools/citations openly",
+          "icon": "step"
+        },
+        {
+          "id": "ch-5",
+          "label": "Rule 5 (Human Control): Keep humans responsible for high-stakes decisions & appeals",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: AI Ethics Charter",
+    "explanation": "A great charter isn't a vague poster full of buzzwords; each rule names a clear civic value, explains WHY it matters, and gives a concrete classroom example everyone can follow.",
+    "everydayExample": "Bring together privacy, fairness, fact-checking, academic honesty, and human oversight. Draft your editable 5-Rule Classroom AI Ethics Charter; complete with clear reasons and concrete examples; ready for classroom discussion and A4 display.",
+    "keyRule": "Concrete and verifiable. Good ethics rules tell people exactly what action to take and why."
+  },
+  "workedExample": {
+    "title": "Worked Example: AI Ethics Charter",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Synthesise privacy, fairness, truthfulness, attribution, and human oversight into an actionable 5-rule Classroom AI Ethics Charter.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Concrete and verifiable. Good ethics rules tell people exactly what action to take and why.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Connect each numbered pillar on the left to the concrete action that puts it into practice.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

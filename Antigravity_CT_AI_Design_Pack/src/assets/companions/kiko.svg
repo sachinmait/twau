@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Kiko, the clever turtle: mint shell with geometric patterns, coral scarf -->
+  <circle cx="60" cy="60" r="54" fill="#E5F4E9" stroke="#176B4D" stroke-width="3"/>
+  <!-- Feet -->
+  <ellipse cx="40" cy="92" rx="11" ry="7" fill="#52B788" stroke="#17253A" stroke-width="2.5"/>
+  <ellipse cx="74" cy="92" rx="11" ry="7" fill="#52B788" stroke="#17253A" stroke-width="2.5"/>
+  <!-- Geometric mint shell -->
+  <path d="M24 82 C24 52 44 38 60 38 C76 38 90 52 90 82 Z" fill="#34D399" stroke="#17253A" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="57,46 69,55 65,70 49,70 45,55" fill="#10B981" stroke="#17253A" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="57" y1="38" x2="57" y2="46" stroke="#17253A" stroke-width="2.2"/>
+  <line x1="45" y1="55" x2="30" y2="62" stroke="#17253A" stroke-width="2.2"/>
+  <line x1="69" y1="55" x2="84" y2="62" stroke="#17253A" stroke-width="2.2"/>
+  <rect x="22" y="78" width="70" height="9" rx="4.5" fill="#A7F3D0" stroke="#17253A" stroke-width="2.5"/>
+  <!-- Head -->
+  <circle cx="88" cy="56" r="16" fill="#52B788" stroke="#17253A" stroke-width="3"/>
+  <circle cx="92" cy="52" r="3.4" fill="#17253A"/>
+  <circle cx="93.2" cy="50.8" r="1.1" fill="#FFFFFF"/>
+  <path d="M88 61 Q93 64 98 60" stroke="#17253A" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Coral scarf -->
+  <path d="M72 68 Q84 74 96 68 L94 78 Q83 82 72 76 Z" fill="#F97316" stroke="#17253A" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M76 74 L70 88 L80 86 L83 76 Z" fill="#FB923C" stroke="#17253A" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>

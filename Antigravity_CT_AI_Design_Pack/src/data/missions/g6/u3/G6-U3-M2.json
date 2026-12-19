@@ -1,0 +1,268 @@
+{
+  "missionId": "G6-U3-M2",
+  "lessonVersion": 1,
+  "title": "Automation Debate",
+  "scenario": "Where can automation safely help humans, and where MUST a trained human stay in charge? Weigh real trade-offs in automated essay grading, clinic triage support, and school scheduling; placing mandatory human-review checkpoints.",
+  "objective": "Evaluate automation benefits vs. risks across high-stakes scenarios and define explicit human-in-the-loop review checkpoints.",
+  "companion": "Tara",
+  "connect": {
+    "story": "Automation can speed up repetitive sorting or flag spelling patterns; yet in high-stakes decisions affecting grades, health, or fairness, leaving an algorithm unchecked causes real harm. That is why responsible engineers design Human-in-the-Loop checkpoints.",
+    "priorLink": "Social Studies / Civics: civic accountability, future of work, and human responsibility.",
+    "predictionQuestion": "In a fictional community clinic, a software tool highlights possible symptom checklists to help nurses organise paperwork. Who MUST make every actual medical diagnosis and treatment decision?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "A licensed human doctor or clinician; software may only assist with paperwork/checklists, never replace medical judgment."
+      },
+      {
+        "id": "p2",
+        "text": "The software should automatically prescribe medicine without any doctor."
+      },
+      {
+        "id": "p3",
+        "text": "Whichever app finishes fastest."
+      }
+    ],
+    "predictionNote": "Critical civic & safety boundary. High-stakes health and grading decisions require accountable trained humans."
+  },
+  "offline": {
+    "summary": "Hold a structured 2-sided classroom debate (Benefits vs. Risks) on automated essay feedback tools, then collaboratively agree on 3 mandatory Human-Review Checkpoints. (Educational civics exercise only; no clinical advice.)",
+    "safetyNote": "Classroom civics debate only; never give or follow automated medical/clinical advice.",
+    "checklist": [
+      "List 2 genuine benefits of assistive automation (e.g., fast spelling/format checks, organising large schedules).",
+      "List 2 serious risks of full automation (e.g., misunderstanding creative writing, unfair bias, zero accountability).",
+      "Write a clear Human-Review Checkpoint rule naming WHO reviews and HOW people can appeal an error."
+    ],
+    "recordingPrompt": "Record one balanced trade-off or human-review checkpoint from your class debate:",
+    "observationChips": [
+      "Assistive tools can flag typos fast, but teachers must read and grade creative ideas and reasoning.",
+      "In healthcare, software must never replace licensed clinicians; human oversight is mandatory.",
+      "Every automated decision affecting people needs transparency and a human appeals path."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Two-column Benefits vs Risks Debate Sheet"
+    ],
+    "offlineInstructions": [
+      "Encourage nuanced civic thinking: avoid extreme 'all AI is evil' or 'AI can replace everyone' claims; focus on matching automation level to risk and placing clear human checkpoints."
+    ],
+    "expectedSolutions": [
+      "q1: 'Match the level of human oversight to the stakes/impact of a mistake (high stakes = mandatory human decision-maker + appeal path)'.",
+      "q2 (3 Automation Trade-Off Cases): Case 1 (Essay Grading) -> Assistive draft/spelling feedback only; teacher evaluates meaning, creativity, and final grade; Case 2 (Clinic Symptom Triage) -> Strictly assistive intake support; licensed human doctor/nurse makes all clinical decisions; Case 3 (School Bus Route Planner) -> Algorithm suggests candidate routes; human transport coordinator checks road safety and accessibility."
+    ],
+    "misconceptions": [
+      "Thinking 'Human-in-the-Loop' means humans rubber-stamp every AI output without actually reviewing it."
+    ],
+    "differentiation": [
+      "Support: Ask for each scenario: 'If the software makes a mistake here, who gets hurt and who can fix it?'",
+      "Extension: Propose an appeals process for a student who believes an automated quiz scorer misread a valid alternate answer."
+    ],
+    "review": "Teacher Review Required: evaluate learner's trade-off table and human-review checkpoint rule.",
+    "noDeviceOption": "Complete the 3-scenario Automation Trade-Off & Human Checkpoint table on paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "What does a real **Human-in-the-Loop Checkpoint** mean in an automated system?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A trained human actively reviews, can override errors, and takes final accountability before important decisions affect people."
+        },
+        {
+          "id": "b",
+          "text": "A human blindly clicks 'Accept All' without checking."
+        },
+        {
+          "id": "c",
+          "text": "Removing all humans so the machine works alone."
+        }
+      ],
+      "answerId": "a",
+      "hint": "A checkpoint only works if the human has real authority, time, and information to catch and fix mistakes.",
+      "feedback": {
+        "correct": "Correct. Meaningful human oversight requires real review and override authority.",
+        "incorrect": "Rubber-stamping or removing humans leaves errors unchecked when stakes are high."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "ethics",
+      "prompt": "Place the right Human-in-the-Loop checkpoint across all three fictional automation scenarios below.",
+      "config": {
+        "disclaimer": "Educational civics & AI governance scenarios only; NOT medical or clinical advice. Focus on matching human oversight to real-world stakes.",
+        "scenarios": [
+          {
+            "id": "ad1",
+            "title": "Fictional Automated Essay Grader",
+            "description": "A school tests an automated writing tool that spots spelling typos quickly, but sometimes penalises creative metaphors or multilingual phrasing.",
+            "options": [
+              {
+                "id": "a",
+                "text": "Use it ONLY as an optional spelling/formatting helper; human teachers must read essays and assign all real grades with appeal review."
+              },
+              {
+                "id": "b",
+                "text": "Let the tool assign final report-card grades with no teacher review."
+              },
+              {
+                "id": "c",
+                "text": "Ban creative metaphors so the machine can score faster."
+              }
+            ],
+            "expectedOptionId": "a",
+            "explanation": "Automated tools miss nuance and creativity; human teachers must stay accountable for grading."
+          },
+          {
+            "id": "ad2",
+            "title": "Fictional Community Clinic Intake Support",
+            "description": "A fictional clinic explores software that organises patient intake forms and flags urgent keywords for nurses. Where must the human checkpoint sit?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Software may only organise forms; licensed human nurses and doctors must examine patients and make every clinical decision."
+              },
+              {
+                "id": "b",
+                "text": "Allow the intake software to send patients home or prescribe medicine automatically."
+              },
+              {
+                "id": "c",
+                "text": "Ignore human doctors whenever the software score is above 80%."
+              }
+            ],
+            "expectedOptionId": "a",
+            "explanation": "Medical care is ultra-high stakes: software must never replace licensed human clinicians."
+          },
+          {
+            "id": "ad3",
+            "title": "Fictional School Bus Route Optimiser",
+            "description": "A route-planning algorithm computes a shorter bus loop mathematically, saving 8 minutes; but puts a pickup stop on a busy road with no crosswalk.",
+            "options": [
+              {
+                "id": "a",
+                "text": "Use the algorithm for draft route ideas, then require a human safety coordinator & drivers to inspect every stop before approval."
+              },
+              {
+                "id": "b",
+                "text": "Deploy the shortest mathematical route automatically without checking crosswalk safety."
+              },
+              {
+                "id": "c",
+                "text": "Never check physical roads once a computer calculates travel time."
+              }
+            ],
+            "expectedOptionId": "a",
+            "explanation": "Optimization math misses real-world context (like safe crosswalks) unless humans inspect and override unsafe outputs."
+          }
+        ],
+        "feedback": {
+          "correct": "All 3 automation governance cases verified. Assistive speed works best when paired with accountable human checkpoints."
+        }
+      },
+      "hint": "Choose the balanced checkpoint in each scenario: allow safe assistive support while keeping trained humans in charge of safety, grading, and health."
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "State one general rule for deciding when a task can be assisted by software versus when a trained human MUST make the final decision.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Software can assist with repetitive sorting or draft checks, but whenever a mistake affects safety, grades, fairness, or health, a trained human must decide.",
+        "Every automated decision should be explainable and allow a person to request human review."
+      ],
+      "rubric": [
+        "Balances assistive benefits with high-stakes risks",
+        "Includes explicit human override/accountability rule"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Automation Trade-Off & Human-Review Checkpoint Card (4 steps).",
+      "artifactKind": "ai-ethics-charter",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "aut-1",
+          "label": "Assistive role: speed up repetitive checks & draft sorting",
+          "icon": "step"
+        },
+        {
+          "id": "aut-2",
+          "label": "High-stakes limit: never automate grades, health, or safety alone",
+          "icon": "sun"
+        },
+        {
+          "id": "aut-3",
+          "label": "Human checkpoint: trained adult reviews & can override errors",
+          "icon": "check"
+        },
+        {
+          "id": "aut-4",
+          "label": "Appeals path: users can question and correct automated mistakes",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Automation Debate",
+    "explanation": "Automation can speed up repetitive sorting or flag spelling patterns; yet in high-stakes decisions affecting grades, health, or fairness, leaving an algorithm unchecked causes real harm. That is why responsible engineers design Human-in-the-Loop checkpoints.",
+    "everydayExample": "Where can automation safely help humans, and where MUST a trained human stay in charge? Weigh real trade-offs in automated essay grading, clinic triage support, and school scheduling; placing mandatory human-review checkpoints.",
+    "keyRule": "Critical civic & safety boundary. High-stakes health and grading decisions require accountable trained humans."
+  },
+  "workedExample": {
+    "title": "Worked Example: Automation Debate",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Evaluate automation benefits vs. risks across high-stakes scenarios and define explicit human-in-the-loop review checkpoints.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Critical civic & safety boundary. High-stakes health and grading decisions require accountable trained humans.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "A checkpoint only works if the human has real authority, time, and information to catch and fix mistakes.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

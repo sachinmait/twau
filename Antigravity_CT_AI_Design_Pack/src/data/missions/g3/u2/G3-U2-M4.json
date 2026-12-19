@@ -1,0 +1,352 @@
+{
+  "missionId": "G3-U2-M4",
+  "lessonVersion": 1,
+  "title": "Smart Classroom Waste Sorter",
+  "scenario": "Unit 3.2 Project. Design and test a classroom Wet/Dry Waste Sorter model with a Yes/No tree; and figure out tricky edge cases like a food-stained paper plate.",
+  "objective": "Design a tested wet/dry classroom waste sorting system, handle an ambiguous edge case, and present it for peer and teacher review.",
+  "companion": "Nila",
+  "connect": {
+    "story": "Real sorting systems face tricky 'edge cases'; like a paper napkin soaked with oil or fruit juice. Good designers decide how to handle edge cases clearly.",
+    "priorLink": "Unit 3.2 Capstone: combining attribute sorting and Yes/No decision trees for clean classrooms.",
+    "predictionQuestion": "A paper plate has leftover wet curry on it. Should it go into the clean Dry Paper Recycle bin?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "No; food-soiled paper can spoil clean paper recycling, so it needs a clear edge-case rule."
+      },
+      {
+        "id": "p2",
+        "text": "Yes; anything made of paper always goes in clean paper recycling."
+      },
+      {
+        "id": "p3",
+        "text": "Edge cases never happen in real schools."
+      }
+    ],
+    "predictionNote": "Great reasoning. Checking 'Is it clean and dry?' catches messy edge cases before they ruin a bin."
+  },
+  "offline": {
+    "summary": "Build a paper tabletop 'Smart Waste Sorting Station' with labelled boxes (Wet/Compost, Clean Dry Recycle, Ask/Edge-Case) and have classmates test clean picture cards.",
+    "safetyNote": "Use only clean printed/drawn sample cards; never collect actual food scraps on desks.",
+    "checklist": [
+      "Draw your 2-step Yes/No sorting sign above three labelled paper trays.",
+      "Ask two classmates to test 5 clean item cards (including one tricky edge-case card).",
+      "Note any card where classmates hesitated and clarify your sign."
+    ],
+    "recordingPrompt": "Record how classmates tested your offline sorting station:",
+    "observationChips": [
+      "Adding a 'Clean & Dry?' question solved the greasy paper wrapper edge case.",
+      "Classmates sorted 5/5 clean sample cards cleanly with our sign.",
+      "Clear pictures next to Yes/No labels helped everyone read the rule fast."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "3 labelled paper trays or boxes",
+      "Clean drawn item cards (peels, clean paper, soiled napkin, plastic cap)"
+    ],
+    "offlineInstructions": [
+      "Review how Unit 3.2 skills (attributes + Yes/No trees) combine into a real classroom design.",
+      "Have teams test each other's paper stations with 5 clean cards including 1 edge case.",
+      "Use the local teacher review checklist to validate the physical station + in-app artifact."
+    ],
+    "expectedSolutions": [
+      "q1: 'Ask if it is clean and dry before placing in Paper Recycle'.",
+      "q2 (Waste Sorter Tree): Root = 'Is it food/plant waste?' → Yes: Wet Compost; No → 'Is it clean and dry paper?' → Yes: Clean Paper Recycle; No: Dry Non-Paper / Check Bin.",
+      "q3 (Edge-case sort): Clean notebook sheet → Clean Paper Recycle; Orange peel & soiled paper napkin → Wet / Compostable (or Edge-Case); Plastic bottle cap → Dry Recycle."
+    ],
+    "misconceptions": [
+      "Assuming every paper item is recyclable even when soaked in wet food or oil."
+    ],
+    "differentiation": [
+      "Support: Test 3 straightforward cards before adding the soiled-napkin edge case.",
+      "Extension: Add a picture legend for younger Grade 1–2 visitors."
+    ],
+    "review": "Teacher Review Required: verify peer-tested classroom station, edge-case explanation, and Waste Sorter artifact.",
+    "noDeviceOption": "Build the paper sorting station and complete the peer-test checklist on printed A4."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why do we add an edge-case question like 'Is it clean and dry?' to our classroom waste sorter?",
+      "options": [
+        {
+          "id": "a",
+          "text": "So food-soaked paper does not spoil clean recyclable paper"
+        },
+        {
+          "id": "b",
+          "text": "To make the rules harder to understand"
+        },
+        {
+          "id": "c",
+          "text": "Because computers do not need clear rules"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think about what happens to clean scrap paper if wet food gets mixed in.",
+      "feedback": {
+        "correct": "Correct. Clear edge-case questions keep the recyclable bin clean.",
+        "incorrect": "Checking cleanliness prevents wet food from spoiling dry recyclables."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "tree",
+      "prompt": "Configure your Smart Classroom Waste Sorter decision tree and verify all 4 test cards (including an edge case!).",
+      "config": {
+        "allowSubQuestions": true,
+        "questions": [
+          {
+            "id": "q-organic",
+            "label": "Is it food peel or wet plant waste?",
+            "attribute": "isOrganic"
+          },
+          {
+            "id": "q-cleanpaper",
+            "label": "Is it CLEAN and DRY paper?",
+            "attribute": "isCleanPaper"
+          }
+        ],
+        "leaves": [
+          {
+            "id": "wet",
+            "label": "Wet Compost Bin"
+          },
+          {
+            "id": "paper",
+            "label": "Clean Paper Recycle"
+          },
+          {
+            "id": "other",
+            "label": "Dry Other / Special Bin"
+          }
+        ],
+        "testItems": [
+          {
+            "id": "apple",
+            "name": "Apple core card",
+            "attributes": {
+              "isOrganic": true,
+              "isCleanPaper": false
+            },
+            "expectedLeaf": "wet"
+          },
+          {
+            "id": "drawing",
+            "name": "Clean scrap paper",
+            "attributes": {
+              "isOrganic": false,
+              "isCleanPaper": true
+            },
+            "expectedLeaf": "paper"
+          },
+          {
+            "id": "oily",
+            "name": "Edge case: Oil-stained foil wrapper",
+            "attributes": {
+              "isOrganic": false,
+              "isCleanPaper": false
+            },
+            "expectedLeaf": "other"
+          },
+          {
+            "id": "cap",
+            "name": "Plastic bottle cap",
+            "attributes": {
+              "isOrganic": false,
+              "isCleanPaper": false
+            },
+            "expectedLeaf": "other"
+          }
+        ]
+      },
+      "hint": "Ask about food/plant waste first (Yes → Wet Compost), then ask if it is CLEAN and DRY paper on the No branch."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "sort-pattern",
+      "prompt": "Independent challenge: test 4 tricky classroom cards using your waste-sorting rules.",
+      "config": {
+        "mode": "sort",
+        "attributeName": "waste bin rule",
+        "categories": [
+          {
+            "id": "wet",
+            "label": "Wet / Compost Bin"
+          },
+          {
+            "id": "paper",
+            "label": "Clean Paper Recycle"
+          },
+          {
+            "id": "dry",
+            "label": "Dry Plastic / Other Bin"
+          }
+        ],
+        "items": [
+          {
+            "id": "peel",
+            "label": "Orange peel",
+            "attributes": {
+              "bin": "wet"
+            },
+            "allowedCategories": [
+              "wet"
+            ]
+          },
+          {
+            "id": "sheet",
+            "label": "Clean used worksheet",
+            "attributes": {
+              "bin": "paper"
+            },
+            "allowedCategories": [
+              "paper"
+            ]
+          },
+          {
+            "id": "pen",
+            "label": "Broken plastic pen body",
+            "attributes": {
+              "bin": "dry"
+            },
+            "allowedCategories": [
+              "dry"
+            ]
+          },
+          {
+            "id": "napkin",
+            "label": "Edge case: Food-stained tissue",
+            "attributes": {
+              "bin": "wet-or-dry"
+            },
+            "allowedCategories": [
+              "wet",
+              "dry"
+            ]
+          }
+        ],
+        "feedback": {
+          "correct": "Well tested. Notice how the food-stained tissue stays OUT of Clean Paper Recycle (either compost or non-recyclable dry depending on school rules)."
+        }
+      },
+      "hint": "Keep the food-stained tissue OUT of Clean Paper Recycle."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Explain one tricky edge case your waste sorter handles and how classmates tested it.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Our edge case was food-stained paper: our tree kept it out of Clean Paper Recycle.",
+        "Peer testing showed we needed clearer icons next to Wet Compost and Dry Bins."
+      ],
+      "rubric": [
+        "Names an edge case",
+        "Explains the rule decision",
+        "Notes peer/classroom test feedback"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Unit 3.2 Capstone Artifact: Build your Smart Classroom Waste Sorter Board (4–6 steps).",
+      "artifactKind": "waste-sorter-board",
+      "minSteps": 4,
+      "maxSteps": 6,
+      "suggestedSteps": [
+        {
+          "id": "w-inspect",
+          "label": "Inspect item attribute cleanly",
+          "icon": "check"
+        },
+        {
+          "id": "w-q1",
+          "label": "Ask: Food or plant waste? → Wet Bin",
+          "icon": "sprout"
+        },
+        {
+          "id": "w-q2",
+          "label": "Ask: Clean & dry paper? → Paper Bin",
+          "icon": "step"
+        },
+        {
+          "id": "w-edge",
+          "label": "Route soiled/plastic items to Other Bin",
+          "icon": "check"
+        },
+        {
+          "id": "w-peer",
+          "label": "Peer-test with 5 clean cards",
+          "icon": "step"
+        },
+        {
+          "id": "w-review",
+          "label": "Ready for teacher review checklist",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Smart Classroom Waste Sorter",
+    "explanation": "Real sorting systems face tricky 'edge cases'; like a paper napkin soaked with oil or fruit juice. Good designers decide how to handle edge cases clearly.",
+    "everydayExample": "Unit 3.2 Project. Design and test a classroom Wet/Dry Waste Sorter model with a Yes/No tree; and figure out tricky edge cases like a food-stained paper plate.",
+    "keyRule": "Great reasoning. Checking 'Is it clean and dry?' catches messy edge cases before they ruin a bin."
+  },
+  "workedExample": {
+    "title": "Worked Example: Smart Classroom Waste Sorter",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Design a tested wet/dry classroom waste sorting system, handle an ambiguous edge case, and present it for peer and teacher review.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Great reasoning. Checking 'Is it clean and dry?' catches messy edge cases before they ruin a bin.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think about what happens to clean scrap paper if wet food gets mixed in.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

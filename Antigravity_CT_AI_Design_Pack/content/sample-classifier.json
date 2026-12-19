@@ -1,0 +1,24 @@
+{
+  "datasetId": "synthetic-material-feature-demo-01",
+  "description": "Fictional controlled feature cards for testing real kNN computation; not measurements or a reliable material classifier. Replace/augment with reviewed local non-personal images and computed features for Grade 5 classroom training.",
+  "features": ["luminance", "edgeDensity"],
+  "featureRange": [0, 1],
+  "classes": ["paper", "plastic"],
+  "k": 3,
+  "train": [
+    {"id":"p1","label":"paper","x":[0.85,0.2]},
+    {"id":"p2","label":"paper","x":[0.8,0.25]},
+    {"id":"p3","label":"paper","x":[0.75,0.3]},
+    {"id":"s1","label":"plastic","x":[0.25,0.8]},
+    {"id":"s2","label":"plastic","x":[0.3,0.75]},
+    {"id":"s3","label":"plastic","x":[0.35,0.7]}
+  ],
+  "test": [
+    {"id":"t1","label":"paper","x":[0.82,0.22],"condition":"clear"},
+    {"id":"t2","label":"plastic","x":[0.28,0.78],"condition":"clear"},
+    {"id":"t3","label":"paper","x":[0.38,0.65],"condition":"changed background"},
+    {"id":"t4","label":"plastic","x":[0.68,0.33],"condition":"changed background"}
+  ],
+  "evaluationInstructions": "Train only on train records, then predict x from test without passing labels to predictor. Compare predictions to labels afterward. k=3, Euclidean distance, deterministic tie-break. For these four controlled examples expect 2/4 accuracy (50%); failure examples illustrate feature ambiguity. Do not tune on this holdout and claim generalization.",
+  "expectedPredictions": ["paper","plastic","plastic","paper"]
+}

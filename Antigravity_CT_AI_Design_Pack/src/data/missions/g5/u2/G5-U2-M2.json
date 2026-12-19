@@ -1,0 +1,244 @@
+{
+  "missionId": "G5-U2-M2",
+  "lessonVersion": 1,
+  "title": "Data Cleaning Lab",
+  "scenario": "Our 10-day classroom audit CSV (sample-data.csv) has real-world data flaws: a blank measurement, an impossible 500°C typo, an exact duplicate row, AND a legitimately hot afternoon. Clean the data honestly without erasing real facts.",
+  "objective": "Audit raw CSV records without mutating source data, flag missing/impossible/duplicate rows accurately, preserve explainable high extremes, and compare before/after averages.",
+  "companion": "Nila",
+  "connect": {
+    "story": "One single typo like 500°C can pull a classroom's average temperature from 30.9°C up to 73.7°C. Yet blindly deleting every high number can hide real heatwaves; so data scientists inspect every anomaly carefully.",
+    "priorLink": "Science / Math: averages (mean), outliers, plausible physical ranges, and honest record-keeping.",
+    "predictionQuestion": "On Day 6 of a summer audit, fan runtime was 230 min and temperature was 35°C; higher than usual, but realistic on a hot day. What should a responsible data analyst do?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Keep Day 6 as an explainable extreme and document why it is plausible."
+      },
+      {
+        "id": "p2",
+        "text": "Delete Day 6 silently so the chart looks smoother."
+      },
+      {
+        "id": "p3",
+        "text": "Change 35°C to 500°C."
+      }
+    ],
+    "predictionNote": "Great scientific integrity. Keep realistic extremes and only flag or remove verified errors, blanks, or duplicates."
+  },
+  "offline": {
+    "summary": "Review a printed sample audit sheet in pairs: circle missing blanks, cross-check impossible values against physical classroom limits, spot repeated days, and debate whether Day 6 (35°C) is valid.",
+    "safetyNote": "Never overwrite original paper logs; mark cleaning notes in a separate column or copy.",
+    "checklist": [
+      "Check every row for blank cells (Day 3 fan_minutes).",
+      "Check physical bounds (classroom temperature cannot be 500°C!).",
+      "Check for exact repeated rows (Day 5 appears twice) and verify Day 6 (35°C) is realistic."
+    ],
+    "recordingPrompt": "Summarise the 4 anomalies you checked on paper:",
+    "observationChips": [
+      "Row #3 (Day 3) had missing fan_minutes; Row #4 (Day 4) had impossible 500°C.",
+      "Row #6 duplicated Day 5 identically (180 min, 33°C, 3.0 kg).",
+      "Row #7 (Day 6: 230 min, 35°C, 3.8 kg) is a plausible hot-day extreme and must be kept."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Printed copy of content/sample-data.csv",
+      "Red & green highlighters"
+    ],
+    "offlineInstructions": [
+      "Discuss why preserving the raw immutable CSV and logging cleaning decisions is essential for scientific reproducibility."
+    ],
+    "expectedSolutions": [
+      "q1: 'Keep original raw data untouched and document every flag/removal in a cleaning log'.",
+      "q2 (sample-data.csv Cleaning Lab): Row 3 -> Flag Missing Value; Row 4 -> Flag Impossible Value (500°C); Row 6 -> Remove Exact Duplicate (Day 5); Row 7 (Day 6) -> Keep — Explainable Extreme; Rows 1,2,5,8,9,10,11 -> Keep as Valid.",
+      "q3 (Before/After calculation): Mean temperature shifts from 73.7°C (raw) to 30.9°C (cleaned)."
+    ],
+    "misconceptions": [
+      "Deleting Day 6 (230 min, 35°C, 3.8 kg) simply because it is the highest valid day.",
+      "Replacing missing fan_minutes with 0, which artificially lowers the average fan runtime."
+    ],
+    "differentiation": [
+      "Support: Look for the amber warning pills (MISSING and 500°C) first, then scan the Day column for repeated Day 5.",
+      "Extension: Calculate how replacing Day 3's blank with 0 instead of flagging it would distort mean fan runtime."
+    ],
+    "review": "Teacher Review Required: check learner's decision log justifying why Day 6 was kept while Day 4 (500°C) was flagged.",
+    "noDeviceOption": "Annotate printed sample-data.csv with Keep/Flag/Duplicate labels and recompute mean temperature by hand."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why should you NEVER fill a blank sensor measurement (`fan_minutes` missing on Day 3) with `0`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because 0 means 'fans ran for zero minutes', which is false; missing means unknown, so putting 0 biases the average downward."
+        },
+        {
+          "id": "b",
+          "text": "Because computers cannot add zero."
+        },
+        {
+          "id": "c",
+          "text": "Because 0 and missing mean the exact same thing in science."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ask: Did the classroom really use 0 fan minutes on a 31°C day, or did someone just forget to write the number?",
+      "feedback": {
+        "correct": "Correct. Missing ≠ zero. Flagging missing values prevents false downward bias.",
+        "incorrect": "Missing data means 'not recorded', whereas 0 claims the fan never ran at all."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "data-clean",
+      "prompt": "Inspect all 11 rows of `sample-data.csv` below. Flag the missing value (Row #3), flag the impossible value (Row #4), remove the duplicate Day 5 (Row #6), and mark Day 6 (Row #7) as 'Keep — Explainable Extreme'.",
+      "config": {
+        "validRangeNote": "Plausible school ranges: Fan Runtime 0–360 min, Classroom Temp 10–50°C, Daily Waste 0–10 kg.",
+        "expectedDecisions": {
+          "1": [
+            "keep-valid"
+          ],
+          "2": [
+            "keep-valid"
+          ],
+          "3": [
+            "flag-missing"
+          ],
+          "4": [
+            "flag-impossible"
+          ],
+          "5": [
+            "keep-valid"
+          ],
+          "6": [
+            "remove-duplicate"
+          ],
+          "7": [
+            "keep-explainable-extreme"
+          ],
+          "8": [
+            "keep-valid"
+          ],
+          "9": [
+            "keep-valid"
+          ],
+          "10": [
+            "keep-valid"
+          ],
+          "11": [
+            "keep-valid"
+          ]
+        }
+      },
+      "hint": "Row #3 = Flag Missing; Row #4 = Flag Impossible (500°C); Row #6 = Remove Exact Duplicate (second Day 5); Row #7 = Keep — Explainable Extreme (hot Day 6).",
+      "hintLadder": {
+        "recall": "Check all 4 special rows: #3 (blank fan), #4 (500°C), #6 (second Day 5), and #7 (hot Day 6: 35°C, 230 min).",
+        "highlight": "Leave normal rows (#1, #2, #5, #8–#11) on 'Keep as Valid', and set #3, #4, #6, #7 specifically.",
+        "workedExample": "#3 -> Flag Missing Value, #4 -> Flag Impossible Value, #6 -> Remove Exact Duplicate, #7 -> Keep — Explainable Extreme.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Data Cleaning Lab\" should you check first?"
+      }
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Compare the uncleaned mean temperature (73.7°C) with the cleaned mean temperature (30.9°C). Why does transparent data cleaning matter before drawing conclusions?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "One impossible typo (500°C) inflated the raw average to 73.7°C; flagging it revealed the true 30.9°C average.",
+        "Keeping Day 6 (35°C, 230 min) preserved honest evidence of a real hot afternoon instead of hiding inconvenient peaks."
+      ],
+      "rubric": [
+        "Quotes raw vs cleaned temperature averages",
+        "Distinguishes impossible error from explainable extreme"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Assemble your Before/After Data Cleaning Decision Log (4 steps).",
+      "artifactKind": "data-story-report",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "cl-1",
+          "label": "Preserve original sample-data.csv untouched",
+          "icon": "check"
+        },
+        {
+          "id": "cl-2",
+          "label": "Flag Row #3 missing fan_minutes & Row #4 500°C error",
+          "icon": "step"
+        },
+        {
+          "id": "cl-3",
+          "label": "Remove exact duplicate Row #6 (Day 5)",
+          "icon": "step"
+        },
+        {
+          "id": "cl-4",
+          "label": "Keep Day 6 (35°C, 230 min) as explainable hot-day extreme",
+          "icon": "sun"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Data Cleaning Lab",
+    "explanation": "One single typo like 500°C can pull a classroom's average temperature from 30.9°C up to 73.7°C. Yet blindly deleting every high number can hide real heatwaves; so data scientists inspect every anomaly carefully.",
+    "everydayExample": "Our 10-day classroom audit CSV (sample-data.csv) has real-world data flaws: a blank measurement, an impossible 500°C typo, an exact duplicate row, AND a legitimately hot afternoon. Clean the data honestly without erasing real facts.",
+    "keyRule": "Great scientific integrity. Keep realistic extremes and only flag or remove verified errors, blanks, or duplicates."
+  },
+  "workedExample": {
+    "title": "Worked Example: Data Cleaning Lab",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Audit raw CSV records without mutating source data, flag missing/impossible/duplicate rows accurately, preserve explainable high extremes, and compare before/after averages.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Great scientific integrity. Keep realistic extremes and only flag or remove verified errors, blanks, or duplicates.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Ask: Did the classroom really use 0 fan minutes on a 31°C day, or did someone just forget to write the number?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

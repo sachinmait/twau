@@ -1,0 +1,310 @@
+{
+  "missionId": "G4-U1-M2",
+  "lessonVersion": 1,
+  "title": "If-Then-Else in Daily Life",
+  "scenario": "Monsoon clouds are rolling in. Help Tara write an If-Then-Else weather rule (If raining → take umbrella, Else → wear sun cap) and verify BOTH paths.",
+  "objective": "Construct If-Then-Else conditional logic and test both True and False branches systematically.",
+  "companion": "Tara",
+  "connect": {
+    "story": "In daily life our choices change with conditions: IF it is raining, THEN carry an umbrella, ELSE wear a sun cap. Both branches must be tested.",
+    "priorLink": "TWAU / Science: monsoon and summer weather readiness.",
+    "predictionQuestion": "When testing an If-Then-Else rule ('If raining → Umbrella, Else → Sun Cap'), how many weather cases do you need to test to be sure BOTH branches work?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "At least 2 cases: one where raining is TRUE and one where raining is FALSE."
+      },
+      {
+        "id": "p2",
+        "text": "Only test raining = TRUE and ignore the Else branch."
+      },
+      {
+        "id": "p3",
+        "text": "Zero test cases needed."
+      }
+    ],
+    "predictionNote": "Exact. Always test both TRUE and FALSE so a hidden bug cannot hide in the Else branch."
+  },
+  "offline": {
+    "summary": "Roleplay weather and schoolyard If-Then-Else decision cards in pairs: one student flips a 'TRUE/FALSE' condition card while the other follows the exact branch.",
+    "safetyNote": "Use paper prop cards for umbrellas and caps.",
+    "checklist": [
+      "Write one everyday If-Then-Else rule on paper.",
+      "Test your rule when the condition is TRUE.",
+      "Test your rule when the condition is FALSE and check both outcomes."
+    ],
+    "recordingPrompt": "Record one If-Then-Else rule you roleplayed in class:",
+    "observationChips": [
+      "If raining = TRUE → Take Umbrella; If raining = FALSE → Wear Sun Cap.",
+      "If playground is wet → Indoor games; Else → Outdoor cricket.",
+      "Testing both True and False caught a missing Else branch."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "TRUE/FALSE condition flip cards",
+      "Weather rule sentence strips"
+    ],
+    "offlineInstructions": [
+      "Have learners trace both TRUE and FALSE paths explicitly for every If-Then-Else rule."
+    ],
+    "expectedSolutions": [
+      "q1: 'Run the ELSE branch (Wear Sun Cap) when raining is FALSE'.",
+      "q2 (Weather Blocks): IF raining → Take Umbrella; ELSE → Wear Sun Cap (both TRUE and FALSE scenarios tested!).",
+      "q3 (Schoolyard Tree): Root = 'Is it raining?' → Yes: Indoor Library; No → 'Is temperature hot?' → Yes: Shaded Courtyard; No: Open Garden."
+    ],
+    "misconceptions": [
+      "Forgetting to test the ELSE branch or putting the same action in both branches."
+    ],
+    "differentiation": [
+      "Support: Trace the TRUE case aloud first, then FALSE.",
+      "Extension: Try a nested 2-condition decision tree in q3."
+    ],
+    "review": "Confirm both TRUE and FALSE trace rows pass in q2.",
+    "noDeviceOption": "Draw the branching If-Then-Else flowchart on paper and mark both test paths."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "In the rule 'IF it is raining THEN take umbrella ELSE wear sun cap', what happens on a bright dry morning?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The condition is FALSE, so the ELSE branch runs: wear sun cap."
+        },
+        {
+          "id": "b",
+          "text": "Both branches run at the exact same time."
+        },
+        {
+          "id": "c",
+          "text": "Nothing happens because it is not raining."
+        }
+      ],
+      "answerId": "a",
+      "hint": "When the IF condition is FALSE, the program follows the ELSE path.",
+      "feedback": {
+        "correct": "Correct. On a dry morning, raining is FALSE, so the ELSE branch runs cleanly.",
+        "incorrect": "In an If-Then-Else rule, FALSE always triggers the ELSE branch (never both branches)."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "blocks",
+      "prompt": "Build the weather If-Then-Else rule so BOTH cases pass: when Raining is TRUE → Take Umbrella; when Raining is FALSE → Wear Sun Cap.",
+      "config": {
+        "mode": "conditional",
+        "availableConditions": [
+          {
+            "id": "is_raining",
+            "label": "Is it raining outside?"
+          }
+        ],
+        "availableActions": [
+          {
+            "id": "umbrella",
+            "label": "Take Umbrella"
+          },
+          {
+            "id": "cap",
+            "label": "Wear Sun Cap"
+          },
+          {
+            "id": "coat",
+            "label": "Wear Raincoat"
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "wet",
+            "label": "Monsoon morning (Raining = TRUE)",
+            "conditions": {
+              "is_raining": true
+            },
+            "expectedTrace": [
+              "umbrella"
+            ]
+          },
+          {
+            "id": "dry",
+            "label": "Sunny morning (Raining = FALSE)",
+            "conditions": {
+              "is_raining": false
+            },
+            "expectedTrace": [
+              "cap"
+            ]
+          }
+        ]
+      },
+      "hint": "Add '+ Take Umbrella' under THEN actions, and '+ Wear Sun Cap' under ELSE actions."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "tree",
+      "prompt": "Independent challenge: build a nested 2-condition school break-time tree (Rainy → Indoor Hall; Not Rainy + Very Hot → Shaded Veranda; Not Rainy + Mild → Open Field).",
+      "config": {
+        "allowSubQuestions": true,
+        "questions": [
+          {
+            "id": "q-rain",
+            "label": "Is it raining?",
+            "attribute": "isRaining"
+          },
+          {
+            "id": "q-hot",
+            "label": "Is afternoon heat above 38°C?",
+            "attribute": "isVeryHot"
+          }
+        ],
+        "leaves": [
+          {
+            "id": "indoor",
+            "label": "Indoor Activity Hall"
+          },
+          {
+            "id": "shade",
+            "label": "Shaded Veranda"
+          },
+          {
+            "id": "field",
+            "label": "Open School Field"
+          }
+        ],
+        "testItems": [
+          {
+            "id": "d1",
+            "name": "July Monsoon Day",
+            "attributes": {
+              "isRaining": true,
+              "isVeryHot": false
+            },
+            "expectedLeaf": "indoor"
+          },
+          {
+            "id": "d2",
+            "name": "May Peak Summer Day",
+            "attributes": {
+              "isRaining": false,
+              "isVeryHot": true
+            },
+            "expectedLeaf": "shade"
+          },
+          {
+            "id": "d3",
+            "name": "November Pleasant Day",
+            "attributes": {
+              "isRaining": false,
+              "isVeryHot": false
+            },
+            "expectedLeaf": "field"
+          }
+        ]
+      },
+      "hint": "Ask 'Is it raining?' first (Yes → Indoor Activity Hall), then ask about heat on the No branch."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Why is testing BOTH True and False cases essential whenever you write an If-Then-Else rule?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Testing only TRUE never checks the ELSE branch, so a bug in ELSE would stay hidden.",
+        "Both monsoon and sunny test cases proved our weather rule works every day."
+      ],
+      "rubric": [
+        "Explains checking both True (Then) and False (Else) branches"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Conditional Weather & Test Cases Card (3–4 steps).",
+      "artifactKind": "sequence-flowchart",
+      "minSteps": 3,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "c-1",
+          "label": "Check condition: Is it raining?",
+          "icon": "water"
+        },
+        {
+          "id": "c-2",
+          "label": "IF True → Take Umbrella",
+          "icon": "check"
+        },
+        {
+          "id": "c-3",
+          "label": "ELSE (False) → Wear Sun Cap",
+          "icon": "sun"
+        },
+        {
+          "id": "c-4",
+          "label": "Verify BOTH True & False test cases",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: If-Then-Else in Daily Life",
+    "explanation": "In daily life our choices change with conditions: IF it is raining, THEN carry an umbrella, ELSE wear a sun cap. Both branches must be tested.",
+    "everydayExample": "Monsoon clouds are rolling in. Help Tara write an If-Then-Else weather rule (If raining → take umbrella, Else → wear sun cap) and verify BOTH paths.",
+    "keyRule": "Exact. Always test both TRUE and FALSE so a hidden bug cannot hide in the Else branch."
+  },
+  "workedExample": {
+    "title": "Worked Example: If-Then-Else in Daily Life",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Construct If-Then-Else conditional logic and test both True and False branches systematically.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Exact. Always test both TRUE and FALSE so a hidden bug cannot hide in the Else branch.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "When the IF condition is FALSE, the program follows the ELSE path.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

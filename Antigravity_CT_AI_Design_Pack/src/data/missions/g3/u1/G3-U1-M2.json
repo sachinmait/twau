@@ -1,0 +1,398 @@
+{
+  "missionId": "G3-U1-M2",
+  "lessonVersion": 1,
+  "title": "Decomposition in Nature",
+  "scenario": "Tara spotted a caterpillar on a curry-leaf plant in the school garden. Help break the butterfly life cycle and a plant-care routine into clear stages.",
+  "objective": "Decompose a natural cycle into distinct stages and explain how smaller parts make a big process easier to study.",
+  "companion": "Tara",
+  "connect": {
+    "story": "Decomposition means breaking one big idea into smaller, clear parts. In nature, butterflies grow through four very different stages before laying new eggs.",
+    "priorLink": "TWAU / Science: butterfly life cycle and plant care in the school garden.",
+    "predictionQuestion": "Predict: if you draw a life cycle in a circle, does it stop forever after the adult butterfly appears?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "No—the adult lays new eggs and the cycle repeats again."
+      },
+      {
+        "id": "p2",
+        "text": "Yes; after the butterfly flies away, no more eggs ever appear."
+      },
+      {
+        "id": "p3",
+        "text": "A butterfly turns straight back into a caterpillar."
+      }
+    ],
+    "predictionNote": "Correct. Because a life cycle repeats, any valid starting stage that keeps the exact forward order (Egg → Larva → Pupa → Adult → Egg) shows the same cycle."
+  },
+  "offline": {
+    "summary": "Draw and label four butterfly life-cycle cards on paper, arrange them in a loop on your desk, and discuss how decomposition helps scientists observe each stage.",
+    "safetyNote": "Observe garden insects gently from a respectful distance without touching caterpillars or leaves that may irritate skin.",
+    "checklist": [
+      "Draw 4 paper cards: Egg, Caterpillar (Larva), Chrysalis (Pupa), Adult Butterfly.",
+      "Place the cards in a circle with arrows pointing from one stage to the next.",
+      "Try rotating the circle so a different stage is at the top; check if the arrows still stay accurate."
+    ],
+    "recordingPrompt": "Note what you noticed when you arranged your paper life-cycle circle:",
+    "observationChips": [
+      "Breaking the cycle into 4 stages made each change easier to describe.",
+      "Starting at Larva still led to Pupa → Adult → Egg in the same loop.",
+      "Swapping Larva and Pupa broke the real biological order."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "4 blank index/paper cards per learner",
+      "Coloured pencils",
+      "Arrow strips or chalk"
+    ],
+    "offlineInstructions": [
+      "Show photos or textbook diagrams of a local butterfly (such as a Lime Swallowtail or Common Tiger).",
+      "Have learners decompose the life cycle into 4 labelled cards and place them in a ring.",
+      "Discuss how starting a cycle at any point still preserves the forward biological order."
+    ],
+    "expectedSolutions": [
+      "q1 (Match): Egg → Tiny beginning on a leaf; Larva (Caterpillar) → Eats leaves and grows; Pupa (Chrysalis) → Resting case where change happens; Adult Butterfly → Flies and lays new eggs.",
+      "q2 (Butterfly cycle): Egg → Larva → Pupa → Adult (cyclic rotations such as Larva → Pupa → Adult → Egg are also accepted and explained!).",
+      "q3 (Plant-care 6 steps): Check soil moisture → Fill watering can → Water near the roots → Place in morning sunlight → Remove dry yellow leaves → Record plant height."
+    ],
+    "misconceptions": [
+      "Thinking cycles must always begin visually at Egg; in nature, the loop continues continuously, though adjacent causal order (Egg→Larva→Pupa→Adult) is fixed."
+    ],
+    "differentiation": [
+      "Support: Match two familiar stages first (Egg and Butterfly) before placing Larva and Pupa.",
+      "Extension: Compare a repeating cycle (butterfly) with a one-way process (making lemon water)."
+    ],
+    "review": "Confirm learner distinguishes decomposition (breaking into clear stages) and keeps biological stages in accurate causal order.",
+    "noDeviceOption": "Use paper stage cards and draw a 4-stage butterfly wheel plus a 6-step plant-care strip."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "match",
+      "prompt": "Match each butterfly stage to what happens during that stage.",
+      "pairs": [
+        {
+          "id": "egg",
+          "left": "Egg",
+          "right": "Tiny beginning laid safely on a leaf"
+        },
+        {
+          "id": "larva",
+          "left": "Larva (Caterpillar)",
+          "right": "Eats leaves and grows quickly"
+        },
+        {
+          "id": "pupa",
+          "left": "Pupa (Chrysalis)",
+          "right": "Protective shell where body transforms"
+        },
+        {
+          "id": "adult",
+          "left": "Adult Butterfly",
+          "right": "Spreads wings, feeds on nectar, lays eggs"
+        }
+      ],
+      "hint": "Select one stage on the left, then select its matching description on the right.",
+      "hintLadder": {
+        "recall": "Think about which stage eats leaves and which stage rests inside a chrysalis.",
+        "highlight": "Pair Egg with 'Tiny beginning' and Adult Butterfly with 'Spreads wings'.",
+        "workedExample": "Egg = tiny beginning; Larva = eats leaves; Pupa = protective shell; Adult = spreads wings.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Decomposition in Nature\" should you check first?"
+      },
+      "feedback": {
+        "correct": "Every life-cycle stage is matched accurately.",
+        "incorrect": "One or more pairs do not match yet. Check the caterpillar (larva) and chrysalis (pupa) descriptions."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "reorder",
+      "prompt": "Arrange the 4 butterfly life-cycle stages in biological order (valid cycle rotations also work!).",
+      "cards": [
+        {
+          "id": "egg",
+          "text": "Egg on a leaf"
+        },
+        {
+          "id": "larva",
+          "text": "Larva (Caterpillar)"
+        },
+        {
+          "id": "pupa",
+          "text": "Pupa (Chrysalis)"
+        },
+        {
+          "id": "adult",
+          "text": "Adult Butterfly"
+        }
+      ],
+      "expectedOrder": [
+        "egg",
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "allowCycleRotation": true,
+      "workedOrder": [
+        "egg",
+        "larva",
+        "pupa",
+        "adult"
+      ],
+      "hint": "After an egg hatches, a caterpillar eats and grows before forming a chrysalis.",
+      "hintLadder": {
+        "recall": "Which stage comes right after the egg hatches?",
+        "highlight": "Keep the chain Egg → Larva → Pupa → Adult in forward order.",
+        "workedExample": "Egg on a leaf → Larva (Caterpillar) → Pupa (Chrysalis) → Adult Butterfly.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Decomposition in Nature\" should you check first?"
+      },
+      "feedback": {
+        "correct": "Accurate biological order. Every stage leads smoothly into the next.",
+        "incorrect": "Check the next-stage order: Egg hatches into Larva, which forms a Pupa, then emerges as an Adult."
+      }
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "reorder",
+      "prompt": "Independent challenge: decompose our school garden's 6-step plant-care routine into a working order.",
+      "cards": [
+        {
+          "id": "check",
+          "text": "Touch the soil to check if it is dry"
+        },
+        {
+          "id": "fill",
+          "text": "Fill a small watering can"
+        },
+        {
+          "id": "water",
+          "text": "Water gently near the plant roots"
+        },
+        {
+          "id": "sun",
+          "text": "Place the pot in morning sunlight"
+        },
+        {
+          "id": "trim",
+          "text": "Gently remove dry fallen leaves"
+        },
+        {
+          "id": "log",
+          "text": "Record the height in your field notebook"
+        }
+      ],
+      "requiresBefore": [
+        [
+          "check",
+          "fill"
+        ],
+        [
+          "fill",
+          "water"
+        ],
+        [
+          "water",
+          "log"
+        ],
+        [
+          "sun",
+          "log"
+        ],
+        [
+          "trim",
+          "log"
+        ]
+      ],
+      "workedOrder": [
+        "check",
+        "fill",
+        "water",
+        "sun",
+        "trim",
+        "log"
+      ],
+      "hint": "Check if the soil needs water before filling the can, fill before watering, and log your notes at the end.",
+      "hintLadder": {
+        "recall": "We check the soil first so we do not overwater the plant.",
+        "highlight": "Keep 'Touch the soil' → 'Fill watering can' → 'Water near roots', and finish with 'Record the height'.",
+        "workedExample": "Check soil → Fill watering can → Water gently → Morning sunlight → Remove dry leaves → Record height.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Decomposition in Nature\" should you check first?"
+      },
+      "feedback": {
+        "correct": "Well decomposed. Notice how sunlight and removing dry leaves can happen in flexible order before logging.",
+        "incorrect": "Check the prerequisite: inspect soil before filling the can, fill before watering, and log at the end."
+      },
+      "replayVariant": {
+        "label": "Replay Variant: Monsoon Rainwater Collection",
+        "prompt": "New challenge variant: arrange 5 clear stages of our school rooftop rainwater-collection setup.",
+        "cards": [
+          {
+            "id": "cloud",
+            "text": "Monsoon rain falls onto the clean roof"
+          },
+          {
+            "id": "gutter",
+            "text": "Rain flows along the sloped gutter"
+          },
+          {
+            "id": "mesh",
+            "text": "Leaf mesh filters out twigs and leaves"
+          },
+          {
+            "id": "tank",
+            "text": "Filtered water collects in a covered tank"
+          },
+          {
+            "id": "garden",
+            "text": "Use stored rainwater to water garden beds"
+          }
+        ],
+        "expectedOrder": [
+          "cloud",
+          "gutter",
+          "mesh",
+          "tank",
+          "garden"
+        ],
+        "workedOrder": [
+          "cloud",
+          "gutter",
+          "mesh",
+          "tank",
+          "garden"
+        ],
+        "hint": "Follow gravity from the roof through the leaf filter into the tank and then to the garden.",
+        "feedback": {
+          "correct": "Great decomposition of the school rainwater system.",
+          "incorrect": "Trace the path of rainwater: roof → gutter → mesh filter → tank → garden."
+        }
+      }
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "How does breaking a big nature process into small stages help you understand or explain it?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Each small stage is easier to draw, label, and check in order.",
+        "Breaking the butterfly cycle into 4 stages helped me see what changes between caterpillar and butterfly.",
+        "Splitting plant care into small steps stops us from forgetting to check the soil first."
+      ],
+      "rubric": [
+        "Mentions breaking a big process into smaller stages",
+        "Connects decomposition to a concrete nature example",
+        "Gives a clear benefit (easier to check, explain, or observe)"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Create a labelled 4–6 stage nature sequence flowchart (butterfly cycle or plant care).",
+      "artifactKind": "sequence-flowchart",
+      "minSteps": 4,
+      "maxSteps": 6,
+      "suggestedSteps": [
+        {
+          "id": "f-egg",
+          "label": "Egg laid on a leaf",
+          "icon": "egg"
+        },
+        {
+          "id": "f-larva",
+          "label": "Larva eats and grows",
+          "icon": "larva"
+        },
+        {
+          "id": "f-pupa",
+          "label": "Pupa rests in chrysalis",
+          "icon": "pupa"
+        },
+        {
+          "id": "f-butterfly",
+          "label": "Adult butterfly emerges",
+          "icon": "butterfly"
+        },
+        {
+          "id": "f-water",
+          "label": "Water the garden pot",
+          "icon": "water"
+        },
+        {
+          "id": "f-sun",
+          "label": "Place in morning sun",
+          "icon": "sun"
+        },
+        {
+          "id": "f-sprout",
+          "label": "New leaves open",
+          "icon": "sprout"
+        },
+        {
+          "id": "f-flower",
+          "label": "Flower blooms",
+          "icon": "flower"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Decomposition: breaking a big process into stages",
+    "explanation": "Decomposition means dividing a large process or problem into smaller, clear parts. Studying one stage at a time makes natural cycles and daily routines easy to check.",
+    "everydayExample": "A mango tree grows from seed to sapling, then young tree, then flowering and fruiting tree. Naming each stage helps us observe what changes.",
+    "keyRule": "Break one big process into small named stages in the order they occur."
+  },
+  "workedExample": {
+    "title": "Worked Example: Decomposing a Bean Plant Life Cycle",
+    "summary": "Watch how Binni breaks plant growth into four clear stages.",
+    "steps": [
+      {
+        "label": "1. Dry bean seed in soil",
+        "detail": "Every bean plant begins as a small seed with stored food.",
+        "whyItWorks": "Identifying the starting stage gives a clear anchor for the cycle."
+      },
+      {
+        "label": "2. Sprout pushes through damp soil",
+        "detail": "With water and warmth, roots grow down and a shoot grows up.",
+        "whyItWorks": "Breaking growth into stages shows what the plant needs at each point."
+      },
+      {
+        "label": "3. Leafy plant grows flowers and pods",
+        "detail": "Leaves capture sunlight so new bean pods with fresh seeds can form.",
+        "whyItWorks": "New seeds restart the same four-stage loop in forward order."
+      }
+    ]
+  }
+}

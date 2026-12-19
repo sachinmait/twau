@@ -1,0 +1,260 @@
+{
+  "missionId": "G5-U1-M2",
+  "lessonVersion": 1,
+  "title": "Variables and Thresholds",
+  "scenario": "A school garden's automated drip-irrigation model tracks a variable called soil_moisture (0–100%). Test the exact threshold boundary (< 30) to see how conditional rules behave at 29 vs 30.",
+  "objective": "Configure soil moisture and threshold variables, run controlled simulation steps, and verify the exact boundary condition (29 triggers ON; 30 stays OFF).",
+  "companion": "Kiko",
+  "connect": {
+    "story": "In computer simulations, variables store changing numbers (like soil moisture) and thresholds decide when a conditional action switches ON or OFF. Even a 1-unit difference at the boundary changes the result.",
+    "priorLink": "Science / Math: inequalities (<, <=, =), water evaporation, and garden care.",
+    "predictionQuestion": "If the code rule is `IF soil_moisture < 30 THEN pump = ON`, what happens when soil_moisture is exactly 30?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Pump stays OFF because 30 < 30 is FALSE."
+      },
+      {
+        "id": "p2",
+        "text": "Pump turns ON because 30 is close to 29."
+      },
+      {
+        "id": "p3",
+        "text": "The computer guesses randomly."
+      }
+    ],
+    "predictionNote": "Correct. Computers test strict inequality (<) literally: 29 < 30 is TRUE (ON), while 30 < 30 is FALSE (OFF)."
+  },
+  "offline": {
+    "summary": "Use counters/tokens to simulate 6 hours of garden moisture: start with 30 tokens, subtract 4 for evaporation each hour, and add 12 tokens whenever your pile drops strictly below 30.",
+    "safetyNote": "Educational classroom model only; real garden watering depends on soil type, crop, and weather.",
+    "checklist": [
+      "Place 29 tokens in a cup and check if 29 < 30 (TRUE → add 12 water tokens).",
+      "Reset to 30 tokens and check if 30 < 30 (FALSE → do not water on Step 1).",
+      "Record moisture before, pump ON/OFF, and moisture after for 6 steps on paper."
+    ],
+    "recordingPrompt": "Record what happened in your token model at 29 vs 30:",
+    "observationChips": [
+      "At 29 tokens, the rule 29 < 30 was TRUE so watering switched ON right away.",
+      "At 30 tokens, 30 < 30 was FALSE so watering waited until evaporation dropped it to 26.",
+      "Testing boundary values (29 and 30) prevented an off-by-one bug."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Counters/beans/tokens (100 per group)",
+      "Recording table sheet"
+    ],
+    "offlineInstructions": [
+      "Emphasise boundary testing (29 vs 30) as a fundamental software verification practice.",
+      "Remind learners this is a simplified educational simulation, not agronomic advice."
+    ],
+    "expectedSolutions": [
+      "q1: 'soil_moisture = 29 turns ON; soil_moisture = 30 stays OFF'.",
+      "q2 (Threshold Lab): Click Test 29% and Test 30% with threshold 30, observe Step 1 ON vs OFF, and pick 'At 29% the pump turns ON immediately, whereas at 30% it stays OFF on Step 1 because 30 < 30 is FALSE'.",
+      "q3 (Boundary calculation): 30 − 6 (evaporation) + 0 (rain) = 24%, which triggers pump ON on Step 2."
+    ],
+    "misconceptions": [
+      "Confusing strict less-than (<) with less-than-or-equal-to (<=).",
+      "Forgetting that moisture values clamp between 0% and 100%."
+    ],
+    "differentiation": [
+      "Support: Use the 'Test 29%' and 'Test 30%' buttons and read the Step 1 Condition metric tile directly.",
+      "Extension: Predict how many litres are used over 6 steps if threshold is raised from 30 to 45."
+    ],
+    "review": "Objective check confirms both 29 and 30 boundary tests ran and the strict inequality rule is explained accurately.",
+    "noDeviceOption": "Run the 6-step token moisture simulation on paper and fill in the trace table."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why do engineers test exact boundary values like 29 and 30 for a rule `soil_moisture < 30`?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because off-by-one bugs (< vs <=) show up right at the threshold boundary."
+        },
+        {
+          "id": "b",
+          "text": "Because 29 and 30 are the only numbers computers understand."
+        },
+        {
+          "id": "c",
+          "text": "Boundary tests are unnecessary if 10 and 80 work."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Where do '< 30' and '<= 30' disagree? Only right at 30.",
+      "feedback": {
+        "correct": "Correct. Boundary testing catches off-by-one errors immediately.",
+        "incorrect": "Values far from 30 give the same result for < and <=; only the boundary (30) reveals the difference."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "irrigation",
+      "prompt": "Run the moisture simulator with Threshold = 30% at BOTH Initial Moisture = 29% and Initial Moisture = 30%, then inspect the trace table.",
+      "config": {
+        "mode": "threshold-lab",
+        "disclaimer": "Educational classroom simulation only; simplified moisture math (clamped 0–100%), not real agricultural advice.",
+        "fixedEvaporation": 6,
+        "fixedRain": 0,
+        "pumpGain": 18,
+        "steps": 6,
+        "targetThreshold": 30,
+        "questionPrompt": "Based on your simulation trace at Threshold = 30%, what happened on Step 1?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "At 29%, pump turned ON (29 < 30 is TRUE); at 30%, pump stayed OFF (30 < 30 is FALSE)."
+          },
+          {
+            "id": "b",
+            "text": "Pump turned ON on Step 1 for both 29% and 30%."
+          },
+          {
+            "id": "c",
+            "text": "Pump stayed OFF for all 6 steps at 29%."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Click 'Test 29%', observe Step 1 Condition, then click 'Test 30%' and compare Step 1 Condition.",
+      "hintLadder": {
+        "recall": "Use the two quick boundary buttons (Test 29% and Test 30%) while Threshold stays at 30%.",
+        "highlight": "Check the 'Step 1 Condition' tile: 29 < 30 -> PUMP ON; 30 < 30 -> PUMP OFF.",
+        "workedExample": "Click Test 29%, click Test 30%, then select Option A.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Variables and Thresholds\" should you check first?"
+      }
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "choice",
+      "prompt": "Independent challenge: Starting at 30% moisture (threshold 30%, evaporation −6%/step, rain 0), Step 1 pump is OFF. What is soil_moisture entering Step 2, and does the pump turn ON on Step 2?",
+      "options": [
+        {
+          "id": "a",
+          "text": "24% entering Step 2; and YES, pump turns ON because 24 < 30 is TRUE."
+        },
+        {
+          "id": "b",
+          "text": "36% entering Step 2 — pump stays OFF."
+        },
+        {
+          "id": "c",
+          "text": "24% entering Step 2; pump stays OFF because it was OFF on Step 1."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Subtract 6% evaporation from 30% to get Step 2's starting moisture, then check < 30.",
+      "feedback": {
+        "correct": "Correct. 30 − 6 = 24%, and 24 < 30 is TRUE so the pump switches ON on Step 2.",
+        "incorrect": "Compute 30 − 6 = 24%, then evaluate 24 < 30 (TRUE -> ON)."
+      }
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Explain how a variable (soil_moisture) and a conditional threshold (< 30) work together inside a loop.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Each step updates soil_moisture by subtracting evaporation and adding pump gain only when moisture < 30.",
+        "Testing 29 vs 30 proved that strict less-than (<) treats 30 as FALSE."
+      ],
+      "rubric": [
+        "Names variable and threshold rule",
+        "Explains boundary difference between 29 and 30"
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Assemble your Moisture Rule & Boundary Trace Card (4 steps).",
+      "artifactKind": "simulation-report",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "irr-1",
+          "label": "Initialize variable soil_moisture (clamped 0–100%)",
+          "icon": "water"
+        },
+        {
+          "id": "irr-2",
+          "label": "Check strict condition: IF soil_moisture < 30",
+          "icon": "check"
+        },
+        {
+          "id": "irr-3",
+          "label": "Boundary test: 29 → Pump ON, 30 → Pump OFF",
+          "icon": "step"
+        },
+        {
+          "id": "irr-4",
+          "label": "Update moisture after evaporation & log water litres",
+          "icon": "sprout"
+        }
+      ],
+      "reviewRequired": false
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Variables and Thresholds",
+    "explanation": "In computer simulations, variables store changing numbers (like soil moisture) and thresholds decide when a conditional action switches ON or OFF. Even a 1-unit difference at the boundary changes the result.",
+    "everydayExample": "A school garden's automated drip-irrigation model tracks a variable called soil_moisture (0–100%). Test the exact threshold boundary (< 30) to see how conditional rules behave at 29 vs 30.",
+    "keyRule": "Correct. Computers test strict inequality (<) literally: 29 < 30 is TRUE (ON), while 30 < 30 is FALSE (OFF)."
+  },
+  "workedExample": {
+    "title": "Worked Example: Variables and Thresholds",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Configure soil moisture and threshold variables, run controlled simulation steps, and verify the exact boundary condition (29 triggers ON; 30 stays OFF).",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Computers test strict inequality (<) literally: 29 < 30 is TRUE (ON), while 30 < 30 is FALSE (OFF).",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Where do '< 30' and '<= 30' disagree? Only right at 30.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

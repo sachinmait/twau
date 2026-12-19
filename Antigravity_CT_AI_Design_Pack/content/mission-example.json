@@ -1,0 +1,23 @@
+{
+  "missionId": "G3-U1-M1",
+  "lessonVersion": 1,
+  "title": "Everyday Algorithms",
+  "scenario": "Binni wants to make lemon water. Help arrange the steps so the recipe works.",
+  "objective": "Break a task into ordered steps and explain why a step must come before another.",
+  "companion": "Binni",
+  "teacher": {
+    "materials": ["Six picture cards", "Paper or board", "Pencil"],
+    "offlineInstructions": ["Use picture cards instead of real food preparation.", "Make a sequence with a partner.", "Swap two cards and explain whether the recipe still works."],
+    "misconceptions": ["Every process has exactly one correct order. Some independent steps may be swapped."],
+    "differentiation": ["Use 3 cards first.", "Challenge: show another valid sequence."],
+    "review": "Check learner explains a prerequisite and can transfer the idea to a different scenario."
+  },
+  "worksheet": [
+    {"id":"q1","type":"choice","prompt":"What is an algorithm?","options":[{"id":"a","text":"A list of clear steps to do a task"},{"id":"b","text":"Any picture"},{"id":"c","text":"A machine with feelings"}],"answerId":"a","hint":"Think about following steps in order.","feedback":{"correct":"Yes. Steps help a person or machine do a task.","incorrect":"An algorithm describes clear steps, not a feeling or picture."}},
+    {"id":"q2","type":"reorder","prompt":"Put these lemon water steps in a working order. More than one order can work.","cards":[{"id":"mix","text":"Stir the drink"},{"id":"water","text":"Pour water into a clean glass"},{"id":"glass","text":"Get a clean glass"},{"id":"lemon","text":"Add lemon juice"},{"id":"serve","text":"Serve the drink"},{"id":"sugar","text":"Add sugar if using this recipe"}],"requiresBefore":[["glass","water"],["glass","lemon"],["glass","sugar"],["water","mix"],["lemon","mix"],["sugar","mix"],["mix","serve"]],"hint":"You need a glass before adding ingredients. Add ingredients before stirring.","feedback":{"correct":"Your steps satisfy the recipe rules.","incorrect":"Check which ingredient or object must be ready first."}},
+    {"id":"q3","type":"reorder","prompt":"Independent challenge: arrange steps for planting a seed in this activity.","cards":[{"id":"cover","text":"Cover the seed with soil"},{"id":"pot","text":"Get a pot"},{"id":"water","text":"Water gently"},{"id":"seed","text":"Put the seed in the soil"},{"id":"soil","text":"Add soil to the pot"}],"expectedOrder":["pot","soil","seed","cover","water"],"hint":"What needs to be in the pot before the seed?","feedback":{"correct":"You transferred the idea to a new task.","incorrect":"Think about what must happen before the seed is covered."}},
+    {"id":"q4","type":"reflection","prompt":"Pick one pair of steps. Explain why one must happen before the other.","allowedResponse":["chooseCardsAndReason","shortText","teacherObserved"],"rubric":["Names two steps","States which is first","Gives a sensible reason"],"reviewRequired":true},
+    {"id":"q5","type":"artifact","prompt":"Create your own illustrated flowchart for a familiar classroom task.","artifactKind":"sequence-flowchart","minSteps":3,"maxSteps":6,"reviewRequired":true}
+  ],
+  "completion": {"objectiveTaskIds":["q1","q2","q3"],"requiredArtifactIds":["q4","q5"],"humanReviewRequired":true,"assistanceRecorded":true,"noTimeScore":true}
+}

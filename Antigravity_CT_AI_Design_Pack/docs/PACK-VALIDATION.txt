@@ -1,0 +1,8 @@
+Grade 3: 32 weeks, 16 mission blocks, 4 units, 50h; 10h digital / 40h unplugged
+Grade 4: 32 weeks, 16 mission blocks, 4 units, 50h; 10h digital / 40h unplugged
+Grade 5: 32 weeks, 13 mission blocks, 4 units, 75h; 37.5h digital / 37.5h unplugged
+Grade 6: 32 weeks, 14 mission blocks, 4 units, 75h; 37.5h digital / 37.5h unplugged
+Classifier fixture: 2/4 predictions correct as expected (synthetic fixture only)
+PASS: 4 grades, 16 units, 59 IDs, 24 engines, week coverage, time allocation, worksheet mappings and sample fixtures.
+PASS: Draft 2020-12 schema validation via jsonschema.
+This is specification/data validation only; the actual website has not been built or tested.

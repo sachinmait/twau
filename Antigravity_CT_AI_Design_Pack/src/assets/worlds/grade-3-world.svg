@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <!-- Grade 3: Nature & Logic Explorers — sunlit school garden, stepping-stone grid, sapling, butterfly, monsoon clouds -->
+  <rect width="400" height="300" fill="#E5F4E9"/>
+  <!-- Soft sky and sun -->
+  <path d="M0 0 H400 V155 Q310 135 200 150 Q90 165 0 145 Z" fill="#F7F5EE"/>
+  <circle cx="332" cy="56" r="28" fill="#FCD34D" stroke="#B45309" stroke-width="2.5"/>
+  <!-- Monsoon cloud & raindrops -->
+  <path d="M58 64 C58 50 72 42 86 46 C94 34 116 34 124 47 C136 47 146 56 144 68 C142 78 132 82 120 82 H74 C63 82 58 74 58 64 Z" fill="#FFFFFF" stroke="#176B4D" stroke-width="2.5"/>
+  <path d="M78 92 L74 104 M100 94 L96 106 M122 92 L118 104" stroke="#174EA6" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Garden hills -->
+  <path d="M0 170 Q100 135 215 168 T400 155 V300 H0 Z" fill="#B9E4C9"/>
+  <path d="M0 212 Q140 185 260 208 T400 198 V300 H0 Z" fill="#8EC9A7"/>
+
+  <!-- Stepping-stone logic grid path -->
+  <g stroke="#176B4D" stroke-width="2.5">
+    <rect x="44" y="218" width="46" height="30" rx="8" fill="#FFFFFF"/>
+    <rect x="102" y="218" width="46" height="30" rx="8" fill="#FFFFFF"/>
+    <rect x="102" y="178" width="46" height="30" rx="8" fill="#FFFFFF"/>
+    <rect x="160" y="178" width="46" height="30" rx="8" fill="#FCD34D"/>
+    <!-- Directional arrows on stepping stones -->
+    <path d="M60 233 H74 M69 228 L75 233 L69 238" stroke="#176B4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M125 238 V226 M120 231 L125 225 L130 231" stroke="#176B4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M118 193 H132 M127 188 L133 193 L127 198" stroke="#176B4D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="183" cy="193" r="6" fill="#176B4D"/>
+  </g>
+
+  <!-- Terracotta plant pot & sprouting sapling -->
+  <g transform="translate(245 142)">
+    <path d="M18 74 H82 L74 124 H26 Z" fill="#C26D4A" stroke="#17253A" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="12" y="64" width="76" height="14" rx="5" fill="#D9825B" stroke="#17253A" stroke-width="2.5"/>
+    <path d="M50 64 V18" stroke="#176B4D" stroke-width="4" stroke-linecap="round"/>
+    <path d="M50 42 C24 38 18 16 34 10 C48 6 52 24 50 42 Z" fill="#2E9E6E" stroke="#17253A" stroke-width="2.5"/>
+    <path d="M50 32 C76 26 82 6 66 2 C52 -2 48 16 50 32 Z" fill="#176B4D" stroke="#17253A" stroke-width="2.5"/>
+    <circle cx="50" cy="14" r="5" fill="#FCD34D" stroke="#17253A" stroke-width="2"/>
+  </g>
+
+  <!-- Butterfly -->
+  <g transform="translate(205 68)">
+    <ellipse cx="18" cy="16" rx="14" ry="10" transform="rotate(-24 18 16)" fill="#F59E0B" stroke="#17253A" stroke-width="2"/>
+    <ellipse cx="42" cy="16" rx="14" ry="10" transform="rotate(24 42 16)" fill="#F59E0B" stroke="#17253A" stroke-width="2"/>
+    <ellipse cx="20" cy="30" rx="10" ry="7" transform="rotate(18 20 30)" fill="#FCD34D" stroke="#17253A" stroke-width="2"/>
+    <ellipse cx="40" cy="30" rx="10" ry="7" transform="rotate(-18 40 30)" fill="#FCD34D" stroke="#17253A" stroke-width="2"/>
+    <rect x="27" y="10" width="6" height="24" rx="3" fill="#17253A"/>
+    <path d="M28 11 Q22 2 18 4 M32 11 Q38 2 42 4" stroke="#17253A" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sorting leaves in foreground -->
+  <ellipse cx="348" cy="250" rx="16" ry="9" transform="rotate(-20 348 250)" fill="#176B4D" stroke="#17253A" stroke-width="2"/>
+  <ellipse cx="322" cy="264" rx="14" ry="8" transform="rotate(15 322 264)" fill="#2E9E6E" stroke="#17253A" stroke-width="2"/>
+</svg>

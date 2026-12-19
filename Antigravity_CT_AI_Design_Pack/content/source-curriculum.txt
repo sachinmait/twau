@@ -1,0 +1,180 @@
+
+Program Architecture & Pedagogical Standards
+
+• Academic Year Structure: 32 teaching weeks per grade, divided into Term 1 (Weeks 1–16) and Term 2 (Weeks 17–32).
+• Core Delivery Principle: Concepts are never taught in isolation; every module anchors to an existing TWAU / Science / Social Studies / Math topic.
+• Tools Stack (Free & Low-Resource Friendly):
+	• Unplugged: Grid mats, sorting cards, binary punch cards, flowcharts, everyday classroom objects.
+	• Plugged: ScratchJr, Scratch, Code.org, Google Teachable Machine, and Machine Learning for Kids.
+
+BAND 1: FOUNDATIONS (Grades 3–4 | Ages 8–10)
+
+• Annual Allocation: 50 Hours (~1.5 hours/week)
+• Screen Ratio: 80% Unplugged / 20% Plugged
+• Focus: Concrete logic, local environmental patterns, and understanding how machines follow human instructions.
+
+Grade 3: Patterns, Sequences & Everyday Machines
+
+Term 1: Logic & Classification in Nature (25 Hours)
+• Unit 3.1: Decomposition & Everyday Algorithms (12 Hours | Weeks 1–8)
+	• TWAU / Math Integration: Plant germination, water cycle, morning routines, spatial directions.
+	• Learning Objectives: Break a big task into small, ordered steps; spot and fix sequence errors ("bugs").
+	• Weekly Breakdown:
+		• Wk 1–2: What is an algorithm? (Writing step-by-step instructions to make lemon water or tie shoelaces).
+		• Wk 3–4: Decomposition in nature (Breaking the butterfly life cycle or monsoon water cycle into discrete stages).
+		• Wk 5–6: Grid navigation (Guiding a blindfolded partner across a floor grid using directional arrows).
+		• Wk 7–8: Debugging lab (Fixing intentionally scrambled recipe cards and science steps).
+	• Assessment Artifact: Illustrated 6-step Nature Flowchart with zero sequence bugs.
+• Unit 3.2: Sorting, Attributes & Decision Trees (13 Hours | Weeks 9–16)
+	• TWAU / Math Integration: Local flora/fauna, waste segregation (wet vs. dry), geometric shapes.
+	• Learning Objectives: Group objects by shared attributes; build simple Yes/No branching trees.
+	• Weekly Breakdown:
+		• Wk 9–10: Attribute hunt (Sorting leaves, seeds, or classroom items by color, texture, and shape).
+		• Wk 11–12: Pattern rules (Identifying repeating patterns in textiles, rangoli/mandalas, and number sequences).
+		• Wk 13–14: Building Yes/No decision trees (Creating a paper flowchart to classify local animals or waste items).
+		• Wk 15–16: Project: Smart Classroom Waste Sorter (Unplugged sorting station tested by classmates).
+Term 2: Sensors, Rules & Digital Kindness (25 Hours)
+• Unit 3.3: Smart vs. Regular Machines (13 Hours | Weeks 17–24)
+	• TWAU / Science Integration: Human sense organs (eyes, ears, skin) vs. electronic sensors.
+	• Learning Objectives: Understand the Input → Process → Output model; distinguish non-smart tools from sensor-driven machines.
+	• Weekly Breakdown:
+		• Wk 17–18: Machine vs. human (Comparing a broom, a ceiling fan, and an automatic sliding door).
+		• Wk 19–20: Sensor Safari (Mapping cameras, microphones, and touchscreens to human eyes, ears, and skin).
+		• Wk 21–22: Introduction to visual blocks (Using ScratchJr or paper code blocks to trigger actions on tap/bump).
+		• Wk 23–24: Project: Design a "Smart School Bag" or "Smart Plant Pot" on paper, labeling inputs and outputs.
+• Unit 3.4: Digital Safety & Machine Boundaries (12 Hours | Weeks 25–32)
+	• TWAU / Value Education Integration: Community safety, stranger danger, empathy.
+	• Learning Objectives: Protect personal information; recognize that computers/voice assistants do not have feelings.
+	• Weekly Breakdown:
+		• Wk 25–26: Private vs. public info (Sorting details safe to share vs. private details like home address/passwords).
+		• Wk 27–28: Do robots have feelings? (Roleplay comparing a pet dog, a classmate, and a smart speaker).
+		• Wk 29–30: Healthy screen habits (Designing a balanced daily routine clock).
+		• Wk 31–32: Showcase: Tech & Nature Fair (Students present their decision trees and smart device designs).
+
+Grade 4: Conditionals, Data Representation & Learning from Examples
+
+Term 1: Rules, Loops & Digital Codes (25 Hours)
+• Unit 4.1: Loops & Conditionals (If-Then-Else) (13 Hours | Weeks 1–8)
+	• TWAU / Math Integration: Weather patterns, traffic rules, multiplication/repeated addition.
+	• Learning Objectives: Use repeat loops to shorten instructions; write If-Then-Else rules for changing conditions.
+	• Weekly Breakdown:
+		• Wk 1–2: The power of loops (Turning 12 repeated dance/clapping steps into a single Repeat 4 times loop).
+		• Wk 3–4: If-Then-Else in daily life (Weather rules: If raining, then take umbrella, else wear cap).
+		• Wk 5–6: Block coding logic (Building a simple conditional game in Code.org or Scratch).
+		• Wk 7–8: Project: Automated Traffic & Pedestrian Crossing Simulator using conditional logic cards or blocks.
+• Unit 4.2: How Computers Represent Information (12 Hours | Weeks 9–16)
+	• TWAU / Math Integration: Place value, symmetry, tally marks, bar graphs.
+	• Learning Objectives: Encode letters and pictures using binary (0/1 or On/Off) and pixel grids.
+	• Weekly Breakdown:
+		• Wk 9–10: Secret codes & binary basics (Using 5-card binary dots to represent numbers 1–31).
+		• Wk 11–12: Pixel art encoding (Turning 8×8 grid drawings of local landmarks into rows of 0s and 1s).
+		• Wk 13–14: Data collection in school (Surveying classmates' transport modes or favorite fruits and plotting charts).
+		• Wk 15–16: Project: Pixel Postcard Exchange (Students decode a partner's binary number string to reveal a hidden picture).
+Term 2: How AI Differs from Regular Code (25 Hours)
+• Unit 4.3: Rules vs. Examples (Intro to Machine Learning) (13 Hours | Weeks 17–24)
+	• TWAU / Science Integration: Animal habitats, classifying food groups.
+	• Learning Objectives: Contrast strict rule-based coding with learning from sample data.
+	• Weekly Breakdown:
+		• Wk 17–18: Rule-based robot (Writing rigid rules to identify a "bird"—and discovering exceptions like penguins or bats).
+		• Wk 19–20: Learning from examples (Playing the Guess the Animal Classifier card game with limited training cards).
+		• Wk 21–22: Pattern confidence (Testing how a demo image classifier reacts to clear vs. blurry objects).
+		• Wk 23–24: Activity: Training Dataset Builder (Curating 15 diverse hand-drawn examples of a category so a peer can guess the rule).
+• Unit 4.4: Spotting Fakes & Verification (12 Hours | Weeks 25–32)
+	• TWAU / Social Studies Integration: Fact vs. opinion, news vs. rumors.
+	• Learning Objectives: Identify edited/AI-generated media; apply a 3-step verification habit.
+	• Weekly Breakdown:
+		• Wk 25–26: Can computers make things up? (Examining silly AI-generated images—e.g., six-fingered hands or flying elephants).
+		• Wk 27–28: The "Stop, Look, Ask" rule (Checking who made an image/claim and asking a teacher/parent).
+		• Wk 29–30: Kindness & digital footprints (Understanding how online actions leave permanent traces).
+		• Wk 31–32: Showcase: Digital Detective Poster Exhibition.
+
+BAND 2: BRIDGE & APPLICATION (Grades 5–6 | Ages 10–12)
+
+• Annual Allocation: 75 Hours (~2 hours/week)
+• Screen Ratio: 50% Unplugged / 50% Plugged
+• Focus: Data literacy, training real machine learning models, diagnosing algorithmic bias, and building interdisciplinary community solutions.
+
+Grade 5: Data Literacy & Training Machines
+
+Term 1: Variables, Simulations & Real-World Data (38 Hours)
+• Unit 5.1: Advanced Block Coding & System Simulations (19 Hours | Weeks 1–8)
+	• Science / Math Integration: States of matter, water conservation, coordinate geometry (X/Y axes).
+	• Learning Objectives: Use variables (score, timer, moisture level) and nested conditionals to model real systems.
+	• Weekly Breakdown:
+		• Wk 1–3: Coordinates & events in Scratch (Animating an ecosystem food chain).
+		• Wk 4–6: Variables & thresholds (Coding a virtual drip-irrigation system that turns on when soil_moisture < 30).
+		• Wk 7–8: Project: Interactive Climate or Water-Saving Simulation with user controls and score tracking.
+• Unit 5.2: Data Collection, Cleaning & Anomaly Detection (19 Hours | Weeks 9–16)
+	• Science / Social Studies Integration: Local weather logging, school electricity/water audits, averages.
+	• Learning Objectives: Design structured tables, clean messy data (outliers/missing values), and spot trends.
+	• Weekly Breakdown:
+		• Wk 9–11: Designing a school audit (Logging daily classroom electricity/fan usage or canteen waste over 2 weeks).
+		• Wk 12–14: Data cleaning lab (Spotting impossible entries like "500°C temperature" or missing days in sample spreadsheets).
+		• Wk 15–16: Project: Data Storytelling Report (Presenting charts and 3 actionable recommendations to school leadership).
+Term 2: Machine Learning & Algorithmic Bias (37 Hours)
+• Unit 5.3: Training & Testing an AI Classifier (19 Hours | Weeks 17–24)
+	• Science Integration: Plant diseases, sound waves/acoustics, material properties.
+	• Learning Objectives: Split data into Training and Testing sets; interpret Confidence Scores (%).
+	• Weekly Breakdown:
+		• Wk 17–18: Anatomy of ML (Dataset → Training → Model → Prediction).
+		• Wk 19–21: Hands-on training with Google Teachable Machine (Training an image or sound model—e.g., plastic vs. paper waste, or clapping vs. snapping).
+		• Wk 22–24: Stress-testing the model (Testing in dim light, different backgrounds, and recording accuracy percentages).
+• Unit 5.4: Data Bias & Fairness Lab (18 Hours | Weeks 25–32)
+	• Social Studies / Civics Integration: Fairness, inclusion, representation in society.
+	• Learning Objectives: Prove how skewed training data produces unfair AI predictions; fix biased datasets.
+	• Weekly Breakdown:
+		• Wk 25–26: Experiment: The Biased Fruit/Hand Classifier (Training a model using only one color/angle and watching it fail on others).
+		• Wk 27–28: Real-world bias case studies (Why voice assistants struggle with regional accents or pediatric voices).
+		• Wk 29–30: Debiasing challenge (Expanding and balancing datasets to raise test accuracy above 85%).
+		• Wk 31–32: Showcase: AI Model Audit Fair (Teams demonstrate their model's before-and-after accuracy).
+
+Grade 6: AI Systems, Generative AI & Ethical Design
+
+Term 1: How AI Perceives & Generates (38 Hours)
+• Unit 6.1: Inside Neural Networks & Computer Vision (18 Hours | Weeks 1–8)
+	• Science / Math Integration: Human eye & brain neurons, weighted averages, probability.
+	• Learning Objectives: Explain how neural networks extract edges/features across layers rather than "seeing" whole objects.
+	• Weekly Breakdown:
+		• Wk 1–3: Pixel matrices & edge detection (Unplugged grid activity identifying numbers from partial pixel clues).
+		• Wk 4–6: Human Neural Network simulation (Students act as Input, Hidden, and Output layer nodes passing weighted votes).
+		• Wk 7–8: Connecting ML to Scratch via Machine Learning for Kids (Building a sentiment-aware chatbot or smart game).
+• Unit 6.2: Generative AI, Hallucinations & Critical Literacy (20 Hours | Weeks 9–16)
+	• Language / Social Studies Integration: Source citation, persuasive writing, media literacy.
+	• Learning Objectives: Understand next-word probability prediction; detect AI hallucinations and deepfakes; practice ethical attribution.
+	• Weekly Breakdown:
+		• Wk 9–11: Next-word prediction game (Unplugged dice/frequency game showing how LLMs guess likely words without understanding meaning).
+		• Wk 12–14: AI Fact-Checker Lab (Auditing an AI-generated paragraph on Indian history or science against textbooks to highlight fabrications).
+		• Wk 15–16: Prompt engineering & academic honesty (Learning when AI is a helpful brainstorming aid vs. plagiarism).
+Term 2: Human-Centered Design & Capstone Build (37 Hours)
+• Unit 6.3: AI Ethics, Privacy & Society (15 Hours | Weeks 17–22)
+	• Social Studies / Civics Integration: Future of work, privacy rights, civic responsibility.
+	• Learning Objectives: Evaluate trade-offs of automation; define Human-in-the-Loop rules for high-stakes decisions.
+	• Weekly Breakdown:
+		• Wk 17–18: Data trails & privacy (Tracing how free apps collect location, search, and preference data).
+		• Wk 19–20: Structured classroom debate ("Should AI grade student essays or diagnose illnesses without human review?").
+		• Wk 21–22: Drafting a Classroom AI Ethics Charter (5 golden rules for responsible AI use).
+• Unit 6.4: Interdisciplinary Community Capstone (22 Hours | Weeks 23–32)
+	• Integration: Combines Science, Social Studies, Math, and CT/AI.
+	• Goal: Solve a genuine local school or neighborhood challenge using data and algorithmic/AI thinking.
+	• Phased Execution:
+		• Wk 23–24: Empathize & Define (Interview school staff/peers to pick a problem: e.g., canteen food waste, library book sorting, campus accessibility, or energy waste).
+		• Wk 25–26: Data Gathering (Collect 50+ real measurements, images, or survey responses).
+		• Wk 27–29: Prototype Build (Create a Scratch simulation, decision-tree system, or Teachable Machine classifier).
+		• Wk 30–31: Bias & Failure Testing (Document 3 ways the prototype could fail or be unfair, and propose human safeguards).
+		• Wk 32: Annual Capstone Demo Day (5-minute team pitch + live demo + ethics card).
+
+Master Progression Matrix (Grades 3 to 6)
+
+
+Competency Domain	Grade 3	Grade 4	Grade 5	Grade 6
+Algorithms & Logic	Sequencing, decomposition, grid navigation, debugging routines.	Repeat loops, If-Then-Else rules, basic visual block events.	Variables, thresholds, nested conditionals, system simulations.	Multi-input logic, integrating ML models into interactive apps.
+Data & Representation	Attribute sorting, repeating patterns, Yes/No decision trees.	5-bit binary numbers, 8×8 pixel grids, bar charts.	Structured tables, data cleaning, outlier detection, trends.	Pixel matrices, feature weights, probability-based text prediction.
+AI & Machine Learning	Identifying sensors (Input → Process → Output).	Comparing rigid rules vs. learning from sample examples.	Training & testing image/audio classifiers; reading confidence %.	Neural network layers, generative AI mechanics, hallucination audits.
+Ethics & Citizenship	Private vs. public info; recognizing machines lack feelings.	Spotting obvious fake/edited images; "Stop, Look, Ask" habit.	Diagnosing & fixing skewed training datasets (algorithmic bias).	Data privacy, academic honesty, Human-in-the-Loop governance.
+
+Master Progression Matrix (Grades 3 to 6)Export to Sheets
+If you'd like to put this into action, I can generate:
+• Printable teacher lesson plans and student worksheets for any specific unit above
+• A low-cost hardware & software setup guide (including offline/no-internet alternatives)
+• A 2-day teacher training workshop agenda to onboard non-CS primary teachers
+Let me know which resource you'd like next.

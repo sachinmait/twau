@@ -1,0 +1,202 @@
+{
+  "missionId": "G6-U4-M4",
+  "lessonVersion": 1,
+  "title": "Bias and Failure Testing",
+  "scenario": "Red-team your own Capstone prototype. Try to break it on lighting shifts, missing data, accessibility barriers, and underrepresented cases; documenting AT LEAST 3 distinct failure or fairness risks paired with concrete human safeguards.",
+  "objective": "Identify and test at least 3 distinct failure, accessibility, or fairness risks in a Capstone prototype and design concrete human-in-the-loop mitigations.",
+  "companion": "Kiko",
+  "connect": {
+    "story": "Even thoughtful prototypes have blind spots. By systematically testing at least 3 distinct failure or fairness risks; and asking peers to test accessibility; you catch harms BEFORE Demo Day.",
+    "priorLink": "Unit 5.4 Fairness Audits + Unit 6.3 Human-in-the-Loop Checkpoints.",
+    "predictionQuestion": "Your Capstone team has documented 2 failure risks so far, and the rubric requires at least 3 distinct risks with human safeguards. What should you do?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Run an accessibility or edge-case peer test to uncover a genuine 3rd risk (e.g., colour-only cues, dim lighting, or seasonal shifts) and design a human safeguard."
+      },
+      {
+        "id": "p2",
+        "text": "Paste the exact same risk twice to fake 3 rows."
+      },
+      {
+        "id": "p3",
+        "text": "Claim your prototype has zero risks."
+      }
+    ],
+    "predictionNote": "Correct. Peer testing almost always reveals a valuable 3rd edge case or accessibility risk."
+  },
+  "offline": {
+    "summary": "Swap prototypes with a peer team for a 10-minute 'Friendly Red-Team Peer Test': ask peers to test accessibility (keyboard/large text/non-colour cues), unusual weather/lighting, and missing inputs.",
+    "safetyNote": "Give constructive, respectful feedback focused on improving the prototype; never personal criticism.",
+    "checklist": [
+      "Test at least 1 technical failure case (e.g., missing sensor value, dim light, or seasonal shift).",
+      "Test at least 1 fairness/inclusion case (e.g., underrepresented category or accessibility need).",
+      "Pair EVERY risk with a concrete human-in-the-loop mitigation."
+    ],
+    "recordingPrompt": "Record one failure or accessibility risk a peer team helped you spot:",
+    "observationChips": [
+      "Peer test spotted that relying on red/green colours alone excluded colour-vision-deficient readers; added text labels.",
+      "Tested rainy-day / holiday edge cases where normal weekly averages shifted.",
+      "Documented 3+ distinct risks with specific human review checkpoints."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Peer Red-Team Risk & Safeguard Rubric"
+    ],
+    "offlineInstructions": [
+      "Verify that all ≥3 risks are genuinely distinct (not duplicated filler) and that every mitigation names a concrete human or design safeguard."
+    ],
+    "expectedSolutions": [
+      "q1: 'Testing accessibility, edge-case inputs, and underrepresented subgroups uncovers real risks early'.",
+      "q2 (Capstone Phase 4 Risk Register): Add at least 3 complete risk rows (Risk ≥8 chars, Affected Group ≥3 chars, Human Mitigation ≥8 chars). 2 rows shows unmet criterion `2 / 3`."
+    ],
+    "misconceptions": [
+      "Writing vague mitigations like 'fix it later' instead of naming an actionable safeguard or human reviewer."
+    ],
+    "differentiation": [
+      "Support: Cover 3 categories: (1) Data/Sensor error, (2) Accessibility/Inclusion barrier, (3) Seasonal or unseen edge case.",
+      "Extension: Add a 4th risk covering shared-device privacy or misuse."
+    ],
+    "review": "Teacher Review Required: verify all ≥3 risks are distinct, realistic, and paired with strong human safeguards.",
+    "noDeviceOption": "Fill out the 3-row Failure/Fairness Risk & Human Safeguard Table on paper during peer testing."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why does responsible prototype testing include an **accessibility check** alongside accuracy testing?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because an accurate model is still unfair if colour-only signals, tiny buttons, or missing keyboard support exclude some users."
+        },
+        {
+          "id": "b",
+          "text": "Accessibility only applies to websites, never school projects."
+        },
+        {
+          "id": "c",
+          "text": "Accuracy alone guarantees everyone can use the tool."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think: Can every classmate and teacher read, reach, and understand your prototype comfortably?",
+      "feedback": {
+        "correct": "Inclusive engineering. Accessibility and fairness belong side by side with accuracy.",
+        "incorrect": "High numeric accuracy still fails people if the interface or workflow excludes users."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "capstone",
+      "prompt": "Capstone Phase 4 (Bias & Failure Testing): Document AT LEAST 3 distinct failure, accessibility, or fairness risks in your Risk Register; each paired with an Affected Group and a concrete Human Safeguard.",
+      "config": {
+        "phase": "risks",
+        "minRisks": 3,
+        "disclaimer": "Strict Risk-Testing Criterion: Requires at least 3 complete risk-and-mitigation rows (2/3 shows unmet criterion rather than fabricating a 3rd). Teacher review verifies distinctness and quality."
+      },
+      "hint": "Use the form above to add 3 distinct rows (e.g., 1. Data/lighting shift, 2. Accessibility/non-colour cue, 3. Unseen seasonal edge case), each with Affected Group and Human Safeguard, then click Validate & Save."
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Which of your 3 documented risks was the biggest surprise during peer testing, and how did your human safeguard reduce harm?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Peer testing revealed an accessibility or seasonal-shift risk we hadn't noticed; adding text labels and a weekly teacher/student review fixed it.",
+        "Documenting our prototype's limits openly prepares us for honest Q&A on Demo Day."
+      ],
+      "rubric": [
+        "Names a concrete failure/fairness risk found",
+        "Explains how the human safeguard reduces real impact"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Save your Capstone Phase 4 Risk Table & Human Mitigations Card (4 steps).",
+      "artifactKind": "capstone-pitch-board",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "c4-1",
+          "label": "Risk 1 (Data/Edge Case) + concrete fallback tested",
+          "icon": "step"
+        },
+        {
+          "id": "c4-2",
+          "label": "Risk 2 (Fairness/Subgroup Gap) + diverse check added",
+          "icon": "sprout"
+        },
+        {
+          "id": "c4-3",
+          "label": "Risk 3 (Accessibility/UI) + keyboard & non-colour labels added",
+          "icon": "sun"
+        },
+        {
+          "id": "c4-4",
+          "label": "Human Oversight: named reviewer & override procedure confirmed",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Bias and Failure Testing",
+    "explanation": "Even thoughtful prototypes have blind spots. By systematically testing at least 3 distinct failure or fairness risks; and asking peers to test accessibility; you catch harms BEFORE Demo Day.",
+    "everydayExample": "Red-team your own Capstone prototype. Try to break it on lighting shifts, missing data, accessibility barriers, and underrepresented cases; documenting AT LEAST 3 distinct failure or fairness risks paired with concrete human safeguards.",
+    "keyRule": "Correct. Peer testing almost always reveals a valuable 3rd edge case or accessibility risk."
+  },
+  "workedExample": {
+    "title": "Worked Example: Bias and Failure Testing",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Identify and test at least 3 distinct failure, accessibility, or fairness risks in a Capstone prototype and design concrete human-in-the-loop mitigations.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Peer testing almost always reveals a valuable 3rd edge case or accessibility risk.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think: Can every classmate and teacher read, reach, and understand your prototype comfortably?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

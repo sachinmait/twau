@@ -1,0 +1,272 @@
+{
+  "missionId": "G4-U4-M4",
+  "lessonVersion": 1,
+  "title": "Digital Detective Exhibition",
+  "scenario": "Grade 4 Showcase. Assemble your Digital Detective Poster bringing together loops, binary postcards, example learning, Stop–Look–Ask verification, and online kindness.",
+  "objective": "Synthesise Grade 4 CT & AI concepts into a clear, privacy-safe Digital Detective Poster for peer exhibition and teacher review.",
+  "companion": "Nila",
+  "connect": {
+    "story": "You have finished all four Grade 4 worlds; from Repeat loops and safe traffic crossings to 5-bit binary, example learning, and Stop–Look–Ask. Let's assemble your exhibition poster.",
+    "priorLink": "Grade 4 Cumulative Exhibition: Units 4.1–4.4 combined.",
+    "predictionQuestion": "What makes a Digital Detective Poster genuinely useful for classmates and younger students?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Clear verified rules (Stop–Look–Ask, kindness, Clue vs. Proof) with fictional examples and zero personal data."
+      },
+      {
+        "id": "p2",
+        "text": "Posting unverified rumors as facts."
+      },
+      {
+        "id": "p3",
+        "text": "Claiming 6-finger checks catch 100% of fake images."
+      }
+    ],
+    "predictionNote": "Correct. Honest, memorable steps empower the whole school community."
+  },
+  "offline": {
+    "summary": "Display your Digital Detective Poster alongside your Grade 4 Pixel Postcard and 15-card Dataset Deck at a classroom exhibition, and walk peers through Stop–Look–Ask.",
+    "safetyNote": "Use explorer nicknames or first names only on exhibition displays; celebrate every classmate's work.",
+    "checklist": [
+      "Lay out your Digital Detective Poster (printed or hand-drawn).",
+      "Present your 3-step Stop–Look–Ask rule and one Clue-vs-Proof example to two classmates.",
+      "Complete the peer & teacher exhibition rubric together."
+    ],
+    "recordingPrompt": "Record one highlight from your Digital Detective Exhibition:",
+    "observationChips": [
+      "Explained Stop–Look–Ask and why 'looks normal' is not proof.",
+      "Classmates loved decoding our 8×8 binary postcard at our booth.",
+      "Shared why diverse examples beat one rigid rule on Penguins and Bats."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Grade 4 artifacts (Traffic card, Pixel Postcard, 15-card Dataset, Digital Detective Poster)"
+    ],
+    "offlineInstructions": [
+      "Host a Grade 4 Digital Detective gallery walk and record formative rubric feedback locally."
+    ],
+    "expectedSolutions": [
+      "q1 (Match): Connect all 4 Grade 4 units to their real artifacts accurately.",
+      "q2 (Detective Audit): Verify accurate claims about Grade 4 concepts (loops, binary, examples, verification).",
+      "q3 (Exhibition Readiness): Confirm truthful, kind, privacy-safe poster items."
+    ],
+    "misconceptions": [
+      "Making overconfident claims like 'I can always tell an AI picture just by looking'."
+    ],
+    "differentiation": [
+      "Support: Focus exhibition presentation on Stop–Look–Ask + one favourite Grade 4 puzzle.",
+      "Extension: Preview how Grade 5 builds real local classifiers and school data audits."
+    ],
+    "review": "Teacher Review Required: evaluate Digital Detective Poster and Grade 4 exhibition presentation.",
+    "noDeviceOption": "Present hand-drawn Digital Detective Poster and binary postcard on classroom tables."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "match",
+      "prompt": "Match each Grade 4 unit to the skill and artifact you mastered.",
+      "pairs": [
+        {
+          "id": "g4u1",
+          "left": "Unit 4.1: Loops & Conditionals",
+          "right": "Repeat 4 loops & safe Traffic Crossing state machine"
+        },
+        {
+          "id": "g4u2",
+          "left": "Unit 4.2: Data Representation",
+          "right": "5-bit binary (10101=21) & 8×8 Pixel Postcard Exchange"
+        },
+        {
+          "id": "g4u3",
+          "left": "Unit 4.3: Rules vs. Examples",
+          "right": "Penguin/Bat counterexamples & 15-card Diverse Dataset"
+        },
+        {
+          "id": "g4u4",
+          "left": "Unit 4.4: Spotting Fakes",
+          "right": "Stop–Look–Ask habit, Clue vs. Proof & Online Kindness"
+        }
+      ],
+      "hint": "Connect each unit on the left to its matching Grade 4 project on the right."
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "privacy",
+      "prompt": "Detective Accuracy Check: sort these statements into 'Accurate for Poster' vs. 'Inaccurate Myth (Fix Before Printing)'.",
+      "config": {
+        "mode": "classify",
+        "categories": [
+          {
+            "id": "ok",
+            "label": "Accurate for Poster"
+          },
+          {
+            "id": "fix",
+            "label": "Inaccurate Myth (Do Not Print)"
+          }
+        ],
+        "cards": [
+          {
+            "id": "a1",
+            "text": "Visual oddities are clues to pause; always check the source and ask an adult.",
+            "expectedCategory": "ok",
+            "explanation": "Accurate and balanced media literacy advice."
+          },
+          {
+            "id": "a2",
+            "text": "If an image has 5 fingers, it is guaranteed 100% real.",
+            "expectedCategory": "fix",
+            "explanation": "Myth. Normal-looking images can still be edited or synthetic."
+          },
+          {
+            "id": "a3",
+            "text": "Ask permission before sharing a friend's photo because copies can persist.",
+            "expectedCategory": "ok",
+            "explanation": "Accurate and respectful digital citizenship."
+          },
+          {
+            "id": "a4",
+            "text": "Include your home street address on the exhibition poster.",
+            "expectedCategory": "fix",
+            "explanation": "Never put private contact info on public posters."
+          }
+        ]
+      },
+      "hint": "Keep truthful media-literacy and privacy statements; reject overconfident myths and personal addresses."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "choice",
+      "prompt": "Independent challenge: a visitor asks 'How can I become a good Digital Detective?' What is the best 3-part answer?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop before forwarding, Look at the source and evidence, and Ask a teacher or trusted adult; while staying kind online."
+        },
+        {
+          "id": "b",
+          "text": "Share everything fast so you are first."
+        },
+        {
+          "id": "c",
+          "text": "Trust every picture that looks bright and clear."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Combine Stop–Look–Ask with digital kindness.",
+      "feedback": {
+        "correct": "Ready for the exhibition. Clear, honest, and actionable advice.",
+        "incorrect": "Good Digital Detectives pause, check sources, ask trusted adults, and act kindly."
+      }
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "What is the most important Digital Detective habit you will carry into Grade 5?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "I will use Stop–Look–Ask whenever a surprising claim appears with no trusted source.",
+        "I learned that diverse examples matter in ML and visual clues alone are not final proof."
+      ],
+      "rubric": [
+        "Identifies a concrete verification or ML literacy habit from Grade 4"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Unit 4.4 Capstone Artifact: Assemble your Digital Detective Exhibition Poster (4–6 panels).",
+      "artifactKind": "detective-poster",
+      "minSteps": 4,
+      "maxSteps": 6,
+      "suggestedSteps": [
+        {
+          "id": "dd-1",
+          "label": "STOP: Pause before forwarding rumors or urgent claims",
+          "icon": "check"
+        },
+        {
+          "id": "dd-2",
+          "label": "LOOK: Check original source—'looks normal' is not proof",
+          "icon": "sun"
+        },
+        {
+          "id": "dd-3",
+          "label": "ASK: Verify with a teacher, parent, or trusted reference",
+          "icon": "check"
+        },
+        {
+          "id": "dd-4",
+          "label": "BE KIND: Ask permission & remember copies can persist",
+          "icon": "flower"
+        },
+        {
+          "id": "dd-5",
+          "label": "PRIVACY CHECK: Zero personal addresses or phone numbers",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Digital Detective Exhibition",
+    "explanation": "You have finished all four Grade 4 worlds; from Repeat loops and safe traffic crossings to 5-bit binary, example learning, and Stop–Look–Ask. Let's assemble your exhibition poster.",
+    "everydayExample": "Grade 4 Showcase. Assemble your Digital Detective Poster bringing together loops, binary postcards, example learning, Stop–Look–Ask verification, and online kindness.",
+    "keyRule": "Correct. Honest, memorable steps empower the whole school community."
+  },
+  "workedExample": {
+    "title": "Worked Example: Digital Detective Exhibition",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Synthesise Grade 4 CT & AI concepts into a clear, privacy-safe Digital Detective Poster for peer exhibition and teacher review.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Honest, memorable steps empower the whole school community.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Connect each unit on the left to its matching Grade 4 project on the right.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "missionId": "G4-U2-M2",
+  "lessonVersion": 1,
+  "title": "Pixel Encoding",
+  "scenario": "Tara is turning an 8×8 grid drawing of an Indian archway landmark into 8 rows of 0s and 1s. Toggle pixels and watch binary code appear live.",
+  "objective": "Represent black-and-white 8×8 grid pictures as 8 exact rows of 8 binary digits (64 bits total).",
+  "companion": "Tara",
+  "connect": {
+    "story": "Every digital screen picture is made of tiny squares called pixels. In a simple black-and-white grid, 0 means Light/Off and 1 means Dark/On.",
+    "priorLink": "Math / Art: symmetry and coordinate grids.",
+    "predictionQuestion": "How many total bits (0s and 1s) are needed to encode an 8×8 black-and-white picture?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "64 bits (8 rows × 8 columns)"
+      },
+      {
+        "id": "p2",
+        "text": "16 bits (8 + 8)"
+      },
+      {
+        "id": "p3",
+        "text": "8 bits total"
+      }
+    ],
+    "predictionNote": "Correct. 8 rows × 8 pixels per row = 64 bits."
+  },
+  "offline": {
+    "summary": "Draw a symmetric 8×8 pixel picture of a local landmark (like an archway, kite, or earthen diya) on squared paper and write the 8 binary rows beside it.",
+    "safetyNote": "Paper and pencil grid drawing.",
+    "checklist": [
+      "Outline an 8×8 square on grid paper.",
+      "Shade squares for 1 and leave blank squares for 0.",
+      "Write all 8 binary strings (each exactly 8 digits long) on the right."
+    ],
+    "recordingPrompt": "Record one observation from encoding your paper 8×8 grid:",
+    "observationChips": [
+      "Every single row had to be exactly 8 bits long; even blank rows are 00000000.",
+      "Symmetric pictures had mirror-image binary rows like 01100110.",
+      "64 bits were enough to recognise a gate arch or kite."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "8×8 squared paper sheets",
+      "Pencils"
+    ],
+    "offlineInstructions": [
+      "Emphasise checking row length = 8 on every row so decoding stays aligned."
+    ],
+    "expectedSolutions": [
+      "q1: '64 bits (8 × 8)'.",
+      "q2 (Guided Archway): Exact 8 rows matching the target India-Gate style archway pattern.",
+      "q3 (Create Your Own 8×8 Landmark): Any valid 8×8 pixel design with at least 10 active pixels."
+    ],
+    "misconceptions": [
+      "Omitting trailing zeros on a row (writing '011' instead of '01100000'), which breaks 8-column alignment."
+    ],
+    "differentiation": [
+      "Support: Open the Target Reference Pattern toggle in q2 and copy row by row.",
+      "Extension: Make your q3 design left-right symmetric."
+    ],
+    "review": "Verify exact 8×8 alignment and zero missing digits.",
+    "noDeviceOption": "Shade and encode an 8×8 grid on squared notebook paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why must EVERY row in an 8×8 pixel code contain all 8 digits (including leading and trailing 0s)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "So each pixel lands in its exact column when another person or computer decodes it."
+        },
+        {
+          "id": "b",
+          "text": "Because 0s do not matter and can be erased."
+        },
+        {
+          "id": "c",
+          "text": "Because rows can have any random length."
+        }
+      ],
+      "answerId": "a",
+      "hint": "What happens to a picture if Row 2 only has 5 bits instead of 8?",
+      "feedback": {
+        "correct": "Correct. Fixed 8-bit rows keep every column aligned cleanly.",
+        "incorrect": "Leaving out 0s shifts the remaining pixels into the wrong columns."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "binary",
+      "prompt": "Guided 8×8 pixel encoding: toggle the pixels to match the simple Classroom Archway pattern (open the Reference Pattern below if needed).",
+      "config": {
+        "mode": "pixel8x8",
+        "subMode": "encode",
+        "targetRows": [
+          "00111100",
+          "01111110",
+          "01100110",
+          "01100110",
+          "01100110",
+          "01100110",
+          "01100110",
+          "11111111"
+        ]
+      },
+      "hint": "Top cap has 4 pixels in Row 1, 6 in Row 2, two pillars on Columns 2–3 and 6–7 in Rows 3–7, and a full solid base in Row 8."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "binary",
+      "prompt": "Independent challenge: design and encode your OWN 8×8 local landmark or festival symbol (at least 10 pixels ON) and inspect its 8 binary rows.",
+      "config": {
+        "mode": "pixel8x8",
+        "subMode": "encode",
+        "minOnPixels": 10
+      },
+      "hint": "Try drawing a kite, diya flame, tree, or star using at least 10 dark pixels on the 8×8 grid."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "How did changing a single 0 to a 1 change your 8×8 pixel picture?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Each 0 or 1 controls one exact square on the grid, so flipping one bit turns that exact pixel on or off.",
+        "All 8 rows had to stay 8 bits wide so the archway stayed symmetric."
+      ],
+      "rubric": [
+        "Links individual bits to exact grid pixels"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Save your Pixel Encoding Steps Card (3–4 steps).",
+      "artifactKind": "pixel-postcard",
+      "minSteps": 3,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "px-1",
+          "label": "Draw shape on an 8×8 grid (64 pixels)",
+          "icon": "step"
+        },
+        {
+          "id": "px-2",
+          "label": "Encode each light pixel as 0 and dark pixel as 1",
+          "icon": "check"
+        },
+        {
+          "id": "px-3",
+          "label": "Check all 8 rows have exact length 8",
+          "icon": "check"
+        },
+        {
+          "id": "px-4",
+          "label": "Ready to exchange code with a classmate.",
+          "icon": "sun"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Pixel Encoding",
+    "explanation": "Every digital screen picture is made of tiny squares called pixels. In a simple black-and-white grid, 0 means Light/Off and 1 means Dark/On.",
+    "everydayExample": "Tara is turning an 8×8 grid drawing of an Indian archway landmark into 8 rows of 0s and 1s. Toggle pixels and watch binary code appear live.",
+    "keyRule": "Correct. 8 rows × 8 pixels per row = 64 bits."
+  },
+  "workedExample": {
+    "title": "Worked Example: Pixel Encoding",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Represent black-and-white 8×8 grid pictures as 8 exact rows of 8 binary digits (64 bits total).",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. 8 rows × 8 pixels per row = 64 bits.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "What happens to a picture if Row 2 only has 5 bits instead of 8?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

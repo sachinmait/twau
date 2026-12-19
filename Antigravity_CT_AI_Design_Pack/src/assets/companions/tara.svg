@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Tara, the curious myna: golden beak, indigo wing accents, small explorer satchel -->
+  <circle cx="60" cy="60" r="54" fill="#E7F0FF" stroke="#174EA6" stroke-width="3"/>
+  <!-- Tail feathers -->
+  <path d="M24 80 L14 96 L34 90 Z" fill="#1E293B" stroke="#17253A" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Body -->
+  <ellipse cx="58" cy="70" rx="28" ry="24" fill="#8B5E3C" stroke="#17253A" stroke-width="3"/>
+  <!-- Indigo wing accent -->
+  <path d="M40 62 C52 54 74 58 78 74 C66 84 44 82 36 72 Z" fill="#312E81" stroke="#17253A" stroke-width="2.5"/>
+  <path d="M46 68 H68" stroke="#93C5FD" stroke-width="3" stroke-linecap="round"/>
+  <!-- Explorer satchel strap & pouch -->
+  <path d="M50 52 L72 84" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>
+  <rect x="64" y="72" width="18" height="15" rx="4" fill="#D97706" stroke="#17253A" stroke-width="2"/>
+  <line x1="64" y1="77" x2="82" y2="77" stroke="#17253A" stroke-width="2"/>
+  <!-- Head -->
+  <circle cx="64" cy="40" r="19" fill="#1E293B" stroke="#17253A" stroke-width="3"/>
+  <!-- Yellow myna eye patch & eye -->
+  <ellipse cx="70" cy="38" rx="8" ry="6" fill="#FCD34D"/>
+  <circle cx="71" cy="38" r="3.5" fill="#17253A"/>
+  <circle cx="72.3" cy="36.8" r="1.2" fill="#FFFFFF"/>
+  <!-- Golden beak -->
+  <path d="M81 36 L98 41 L80 46 Z" fill="#F59E0B" stroke="#17253A" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Feet -->
+  <path d="M52 94 V103 M47 103 H57 M66 94 V103 M61 103 H71" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+</svg>

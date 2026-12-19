@@ -1,0 +1,299 @@
+{
+  "missionId": "G4-U2-M3",
+  "lessonVersion": 1,
+  "title": "School Data Collection",
+  "scenario": "Nila collected anonymous class tally counts for how students travel to school and their favourite fruits. Build a labelled bar graph and spot the trend.",
+  "objective": "Enter non-identifying aggregate tallies into a structured table, verify computed totals/averages on a bar chart, and state an evidence-based finding.",
+  "companion": "Nila",
+  "connect": {
+    "story": "Charts turn rows of tally marks into visual bars so patterns jump out right away; and we only record aggregate category counts, never individual student names.",
+    "priorLink": "TWAU / Math: tally marks, bar graphs, totals, and averages.",
+    "predictionQuestion": "When surveying classmates' favourite fruits for a classroom chart, what is the privacy-safe way to record the data?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Record only anonymous tally totals per fruit (e.g., Mango: 12, Banana: 8)."
+      },
+      {
+        "id": "p2",
+        "text": "Record every student's full name and home address next to each fruit."
+      },
+      {
+        "id": "p3",
+        "text": "Guess the numbers without counting."
+      }
+    ],
+    "predictionNote": "Correct. Aggregate tallies give us accurate charts while keeping every classmate's personal details private."
+  },
+  "offline": {
+    "summary": "Conduct a quick show-of-hands classroom tally of transport modes (Walk, Bicycle, Bus, Car/Auto) using tally marks on the board; recording group totals only.",
+    "safetyNote": "Record aggregate counts only; no individual student names or home routes.",
+    "checklist": [
+      "Draw a 2-column tally table on paper: Category and Count.",
+      "Count raised hands for each transport mode or favourite fruit.",
+      "Check that your tally sum equals the number of responses counted."
+    ],
+    "recordingPrompt": "Record one trend you noticed in your class tally:",
+    "observationChips": [
+      "Walking and school bus had the tallest bars in our sample.",
+      "The bar chart made comparing the largest and smallest groups instant.",
+      "Aggregate tallies protected privacy because no student names were recorded."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Board or squared paper for bar chart",
+      "Ruler"
+    ],
+    "offlineInstructions": [
+      "Remind learners to label both axes and units clearly and avoid collecting personally identifying details."
+    ],
+    "expectedSolutions": [
+      "q1: 'Aggregate counts per category with no student names'.",
+      "q2 (Transport chart): Total = 30 students; Highest = Walk (12); Option = 'Walking is the most common mode (12 students), followed by School Bus (9)'.",
+      "q3 (Fruit survey workbench): Enter valid non-negative counts totaling ≥20 votes and identify the accurate trend."
+    ],
+    "misconceptions": [
+      "Forgetting axis units or misreading bar heights when comparing two categories."
+    ],
+    "differentiation": [
+      "Support: Read the computed Total and Highest pills directly under the table.",
+      "Extension: Compute the difference between the highest and lowest bars."
+    ],
+    "review": "Teacher Review Required: verify classroom tally table, chart labels, and privacy-safe aggregate reporting.",
+    "noDeviceOption": "Plot the bar graph on squared paper with ruler and labelled axes."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why do we label BOTH axes and units (e.g., 'Number of Students') on a bar chart?",
+      "options": [
+        {
+          "id": "a",
+          "text": "So any reader knows exactly what each bar measures without guessing."
+        },
+        {
+          "id": "b",
+          "text": "Only to make the chart take up more paper."
+        },
+        {
+          "id": "c",
+          "text": "Labels are optional because numbers explain themselves."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think: if a bar just says '12', could that mean 12 students, 12 buses, or 12 kilometres?",
+      "feedback": {
+        "correct": "Correct. Clear axis titles and units make data honest and readable.",
+        "incorrect": "Without labels and units, nobody knows what the numbers represent."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "chart",
+      "prompt": "Inspect this sample class transport table & live SVG bar chart, then choose the accurate finding.",
+      "config": {
+        "title": "Sample Class Transport Modes (Fictional Class 4A)",
+        "xLabel": "Transport Mode",
+        "yLabel": "Count",
+        "unit": "students",
+        "editableValues": false,
+        "initialRows": [
+          {
+            "id": "walk",
+            "label": "Walk",
+            "value": 12
+          },
+          {
+            "id": "bus",
+            "label": "School Bus",
+            "value": 9
+          },
+          {
+            "id": "cycle",
+            "label": "Bicycle",
+            "value": 5
+          },
+          {
+            "id": "auto",
+            "label": "Auto/Van",
+            "value": 4
+          }
+        ],
+        "questionPrompt": "Which finding accurately matches the chart above?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "Walking is highest (12 students), followed by School Bus (9), out of 30 total."
+          },
+          {
+            "id": "b",
+            "text": "Bicycle is the most common mode."
+          },
+          {
+            "id": "c",
+            "text": "All four modes have the exact same count."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Look at the tallest bar (Walk = 12) and the computed Total pill (30 students)."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "chart",
+      "prompt": "Independent challenge: enter your class's anonymous fruit tallies (or adjust the sample so total ≥ 20 votes), watch the chart update, and pick the best data practice.",
+      "config": {
+        "title": "Favourite Seasonal Fruits (Anonymous Tally)",
+        "xLabel": "Fruit",
+        "yLabel": "Votes",
+        "unit": "votes",
+        "editableValues": true,
+        "minTotal": 20,
+        "initialRows": [
+          {
+            "id": "mango",
+            "label": "Mango",
+            "value": 10
+          },
+          {
+            "id": "banana",
+            "label": "Banana",
+            "value": 6
+          },
+          {
+            "id": "guava",
+            "label": "Guava",
+            "value": 5
+          },
+          {
+            "id": "orange",
+            "label": "Orange",
+            "value": 4
+          }
+        ],
+        "questionPrompt": "What makes this survey chart reliable and privacy-safe?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "It uses aggregate category counts (no student names) and updates the chart directly from the same table."
+          },
+          {
+            "id": "b",
+            "text": "It lists private phone numbers next to each fruit."
+          },
+          {
+            "id": "c",
+            "text": "It hides the vote counts on the bars."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Keep total votes ≥ 20 and select the option explaining aggregate counts synced to the chart."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "State one quantitative finding from your bar chart (mentioning actual numbers and units).",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "In the transport chart, 12 out of 30 students walked; 3 more than took the school bus.",
+        "In our fruit tally, Mango received the highest number of anonymous votes."
+      ],
+      "rubric": [
+        "Quotes actual numbers and units from the chart",
+        "States a sensible comparison"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your School Data & Chart Finding Card (3–4 steps).",
+      "artifactKind": "showcase-poster",
+      "minSteps": 3,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "ch-1",
+          "label": "Collect anonymous aggregate tallies (no names)",
+          "icon": "check"
+        },
+        {
+          "id": "ch-2",
+          "label": "Verify table total and average",
+          "icon": "step"
+        },
+        {
+          "id": "ch-3",
+          "label": "Plot labelled bar chart with clear units",
+          "icon": "sun"
+        },
+        {
+          "id": "ch-4",
+          "label": "Write quantitative comparison finding",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: School Data Collection",
+    "explanation": "Charts turn rows of tally marks into visual bars so patterns jump out right away; and we only record aggregate category counts, never individual student names.",
+    "everydayExample": "Nila collected anonymous class tally counts for how students travel to school and their favourite fruits. Build a labelled bar graph and spot the trend.",
+    "keyRule": "Correct. Aggregate tallies give us accurate charts while keeping every classmate's personal details private."
+  },
+  "workedExample": {
+    "title": "Worked Example: School Data Collection",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Enter non-identifying aggregate tallies into a structured table, verify computed totals/averages on a bar chart, and state an evidence-based finding.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Aggregate tallies give us accurate charts while keeping every classmate's personal details private.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think: if a bar just says '12', could that mean 12 students, 12 buses, or 12 kilometres?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

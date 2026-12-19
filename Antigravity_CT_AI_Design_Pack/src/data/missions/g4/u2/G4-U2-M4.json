@@ -1,0 +1,243 @@
+{
+  "missionId": "G4-U2-M4",
+  "lessonVersion": 1,
+  "title": "Pixel Postcard Exchange",
+  "scenario": "Unit 4.2 Project. Decode a partner's hidden 8×8 binary postcard to reveal the picture, then encode your own 8×8 binary postcard to exchange in class.",
+  "objective": "Decode an exact 8×8 binary string into a hidden picture and encode an original 8×8 binary postcard cleanly.",
+  "companion": "Kiko",
+  "connect": {
+    "story": "When you send a picture over the internet, devices transmit binary numbers; not tiny pieces of paint. Today you will act as both the Encoder and the Decoder.",
+    "priorLink": "Unit 4.2 Capstone: combining binary representation and 8×8 pixel encoding.",
+    "predictionQuestion": "If your partner sends you 8 rows of 8 binary digits, what happens if you accidentally type only 7 digits on Row 4?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "The decoder flags an error because Row 4 does not have exact length 8."
+      },
+      {
+        "id": "p2",
+        "text": "The picture decodes perfectly anyway."
+      },
+      {
+        "id": "p3",
+        "text": "Row 4 turns into a song."
+      }
+    ],
+    "predictionNote": "Exact. Strict format validation catches missing bits immediately."
+  },
+  "offline": {
+    "summary": "Write your secret 8×8 binary postcard (8 lines of 0s and 1s, anonymous; no personal details!) on a paper slip, swap with a classmate, and colour in each other's hidden picture.",
+    "safetyNote": "Exchange anonymous pixel art slips only (no personal details).",
+    "checklist": [
+      "Copy your 8 binary rows neatly onto a paper postcard slip.",
+      "Swap slips with a classmate without showing your original drawing.",
+      "Decode their binary rows onto a blank 8×8 grid and check if your pictures match."
+    ],
+    "recordingPrompt": "Record how your Pixel Postcard Exchange went:",
+    "observationChips": [
+      "My partner decoded all 8 rows cleanly and revealed my hidden picture.",
+      "We spotted one mistyped bit on Row 3 and fixed it right away.",
+      "Checking that every row had exactly 8 digits prevented decoding errors."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Blank 8×8 grid postcard slips",
+      "Pencils"
+    ],
+    "offlineInstructions": [
+      "Have learners swap paper binary strings and compare decoded vs. original pictures.",
+      "Highlight how exact protocols (8 rows × 8 bits) enable reliable communication."
+    ],
+    "expectedSolutions": [
+      "q1: 'Both sender and receiver agree on the exact 8×8 grid rule (0 = light, 1 = dark)'.",
+      "q2 (Decode Partner Postcard): Entering the 8×8 string reveals a Heart / Kite Diamond → choose 'Diamond / Kite'.",
+      "q3 (Encode Your Postcard): Valid 8×8 binary grid with at least 12 active pixels."
+    ],
+    "misconceptions": [
+      "Forgetting that both sender and receiver must agree on what 0 and 1 mean (encoding convention)."
+    ],
+    "differentiation": [
+      "Support: Copy/paste or type one row at a time and check the live preview.",
+      "Extension: Try decoding a classmate's custom 8×8 code by pasting it into the decoder."
+    ],
+    "review": "Confirm learner both decodes an 8×8 string and encodes a valid 8×8 postcard.",
+    "noDeviceOption": "Complete the full paper Pixel Postcard swap with classmates."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why can two people decode the exact same picture from a string of 0s and 1s?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because both agree on the exact encoding rule (8 rows × 8 bits, 0 = light, 1 = dark)."
+        },
+        {
+          "id": "b",
+          "text": "Because 0s and 1s magically guess what you drew."
+        },
+        {
+          "id": "c",
+          "text": "Because every binary string draws the same picture."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think about shared rules (protocols) between sender and receiver.",
+      "feedback": {
+        "correct": "Exact. Shared encoding rules let computers and people reconstruct the exact picture.",
+        "incorrect": "Without a shared 8×8 encoding convention, 0s and 1s could not be decoded accurately."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "binary",
+      "prompt": "Guided Decode: type (or paste) the partner's 8×8 binary postcard code below to reveal the hidden picture and identify it.",
+      "config": {
+        "mode": "pixel8x8",
+        "subMode": "decode",
+        "partnerCodeHint": "00011000\n00111100\n01111110\n11111111\n01111110\n00111100\n00011000\n00010000",
+        "targetRows": [
+          "00011000",
+          "00111100",
+          "01111110",
+          "11111111",
+          "01111110",
+          "00111100",
+          "00011000",
+          "00010000"
+        ],
+        "expectedLabel": "kite",
+        "decodeOptions": [
+          {
+            "id": "kite",
+            "text": "A symmetric Kite / Diamond with a tail"
+          },
+          {
+            "id": "bus",
+            "text": "A long school bus"
+          },
+          {
+            "id": "blank",
+            "text": "A completely empty square"
+          }
+        ]
+      },
+      "hint": "Enter all 8 rows of 8 digits shown in the blue box above, inspect the preview, then pick Kite / Diamond."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "binary",
+      "prompt": "Independent Postcard Challenge: draw and encode your own secret 8×8 picture (at least 12 dark pixels) to print or swap with a partner.",
+      "config": {
+        "mode": "pixel8x8",
+        "subMode": "encode",
+        "minOnPixels": 12
+      },
+      "hint": "Toggle at least 12 squares to form a clear symbol (house, flower, smiley, or star) and copy the 8 binary rows."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "What happened if even one row had fewer or more than 8 bits during decoding?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "The validator caught the wrong row length immediately because every row must have exactly 8 bits.",
+        "Using the same 8×8 protocol let me decode my partner's hidden Kite picture accurately."
+      ],
+      "rubric": [
+        "Explains fixed row-length protocol and accurate decoding"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Unit 4.2 Capstone Artifact: Build your Pixel Postcard Exchange Summary (4–5 steps).",
+      "artifactKind": "pixel-postcard",
+      "minSteps": 4,
+      "maxSteps": 5,
+      "suggestedSteps": [
+        {
+          "id": "pp-1",
+          "label": "Encoded 5-bit binary numbers (16/8/4/2/1)",
+          "icon": "check"
+        },
+        {
+          "id": "pp-2",
+          "label": "Decoded partner's 8×8 Kite binary postcard",
+          "icon": "sun"
+        },
+        {
+          "id": "pp-3",
+          "label": "Created & encoded original 8×8 binary postcard",
+          "icon": "flower"
+        },
+        {
+          "id": "pp-4",
+          "label": "Verified exact 8 rows × 8 bits with zero errors",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Pixel Postcard Exchange",
+    "explanation": "When you send a picture over the internet, devices transmit binary numbers; not tiny pieces of paint. Today you will act as both the Encoder and the Decoder.",
+    "everydayExample": "Unit 4.2 Project. Decode a partner's hidden 8×8 binary postcard to reveal the picture, then encode your own 8×8 binary postcard to exchange in class.",
+    "keyRule": "Exact. Strict format validation catches missing bits immediately."
+  },
+  "workedExample": {
+    "title": "Worked Example: Pixel Postcard Exchange",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Decode an exact 8×8 binary string into a hidden picture and encode an original 8×8 binary postcard cleanly.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Exact. Strict format validation catches missing bits immediately.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think about shared rules (protocols) between sender and receiver.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

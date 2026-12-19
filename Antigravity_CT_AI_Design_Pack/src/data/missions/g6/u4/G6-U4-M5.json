@@ -1,0 +1,215 @@
+{
+  "missionId": "G6-U4-M5",
+  "lessonVersion": 1,
+  "title": "Capstone Demo Day",
+  "scenario": "You are ready for Demo Day. Assemble your complete 5-minute Capstone Pitch Board, live local demo plan, and Ethics Card; bringing together all four years of CT Quest (Grades 3–6) for your classroom exhibition and teacher rubric review.",
+  "objective": "Assemble and present a 5-minute Community Capstone pitch board, live local prototype demonstration, and transparent Ethics Card for teacher rubric assessment.",
+  "companion": "Kiko",
+  "connect": {
+    "story": "Over four years of CT Quest, you grew from everyday algorithms and pattern trees to simulations, cleaned datasets, real local classifiers, neural math, and ethical governance. Today you present your team's real community prototype with scientific honesty and civic care.",
+    "priorLink": "Full Grades 3–6 Capstone synthesis: Problem, ≥50 Real Observations, Local Prototype, ≥3 Risks & Safeguards, and Ethics Card.",
+    "predictionQuestion": "What earns top marks on a Responsible AI Capstone Demo Day rubric?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "A clear community problem, ≥50 verified de-identified real observations, working local demo, honest disclosure of 3+ limitations, and clear human oversight."
+      },
+      {
+        "id": "p2",
+        "text": "Claiming your prototype is a conscious super-AI with zero flaws."
+      },
+      {
+        "id": "p3",
+        "text": "Skipping the live test and hiding how data was collected."
+      }
+    ],
+    "predictionNote": "Responsible AI Innovator standard achieved. Evidence, transparency, humility, and human care define real innovation."
+  },
+  "offline": {
+    "summary": "Deliver your team's 5-minute live Capstone Pitch & Demo to classmates and teachers: 1 min Problem & Stakeholders, 1 min Real ≥50-Observation Evidence, 1.5 min Live Prototype Demo, 1.5 min Risks, Ethics Card & Q&A.",
+    "safetyNote": "Present anonymised team names/aliases and aggregate data only; no personal student details on public displays.",
+    "checklist": [
+      "Time your pitch to ~5 minutes with every teammate sharing a clear role.",
+      "Demonstrate your local prototype live (including at least 1 edge case honestly).",
+      "Display your printed A4 or in-app Pitch Board & Ethics Card for teacher rubric review."
+    ],
+    "recordingPrompt": "Record one highlight or teacher/peer question from your Capstone Demo Day presentation:",
+    "observationChips": [
+      "Presented our 5-minute pitch, ≥50 de-identified observation findings, and live local demo.",
+      "Shared our Ethics Card openly, including 3 tested limitations and our human-in-the-loop rule.",
+      "Completed all 4 grades of CT Quest with evidence stored cleanly in our local Skill Passport."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Printed A4 Pitch Boards & Ethics Cards (optional via Print button)",
+      "Capstone Demo Day 5-Criterion Rubric"
+    ],
+    "offlineInstructions": [
+      "Assess teams using the 5-criterion rubric: (1) Clear local problem & success metric, (2) Verified ≥50 de-identified real observations, (3) Working transparent local prototype, (4) ≥3 distinct tested risks & human safeguards, (5) Clear, honest 5-minute pitch & Ethics Card."
+    ],
+    "expectedSolutions": [
+      "q1 (Match 5-Minute Pitch Agenda): Match all 5 pitch segments to their exact evidence artifacts.",
+      "q2 (Capstone Phase 5 Pitch Board & Ethics Card): Complete Pitch Title (≥5 chars), 5-Minute Demo Summary (≥20 chars), Ethics Commitment (≥15 chars), and Human Oversight Rule (≥10 chars).",
+      "q3 & q4: Complete graduation reflection and 5-section Capstone Demo Day Pitch Board & Ethics Card saved locally for teacher review."
+    ],
+    "misconceptions": [
+      "Thinking a strong demo hides limitations; showing tested failure cases is actually the hallmark of engineering maturity."
+    ],
+    "differentiation": [
+      "Support: Use the Print Pitch Board (A4) button right inside the workbench to bring a clean handout to your team's presentation table.",
+      "Extension: Export your local Portfolio JSON backup in Settings so your team's work can be archived safely by your teacher."
+    ],
+    "review": "Teacher Review Required: Final Grade 6 Capstone Demo Day rubric assessment (Pitch, Live Demo, Ethics Card, Real Provenance).",
+    "noDeviceOption": "Present the printed or hand-drawn Pitch Board, live paper/object demo, and Ethics Card in class."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "match",
+      "prompt": "Organise your 5-Minute Capstone Demo Day Pitch by matching each presentation minute to its core evidence.",
+      "pairs": [
+        {
+          "id": "m1",
+          "left": "Minute 1: Empathize & Define",
+          "right": "Local challenge, anonymised stakeholder need & measurable success criterion"
+        },
+        {
+          "id": "m2",
+          "left": "Minute 2: Real Evidence",
+          "right": "≥50 de-identified observations, cleaning log & teacher-verified source note"
+        },
+        {
+          "id": "m3",
+          "left": "Minute 3–4: Live Local Demo",
+          "right": "Working transparent Tree, Simulation, or kNN prototype + Expected vs Actual"
+        },
+        {
+          "id": "m4",
+          "left": "Minute 5: Ethics Card & Q&A",
+          "right": "3+ failure/fairness risks, privacy commitment & human-in-the-loop rule"
+        }
+      ],
+      "hint": "Connect each time block of your 5-minute pitch to the exact capstone phase evidence it showcases.",
+      "feedback": {
+        "correct": "5-Minute Demo Day pitch structure ready.",
+        "incorrect": "Align Minutes 1, 2, 3–4, and 5 with Define -> Data -> Prototype Demo -> Ethics & Risks."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "capstone",
+      "prompt": "Capstone Phase 5 (Demo Day): Complete your Pitch Board & Ethics Card below; ready to present live and print on A4 for teacher rubric grading.",
+      "config": {
+        "phase": "demo",
+        "disclaimer": "Grade 6 Capstone Final Artifact: Teacher assesses live team presentation, genuine data provenance, working local demo, and Ethics Card using the classroom rubric."
+      },
+      "hint": "Fill in all 4 Demo Day sections clearly: Pitch Title (≥5 chars), 5-Minute Demo Summary (≥20 chars), Ethics Commitment (≥15 chars), and Human Oversight Rule (≥10 chars)."
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "CT Quest Graduation Reflection (Grades 3–6): What does being a 'Responsible AI Innovator' mean to you now as you move forward?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Being a Responsible AI Innovator means understanding the math behind tools, checking real evidence, protecting privacy, and keeping humans accountable.",
+        "I learned that simple transparent solutions, honest limitations, and inclusive design matter more than hype."
+      ],
+      "rubric": [
+        "Reflects personal growth across CT, data literacy, and responsible AI ethics",
+        "Uses clear, grounded, non-hype language"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Assemble your Final Grade 6 Capstone Pitch Board, Ethics Card & Rubric Summary (5–6 sections).",
+      "artifactKind": "capstone-pitch-board",
+      "minSteps": 5,
+      "maxSteps": 6,
+      "suggestedSteps": [
+        {
+          "id": "c5-1",
+          "label": "Problem & Criterion: Local community need + measurable 2-week target",
+          "icon": "step"
+        },
+        {
+          "id": "c5-2",
+          "label": "Verified Data: ≥50 real de-identified observations (zero PII)",
+          "icon": "check"
+        },
+        {
+          "id": "c5-3",
+          "label": "Live Local Prototype: Working rule/sim/kNN demo + test comparison",
+          "icon": "sun"
+        },
+        {
+          "id": "c5-4",
+          "label": "Tested Risks: ≥3 failure/fairness/accessibility risks disclosed openly",
+          "icon": "sprout"
+        },
+        {
+          "id": "c5-5",
+          "label": "Ethics Card & Human Rule: Transparent consent & human review authority",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Capstone Demo Day",
+    "explanation": "Over four years of CT Quest, you grew from everyday algorithms and pattern trees to simulations, cleaned datasets, real local classifiers, neural math, and ethical governance. Today you present your team's real community prototype with scientific honesty and civic care.",
+    "everydayExample": "You are ready for Demo Day. Assemble your complete 5-minute Capstone Pitch Board, live local demo plan, and Ethics Card; bringing together all four years of CT Quest (Grades 3–6) for your classroom exhibition and teacher rubric review.",
+    "keyRule": "Responsible AI Innovator standard achieved. Evidence, transparency, humility, and human care define real innovation."
+  },
+  "workedExample": {
+    "title": "Worked Example: Capstone Demo Day",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Assemble and present a 5-minute Community Capstone pitch board, live local prototype demonstration, and transparent Ethics Card for teacher rubric assessment.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Responsible AI Innovator standard achieved. Evidence, transparency, humility, and human care define real innovation.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Connect each time block of your 5-minute pitch to the exact capstone phase evidence it showcases.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

@@ -1,0 +1,416 @@
+{
+  "missionId": "G4-U3-M4",
+  "lessonVersion": 1,
+  "title": "Training Dataset Builder",
+  "scenario": "Unit 4.3 Project. Curate 15 diverse examples of local fruits & leaves across different angles and lighting so a peer; or future classifier; learns the real category.",
+  "objective": "Curate a 15-example training dataset covering multiple angles and lighting conditions and justify why variety improves generalisation.",
+  "companion": "Binni",
+  "connect": {
+    "story": "If you copy the exact same drawing 15 times, you do not have a rich dataset; you just have 15 copies of one view. Real training sets need genuine variety.",
+    "priorLink": "Unit 4.3 Capstone: preparing diverse non-personal training data (bridging to Grade 5 ML).",
+    "predictionQuestion": "Which set of 15 leaf examples teaches a classifier better?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "15 varied leaves shown from front, side, and top views in both bright and shaded light."
+      },
+      {
+        "id": "p2",
+        "text": "15 identical photocopies of the exact same single leaf."
+      },
+      {
+        "id": "p3",
+        "text": "Only 2 drawings and 13 blank cards."
+      }
+    ],
+    "predictionNote": "Correct. Variety in angle, size, and lighting helps a learner recognise new examples in the real world."
+  },
+  "offline": {
+    "summary": "Draw 15 varied hand-drawn example cards of ONE safe classroom category (e.g., 'Cup', 'Leaf', or 'Triangle') from different sizes, angles, and styles so a classmate can guess the category rule.",
+    "safetyNote": "Draw everyday objects or leaves only; never photos of classmates.",
+    "checklist": [
+      "Pick one safe category (e.g., Leaf, Drinking Cup, or School Chair).",
+      "Draw 15 varied examples (big/small, front/side/top, tilted, shaded).",
+      "Show your deck to a partner and check whether they spot the shared category and any missing variations."
+    ],
+    "recordingPrompt": "Record how you added variety to your 15 hand-drawn cards:",
+    "observationChips": [
+      "Included front, side, and top-down views of our category.",
+      "Drew both bright and shaded examples plus large and small sizes.",
+      "Variety stopped my partner from thinking all leaves look identical."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "15 small drawing cards per learner or pair",
+      "Pencils/crayons"
+    ],
+    "offlineInstructions": [
+      "Have learners audit each other's 15-card decks for duplicate views vs. genuine variety."
+    ],
+    "expectedSolutions": [
+      "q1: 'Covering multiple sizes, angles, and lighting conditions so the learner handles new real-world inputs'.",
+      "q2 (Dataset Builder): Select 15 cards spanning all 3 angles (front, side, top) and both lighting conditions (bright, shade).",
+      "q3 (Audit Sort): Good Dataset Practice vs. Weak Dataset Practice."
+    ],
+    "misconceptions": [
+      "Thinking 'more copies of the exact same example' equals better training data."
+    ],
+    "differentiation": [
+      "Support: Watch the live 'Angles covered: X/3' and 'Lighting covered: X/2' counters as you pick cards.",
+      "Extension: Count how many cards belong to each angle to check balance."
+    ],
+    "review": "Confirm learner curates 15 diverse examples covering all 3 angles and both lightings.",
+    "noDeviceOption": "Draw and audit the 15-card varied deck on index cards."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why are 15 DIFFERENT views of a mango better training data than 15 identical copies of one mango photo?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Varied angles, sizes, and lighting prepare the learner for different new examples it has not seen yet."
+        },
+        {
+          "id": "b",
+          "text": "Identical copies are always better because they never change."
+        },
+        {
+          "id": "c",
+          "text": "Variety makes computers forget."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think about what happens when a brand-new fruit arrives tilted sideways or in shade.",
+      "feedback": {
+        "correct": "Correct. Genuine variety helps learners generalise to new real-world examples.",
+        "incorrect": "15 identical copies only teach one single view; variety teaches the real category."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "classifier-demo",
+      "prompt": "Curate a 15-card training dataset of Garden Leaves & Fruits covering ALL 3 angles (front, side, top) and BOTH lighting conditions (bright, shade).",
+      "config": {
+        "mode": "dataset-builder",
+        "simulationBanner": "Dataset Inventory Builder: Select 15 varied non-personal classroom cards below and watch your angle and lighting coverage counters.",
+        "targetCount": 15,
+        "minAngles": 3,
+        "minLighting": 2,
+        "datasetOptions": [
+          {
+            "id": "d01",
+            "label": "Mango #1 (Ripe yellow)",
+            "category": "fruit",
+            "angle": "front",
+            "lighting": "bright",
+            "varietyTag": "colour"
+          },
+          {
+            "id": "d02",
+            "label": "Mango #2 (Tilted sideways)",
+            "category": "fruit",
+            "angle": "side",
+            "lighting": "bright",
+            "varietyTag": "angle"
+          },
+          {
+            "id": "d03",
+            "label": "Mango #3 (Stem top view)",
+            "category": "fruit",
+            "angle": "top",
+            "lighting": "bright",
+            "varietyTag": "angle"
+          },
+          {
+            "id": "d04",
+            "label": "Mango #4 (Afternoon shade)",
+            "category": "fruit",
+            "angle": "front",
+            "lighting": "shade",
+            "varietyTag": "light"
+          },
+          {
+            "id": "d05",
+            "label": "Mango #5 (Green raw mango)",
+            "category": "fruit",
+            "angle": "side",
+            "lighting": "shade",
+            "varietyTag": "colour"
+          },
+          {
+            "id": "d06",
+            "label": "Guava #1 (Whole front)",
+            "category": "fruit",
+            "angle": "front",
+            "lighting": "bright",
+            "varietyTag": "shape"
+          },
+          {
+            "id": "d07",
+            "label": "Guava #2 (Side profile)",
+            "category": "fruit",
+            "angle": "side",
+            "lighting": "bright",
+            "varietyTag": "angle"
+          },
+          {
+            "id": "d08",
+            "label": "Guava #3 (Top crown view)",
+            "category": "fruit",
+            "angle": "top",
+            "lighting": "shade",
+            "varietyTag": "light"
+          },
+          {
+            "id": "d09",
+            "label": "Neem Leaf #1 (Flat front)",
+            "category": "leaf",
+            "angle": "front",
+            "lighting": "bright",
+            "varietyTag": "shape"
+          },
+          {
+            "id": "d10",
+            "label": "Neem Leaf #2 (Curved side)",
+            "category": "leaf",
+            "angle": "side",
+            "lighting": "shade",
+            "varietyTag": "angle"
+          },
+          {
+            "id": "d11",
+            "label": "Neem Leaf #3 (Overhead cluster)",
+            "category": "leaf",
+            "angle": "top",
+            "lighting": "bright",
+            "varietyTag": "angle"
+          },
+          {
+            "id": "d12",
+            "label": "Peepal Leaf #1 (Heart front)",
+            "category": "leaf",
+            "angle": "front",
+            "lighting": "shade",
+            "varietyTag": "shape"
+          },
+          {
+            "id": "d13",
+            "label": "Peepal Leaf #2 (Side edge)",
+            "category": "leaf",
+            "angle": "side",
+            "lighting": "bright",
+            "varietyTag": "angle"
+          },
+          {
+            "id": "d14",
+            "label": "Peepal Leaf #3 (Top vein view)",
+            "category": "leaf",
+            "angle": "top",
+            "lighting": "shade",
+            "varietyTag": "light"
+          },
+          {
+            "id": "d15",
+            "label": "Hibiscus Leaf #1 (Bright front)",
+            "category": "leaf",
+            "angle": "front",
+            "lighting": "bright",
+            "varietyTag": "colour"
+          },
+          {
+            "id": "d16",
+            "label": "Hibiscus Leaf #2 (Shaded side)",
+            "category": "leaf",
+            "angle": "side",
+            "lighting": "shade",
+            "varietyTag": "light"
+          },
+          {
+            "id": "d17",
+            "label": "Banana #1 (Curved side)",
+            "category": "fruit",
+            "angle": "side",
+            "lighting": "bright",
+            "varietyTag": "shape"
+          },
+          {
+            "id": "d18",
+            "label": "Banana #2 (Shaded top)",
+            "category": "fruit",
+            "angle": "top",
+            "lighting": "shade",
+            "varietyTag": "light"
+          }
+        ]
+      },
+      "hint": "Select any 15 cards that include at least one front, one side, one top view, and both bright and shade lighting."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "sort-pattern",
+      "prompt": "Independent challenge: sort these 4 dataset habits into 'Strong Dataset Practice' vs. 'Weak Dataset Practice'.",
+      "config": {
+        "mode": "sort",
+        "attributeName": "dataset quality",
+        "categories": [
+          {
+            "id": "strong",
+            "label": "Strong Dataset Practice"
+          },
+          {
+            "id": "weak",
+            "label": "Weak Dataset Practice"
+          }
+        ],
+        "items": [
+          {
+            "id": "p1",
+            "label": "Include front, side, and top angles",
+            "attributes": {
+              "q": "strong"
+            },
+            "allowedCategories": [
+              "strong"
+            ]
+          },
+          {
+            "id": "p2",
+            "label": "Check every label carefully for typos",
+            "attributes": {
+              "q": "strong"
+            },
+            "allowedCategories": [
+              "strong"
+            ]
+          },
+          {
+            "id": "p3",
+            "label": "Copy the exact same photo 15 times",
+            "attributes": {
+              "q": "weak"
+            },
+            "allowedCategories": [
+              "weak"
+            ]
+          },
+          {
+            "id": "p4",
+            "label": "Leave out all shaded or green examples",
+            "attributes": {
+              "q": "weak"
+            },
+            "allowedCategories": [
+              "weak"
+            ]
+          }
+        ]
+      },
+      "hint": "Strong datasets have accurate labels and genuine variety across conditions."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Explain why your 15-example dataset included different angles and lighting conditions.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Including front, side, top views and both bright and shaded light helps the learner recognise objects in real classrooms.",
+        "Leaving out green mangoes or shaded leaves would cause blind spots later."
+      ],
+      "rubric": [
+        "Connects angle/lighting variety to real-world recognition"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Unit 4.3 Capstone Artifact: Build your Diverse Training Dataset Inventory Card (4–5 steps).",
+      "artifactKind": "dataset-card",
+      "minSteps": 4,
+      "maxSteps": 5,
+      "suggestedSteps": [
+        {
+          "id": "ds-1",
+          "label": "Category chosen: Safe non-personal leaves & fruits",
+          "icon": "sprout"
+        },
+        {
+          "id": "ds-2",
+          "label": "15 varied examples curated (no duplicates)",
+          "icon": "check"
+        },
+        {
+          "id": "ds-3",
+          "label": "All 3 angles (front, side, top) represented",
+          "icon": "step"
+        },
+        {
+          "id": "ds-4",
+          "label": "Both bright daylight & shade lighting covered",
+          "icon": "sun"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Training Dataset Builder",
+    "explanation": "If you copy the exact same drawing 15 times, you do not have a rich dataset; you just have 15 copies of one view. Real training sets need genuine variety.",
+    "everydayExample": "Unit 4.3 Project. Curate 15 diverse examples of local fruits & leaves across different angles and lighting so a peer; or future classifier; learns the real category.",
+    "keyRule": "Correct. Variety in angle, size, and lighting helps a learner recognise new examples in the real world."
+  },
+  "workedExample": {
+    "title": "Worked Example: Training Dataset Builder",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Curate a 15-example training dataset covering multiple angles and lighting conditions and justify why variety improves generalisation.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Variety in angle, size, and lighting helps a learner recognise new examples in the real world.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think about what happens when a brand-new fruit arrives tilted sideways or in shade.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

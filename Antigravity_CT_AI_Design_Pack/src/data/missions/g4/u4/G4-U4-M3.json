@@ -1,0 +1,266 @@
+{
+  "missionId": "G4-U4-M3",
+  "lessonVersion": 1,
+  "title": "Kindness & Digital Footprints",
+  "scenario": "Tara is tracing how a single shared message can be copied or screenshotted. Practice choosing kind responses and understanding how digital copies persist.",
+  "objective": "Choose empathetic responses to fictional online messages and explain accurately how shared copies can persist beyond deleting one original post.",
+  "companion": "Tara",
+  "connect": {
+    "story": "Every message, comment, or picture shared online can be copied, saved, or forwarded by others; so even if you delete your own copy, other copies may still exist.",
+    "priorLink": "TWAU / Value Education: empathy, kindness, and responsibility in community spaces.",
+    "predictionQuestion": "If someone posts an unkind joke in a group chat and deletes it 5 minutes later, is it guaranteed to be gone forever?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "No; someone else may have already seen it, saved a screenshot, or forwarded a copy."
+      },
+      {
+        "id": "p2",
+        "text": "Yes; deleting a message erases everyone's memory and screenshots."
+      },
+      {
+        "id": "p3",
+        "text": "Unkind messages online do not affect real people's feelings."
+      }
+    ],
+    "predictionNote": "Accurate. While some online data can expire or be deleted, copies made by others can persist; so pausing to be kind BEFORE sending is best."
+  },
+  "offline": {
+    "summary": "Pass a paper 'message' across 4 classmates where each student copies one word onto a sticky note; showing physically why tearing up the original note still leaves copies behind.",
+    "safetyNote": "Use strictly positive or fictional neutral messages in the classroom demonstration.",
+    "checklist": [
+      "Trace how one original card became 3 copied slips.",
+      "Discuss the difference between deleting your copy vs. copies others saved.",
+      "Practice turning an unkind fictional reply into a kind, helpful reply."
+    ],
+    "recordingPrompt": "Record one takeaway from the paper-copy footprint activity:",
+    "observationChips": [
+      "Deleting the original post does not erase copies or screenshots others made.",
+      "Real people with real feelings sit behind every screen.",
+      "Before sending, ask: Is it true, kind, and safe if copied?"
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Blank paper slips for copy-persistence demo",
+      "Fictional message prompt cards"
+    ],
+    "offlineInstructions": [
+      "Distinguish carefully between 'copies can persist after sharing' (accurate!) and exaggerated fear claims that every single click lives forever."
+    ],
+    "expectedSolutions": [
+      "q1: 'Copies or screenshots made by others can persist even after you delete your post'.",
+      "q2 (Kindness & Footprint Decisions): Choose empathetic, respectful, and safe-copy decisions for all 4 fictional messages.",
+      "q3 (Sort): Positive Digital Footprint vs. Risky / Unkind Action."
+    ],
+    "misconceptions": [
+      "Thinking online comments do not hurt real classmates or that deleting always removes every copy."
+    ],
+    "differentiation": [
+      "Support: Use the 3-question test: True? Kind? Safe to copy?",
+      "Extension: Discuss asking permission before sharing a friend's artwork or photo."
+    ],
+    "review": "Teacher Review Required: verify age-appropriate kindness reasoning and accurate understanding of copy persistence.",
+    "noDeviceOption": "Complete the Kindness & Copy-Map scenario worksheet on paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why should you pause and think before sending a message or photo online?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because real people read it, and others can copy or screenshot it even if you delete your copy later."
+        },
+        {
+          "id": "b",
+          "text": "Because computers automatically fix unkind messages."
+        },
+        {
+          "id": "c",
+          "text": "Because nobody else can ever save a copy of a shared post."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think about what happens once another person saves a copy or screenshot.",
+      "feedback": {
+        "correct": "Well reasoned. Pausing for kindness and safety protects both you and others.",
+        "incorrect": "Once shared, other people can copy or screenshot a message; and real people's feelings matter."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "privacy",
+      "prompt": "Sort these 4 fictional online actions into 'Kind & Footprint-Safe' vs. 'Unkind or Risky to Share'.",
+      "config": {
+        "mode": "classify",
+        "categories": [
+          {
+            "id": "kind",
+            "label": "Kind & Footprint-Safe"
+          },
+          {
+            "id": "risky",
+            "label": "Unkind or Risky to Share"
+          }
+        ],
+        "cards": [
+          {
+            "id": "k1",
+            "text": "Complimenting a classmate's butterfly drawing with permission",
+            "expectedCategory": "kind",
+            "explanation": "Encouraging words build a positive, kind community."
+          },
+          {
+            "id": "k2",
+            "text": "Posting an embarrassing photo of a friend without asking",
+            "expectedCategory": "risky",
+            "explanation": "Always ask permission; shared photos can be copied and hurt real feelings."
+          },
+          {
+            "id": "k3",
+            "text": "Typing a rude reply when frustrated in a game",
+            "expectedCategory": "risky",
+            "explanation": "Pause and cool off instead; unkind words hurt real people and leave a footprint."
+          },
+          {
+            "id": "k4",
+            "text": "Asking a trusted adult for help if someone sends a mean message",
+            "expectedCategory": "kind",
+            "explanation": "Telling a teacher or parent is the safe, smart response to unkind messages."
+          }
+        ]
+      },
+      "hint": "Ask: does this respect permission, protect feelings, and stay safe if copied?"
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "choice",
+      "prompt": "Independent challenge: a fictional friend makes a spelling mistake in a class science forum. Which reply is kind AND constructive?",
+      "options": [
+        {
+          "id": "a",
+          "text": "'Great observation about the rain gauge. Just a small note; we spell it millimeter.'"
+        },
+        {
+          "id": "b",
+          "text": "'Haha, learn to spell before posting.'"
+        },
+        {
+          "id": "c",
+          "text": "Screenshot the mistake and send it to another group to laugh."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Choose the reply that respects the person while helping gently.",
+      "feedback": {
+        "correct": "Thoughtful and respectful. Helpful feedback focuses on the idea without teasing.",
+        "incorrect": "Teasing or sharing screenshots of mistakes hurts classmates and leaves an unkind footprint."
+      }
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Explain in your own words (or pick a card) why deleting a post does not always erase every copy.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Even when I delete my original post, someone who saw it earlier could have saved a copy or screenshot.",
+        "Checking 'Is it kind, true, and permitted?' before posting protects everyone."
+      ],
+      "rubric": [
+        "Explains copy persistence accurately",
+        "Links to pausing for kindness before sharing"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Kindness & Digital Footprint Decision Map (3–4 steps).",
+      "artifactKind": "detective-poster",
+      "minSteps": 3,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "kf-1",
+          "label": "Pause: Remember real people sit behind screens",
+          "icon": "sun"
+        },
+        {
+          "id": "kf-2",
+          "label": "Ask Permission before sharing anyone's work or photo",
+          "icon": "check"
+        },
+        {
+          "id": "kf-3",
+          "label": "Check Copy Persistence: Safe even if copied later?",
+          "icon": "step"
+        },
+        {
+          "id": "kf-4",
+          "label": "Tell a trusted adult if an unkind message appears",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Kindness & Digital Footprints",
+    "explanation": "Every message, comment, or picture shared online can be copied, saved, or forwarded by others; so even if you delete your own copy, other copies may still exist.",
+    "everydayExample": "Tara is tracing how a single shared message can be copied or screenshotted. Practice choosing kind responses and understanding how digital copies persist.",
+    "keyRule": "Accurate. While some online data can expire or be deleted, copies made by others can persist; so pausing to be kind BEFORE sending is best."
+  },
+  "workedExample": {
+    "title": "Worked Example: Kindness & Digital Footprints",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Choose empathetic responses to fictional online messages and explain accurately how shared copies can persist beyond deleting one original post.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Accurate. While some online data can expire or be deleted, copies made by others can persist; so pausing to be kind BEFORE sending is best.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think about what happens once another person saves a copy or screenshot.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

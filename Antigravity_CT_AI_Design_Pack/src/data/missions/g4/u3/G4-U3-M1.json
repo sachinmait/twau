@@ -1,0 +1,375 @@
+{
+  "missionId": "G4-U3-M1",
+  "lessonVersion": 1,
+  "title": "Rule-Based Robot",
+  "scenario": "Binni programmed a rigid rule robot: 'IF it can fly → Bird.' Watch what happens when a Penguin and a Bat walk into the lab; then find a better rule.",
+  "objective": "Test rigid classification rules against real counterexamples (penguin, bat) and discover why single-feature rules break down on exceptions.",
+  "companion": "Binni",
+  "connect": {
+    "story": "Traditional programming uses strict IF rules written by humans. That works great for math or traffic lights; but living animals have surprising exceptions.",
+    "priorLink": "TWAU / Science: animal habitats and biological features of birds vs. mammals.",
+    "predictionQuestion": "If a robot uses the rigid rule 'IF it can fly → Bird', what two mistakes will it make on a Penguin and a Bat?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "It wrongly calls the Bat a Bird and wrongly says the Penguin is Not a Bird."
+      },
+      {
+        "id": "p2",
+        "text": "It gets both right automatically."
+      },
+      {
+        "id": "p3",
+        "text": "Penguins can fly high in the sky."
+      }
+    ],
+    "predictionNote": "Correct. Counterexamples like Penguins (flightless birds) and Bats (flying mammals) expose weak rigid rules immediately."
+  },
+  "offline": {
+    "summary": "Sort 8 printed animal cards (Sparrow, Crow, Penguin, Ostrich, Bat, Butterfly, Cow, Fish) using rigid rule strips written on paper and note every counterexample.",
+    "safetyNote": "Tabletop card sorting activity.",
+    "checklist": [
+      "Test the rigid rule 'Can fly → Bird' across all 8 cards and count mistakes.",
+      "List the counterexamples that broke the rule (Penguin, Ostrich, Bat, Butterfly).",
+      "Test a revised rule ('Has feathers → Bird') and check if any counterexamples remain."
+    ],
+    "recordingPrompt": "Record one counterexample that broke your first rigid rule:",
+    "observationChips": [
+      "Bat broke 'Can fly → Bird' because bats fly yet are mammals.",
+      "Penguin broke 'Can fly → Bird' because penguins cannot fly yet are birds.",
+      "Changing the rule to 'Has feathers' fixed all 6 test animals."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "8 animal feature cards (Sparrow, Crow, Penguin, Bat, Butterfly, Cat)"
+    ],
+    "offlineInstructions": [
+      "Guide learners to test 'Can fly', 'Lays eggs' (breaks on Butterfly/Fish/Platypus!), and 'Has feathers' systematically.",
+      "Highlight how real-world categories often have too many edge cases for simple hand-written rules; motivating learning from examples."
+    ],
+    "expectedSolutions": [
+      "q1: 'Penguin (bird that cannot fly) and Bat (mammal that can fly)'.",
+      "q2 (Rule Tester): Test 'Can fly' (fails on Penguin & Bat), 'Lays eggs' (fails on Butterfly), then select 'Has feathers → Bird' (6/6 accurate on this test set!).",
+      "q3 (Counterexample Sort): Counterexamples to 'Can fly → Bird' = Penguin, Ostrich, Bat, Butterfly; Follows 'Can fly → Bird' = Sparrow, Eagle."
+    ],
+    "misconceptions": [
+      "Assuming one single rule always works for every real-world concept (like telling apart all photos of cats vs dogs)."
+    ],
+    "differentiation": [
+      "Support: Try 'Can fly' first so the Counterexample badges light up in the table.",
+      "Extension: Ask how you would write a rigid rule to recognise a handwritten digit '4'; hard."
+    ],
+    "review": "Confirm learner tests counterexamples and explains why rigid rules struggled.",
+    "noDeviceOption": "Complete the 3-rule comparison table on paper with animal cards."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why did the rigid rule 'IF it can fly → Bird' fail when classifying animals?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because some birds cannot fly (like Penguins) and some non-birds can fly (like Bats and Butterflies)."
+        },
+        {
+          "id": "b",
+          "text": "Because no birds can fly."
+        },
+        {
+          "id": "c",
+          "text": "Because computers cannot read words."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think about Penguins and Bats.",
+      "feedback": {
+        "correct": "Correct. Exceptions (counterexamples) quickly break overly simple rigid rules.",
+        "incorrect": "Remember our counterexamples: Penguins are birds that cannot fly, and Bats fly without being birds."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "rule-vs-example",
+      "prompt": "Test different rigid rules on our 6 test animals (including Penguin, Bat, and Butterfly) to see which rule handles the exceptions best.",
+      "config": {
+        "mode": "rule-test",
+        "targetLabel": "Bird",
+        "animals": [],
+        "rules": [
+          {
+            "id": "r-fly",
+            "label": "Rule A: IF Can Fly → Bird",
+            "featureKey": "canFly"
+          },
+          {
+            "id": "r-eggs",
+            "label": "Rule B: IF Lays Eggs → Bird",
+            "featureKey": "laysEggs"
+          },
+          {
+            "id": "r-feathers",
+            "label": "Rule C: IF Has Feathers → Bird",
+            "featureKey": "hasFeathers"
+          }
+        ],
+        "expectedBestRuleId": "r-feathers",
+        "testAnimals": [
+          {
+            "id": "sparrow",
+            "name": "House Sparrow",
+            "trueLabel": "Bird",
+            "features": {
+              "hasFeathers": true,
+              "canFly": true,
+              "laysEggs": true,
+              "hasBeak": true
+            }
+          },
+          {
+            "id": "penguin",
+            "name": "Penguin",
+            "trueLabel": "Bird",
+            "features": {
+              "hasFeathers": true,
+              "canFly": false,
+              "laysEggs": true,
+              "hasBeak": true
+            }
+          },
+          {
+            "id": "bat",
+            "name": "Fruit Bat",
+            "trueLabel": "Not Bird",
+            "features": {
+              "hasFeathers": false,
+              "canFly": true,
+              "laysEggs": false,
+              "hasBeak": false
+            }
+          },
+          {
+            "id": "butterfly",
+            "name": "Butterfly",
+            "trueLabel": "Not Bird",
+            "features": {
+              "hasFeathers": false,
+              "canFly": true,
+              "laysEggs": true,
+              "hasBeak": false
+            }
+          },
+          {
+            "id": "ostrich",
+            "name": "Ostrich",
+            "trueLabel": "Bird",
+            "features": {
+              "hasFeathers": true,
+              "canFly": false,
+              "laysEggs": true,
+              "hasBeak": true
+            }
+          },
+          {
+            "id": "cat",
+            "name": "Neighbourhood Cat",
+            "trueLabel": "Not Bird",
+            "features": {
+              "hasFeathers": false,
+              "canFly": false,
+              "laysEggs": false,
+              "hasBeak": false
+            }
+          }
+        ]
+      },
+      "hint": "Try Rule A first to see Penguin and Bat fail, try Rule B to see Butterfly fail, then test Rule C (Has Feathers)."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "sort-pattern",
+      "prompt": "Independent challenge: sort these 6 animals into 'Breaks the Can-Fly Rule (Counterexample)' vs. 'Matches the Can-Fly Rule'.",
+      "config": {
+        "mode": "sort",
+        "attributeName": "can-fly rule test",
+        "categories": [
+          {
+            "id": "breaks",
+            "label": "Breaks 'Can Fly → Bird' Rule"
+          },
+          {
+            "id": "matches",
+            "label": "Matches 'Can Fly → Bird' Rule"
+          }
+        ],
+        "items": [
+          {
+            "id": "peng",
+            "label": "Penguin (Bird, cannot fly)",
+            "attributes": {
+              "r": "breaks"
+            },
+            "allowedCategories": [
+              "breaks"
+            ]
+          },
+          {
+            "id": "ost",
+            "label": "Ostrich (Bird, cannot fly)",
+            "attributes": {
+              "r": "breaks"
+            },
+            "allowedCategories": [
+              "breaks"
+            ]
+          },
+          {
+            "id": "bat",
+            "label": "Bat (Mammal, can fly)",
+            "attributes": {
+              "r": "breaks"
+            },
+            "allowedCategories": [
+              "breaks"
+            ]
+          },
+          {
+            "id": "bfly",
+            "label": "Butterfly (Insect, can fly)",
+            "attributes": {
+              "r": "breaks"
+            },
+            "allowedCategories": [
+              "breaks"
+            ]
+          },
+          {
+            "id": "crow",
+            "label": "Crow (Bird, can fly)",
+            "attributes": {
+              "r": "matches"
+            },
+            "allowedCategories": [
+              "matches"
+            ]
+          },
+          {
+            "id": "dog",
+            "label": "Dog (Mammal, cannot fly)",
+            "attributes": {
+              "r": "matches"
+            },
+            "allowedCategories": [
+              "matches"
+            ]
+          }
+        ]
+      },
+      "hint": "Notice: Dog is NOT a bird and cannot fly, so 'Can Fly → Bird' actually gets Dog right. Penguin, Ostrich, Bat, and Butterfly are the counterexamples."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Explain one counterexample that broke the 'Can Fly → Bird' rule and how revising the rule fixed it.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Penguin broke 'Can Fly → Bird' because penguins are birds that swim instead of fly; 'Has Feathers' included penguins and excluded bats.",
+        "Single rigid rules can fail whenever nature has surprising exceptions."
+      ],
+      "rubric": [
+        "Names a real counterexample (Penguin/Ostrich/Bat/Butterfly)",
+        "Explains the rule revision"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Counterexamples & Revised Rule Card (3–4 steps).",
+      "artifactKind": "dataset-card",
+      "minSteps": 3,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "re-1",
+          "label": "Test Rule A: Can Fly → Bird",
+          "icon": "step"
+        },
+        {
+          "id": "re-2",
+          "label": "Spot Counterexamples: Penguin, Ostrich, Bat, Butterfly",
+          "icon": "check"
+        },
+        {
+          "id": "re-3",
+          "label": "Revise to Rule C: Has Feathers → Bird",
+          "icon": "sprout"
+        },
+        {
+          "id": "re-4",
+          "label": "Note: Complex tasks may need many examples, not one rule.",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Rule-Based Robot",
+    "explanation": "Traditional programming uses strict IF rules written by humans. That works great for math or traffic lights; but living animals have surprising exceptions.",
+    "everydayExample": "Binni programmed a rigid rule robot: 'IF it can fly → Bird.' Watch what happens when a Penguin and a Bat walk into the lab; then find a better rule.",
+    "keyRule": "Correct. Counterexamples like Penguins (flightless birds) and Bats (flying mammals) expose weak rigid rules immediately."
+  },
+  "workedExample": {
+    "title": "Worked Example: Rule-Based Robot",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Test rigid classification rules against real counterexamples (penguin, bat) and discover why single-feature rules break down on exceptions.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Counterexamples like Penguins (flightless birds) and Bats (flying mammals) expose weak rigid rules immediately.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think about Penguins and Bats.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

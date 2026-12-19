@@ -1,0 +1,323 @@
+{
+  "missionId": "G5-U2-M3",
+  "lessonVersion": 1,
+  "title": "Data Storytelling",
+  "scenario": "With `sample-data.csv` honestly cleaned, visualise the cleaned classroom audit trend and craft three evidence-backed recommendations for your school.",
+  "objective": "Plot cleaned audit measurements, quantify trends accurately, and translate cleaned evidence into practical, honest school recommendations.",
+  "companion": "Nila",
+  "connect": {
+    "story": "Numbers alone rarely change habits; data storytelling pairs a clear, honest chart with specific actions supported directly by the measurements.",
+    "priorLink": "Science / Social Studies: interpreting bar graphs, resource conservation, and persuasive evidence.",
+    "predictionQuestion": "Which recommendation is strongly backed by our cleaned 10-day audit (mean fan use 148.3 min, peak Day 6 = 230 min on a 35°C day)?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Open cross-ventilation windows on hotter >32°C afternoons and assign a fan-switch monitor at recess to cut idle runtime."
+      },
+      {
+        "id": "p2",
+        "text": "Ban all thermometers because Day 4 had a typo."
+      },
+      {
+        "id": "p3",
+        "text": "Claim the classroom reached 73.7°C on average."
+      }
+    ],
+    "predictionNote": "Strong evidence-based recommendation. It uses the cleaned data directly and targets peak afternoon usage."
+  },
+  "offline": {
+    "summary": "Present your cleaned audit chart and three practical school conservation recommendations to classmates or school staff, stating both what the data shows and what it does NOT prove.",
+    "safetyNote": "Share constructive room-level suggestions; never single out or blame individual students.",
+    "checklist": [
+      "Highlight the highest valid day (Day 6: 230 min fan, 35°C, 3.8 kg waste) and lowest valid day (Day 7: 110 min, 28°C, 1.9 kg).",
+      "Write 3 specific, measurable recommendations linked to the cleaned numbers.",
+      "Note one limitation (e.g., 10 days from one classroom may not represent winter months)."
+    ],
+    "recordingPrompt": "Write one recommendation your team shared with the class:",
+    "observationChips": [
+      "On hotter days (33–35°C), fan use jumped from ~120 min to 180–230 min.",
+      "Waste peaked at 3.8 kg on Day 6; placing a paper-reuse tray could reduce dry waste.",
+      "Limitation: 10 school days in Classroom A is a small sample; we should audit a full month."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Chart paper or projector for 2-minute group data story pitch"
+    ],
+    "offlineInstructions": [
+      "Guide learners to cite exact cleaned numbers and units rather than vague claims like 'fans ran a lot'."
+    ],
+    "expectedSolutions": [
+      "q1: 'Cleaned fan minutes correlate with hotter classroom temperatures (Day 6: 35°C -> 230 min; Day 7: 28°C -> 110 min)'.",
+      "q2 (Cleaned Fan Runtime Chart): Peak = Day 6 (230 min), Lowest = Day 7 (110 min), Range = 120 min.",
+      "q3 (Cleaned Waste Audit Chart): Review/adjust classroom waste values and select the evidence-backed recommendation."
+    ],
+    "misconceptions": [
+      "Overgeneralizing a 10-day single-room audit to claim year-round schoolwide proof."
+    ],
+    "differentiation": [
+      "Support: Read the Highest and Average tiles beneath each chart before picking your recommendation.",
+      "Extension: Compute the percentage reduction in mean temperature after removing the 500°C typo."
+    ],
+    "review": "Teacher Review Required: review the learner's Data Storytelling Report artifact and check that all 3 recommendations cite cleaned metrics.",
+    "noDeviceOption": "Draw the cleaned Day 1–10 bar chart on chart paper and write 3 numbered recommendations beneath it."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why should a data story state its sample limitation (e.g., '10 days in Classroom A') alongside its recommendations?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Honest reporting helps school leaders know how far the evidence stretches and when to collect more data."
+        },
+        {
+          "id": "b",
+          "text": "To make the report look weak."
+        },
+        {
+          "id": "c",
+          "text": "Because charts never have limitations."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think: Would 10 hot summer days tell you how much fan runtime happens in winter?",
+      "feedback": {
+        "correct": "Correct. Stating scope and limitations makes your data story MORE trustworthy.",
+        "incorrect": "Good data scientists always state what their dataset covers; and what it does not cover."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "chart",
+      "prompt": "Explore the cleaned valid `fan_minutes` values from `sample-data.csv` (Day 3 missing & Day 5 duplicate excluded) and pick the accurate quantitative insight.",
+      "config": {
+        "title": "Cleaned Classroom A Fan Runtime (Valid Recorded Days)",
+        "xLabel": "Day",
+        "yLabel": "Fan Runtime",
+        "unit": "min",
+        "editableValues": false,
+        "initialRows": [
+          {
+            "id": "d1",
+            "label": "Day 1 (29°C)",
+            "value": 120
+          },
+          {
+            "id": "d2",
+            "label": "Day 2 (30°C)",
+            "value": 135
+          },
+          {
+            "id": "d4",
+            "label": "Day 4",
+            "value": 145
+          },
+          {
+            "id": "d5",
+            "label": "Day 5 (33°C)",
+            "value": 180
+          },
+          {
+            "id": "d6",
+            "label": "Day 6 (35°C)",
+            "value": 230
+          },
+          {
+            "id": "d7",
+            "label": "Day 7 (28°C)",
+            "value": 110
+          },
+          {
+            "id": "d8",
+            "label": "Day 8 (29°C)",
+            "value": 125
+          },
+          {
+            "id": "d9",
+            "label": "Day 9 (32°C)",
+            "value": 150
+          },
+          {
+            "id": "d10",
+            "label": "Day 10 (31°C)",
+            "value": 140
+          }
+        ],
+        "questionPrompt": "Which quantitative conclusion accurately matches the cleaned fan runtime chart?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "Fan runtime peaked at 230 min on the hottest day (Day 6, 35°C) and dipped to 110 min on the coolest day (Day 7, 28°C)."
+          },
+          {
+            "id": "b",
+            "text": "Fan runtime stayed identical every single day."
+          },
+          {
+            "id": "c",
+            "text": "Day 7 used more electricity than Day 6."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Compare the tallest bar (Day 6 = 230 min at 35°C) with the shortest bar (Day 7 = 110 min at 28°C)."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "chart",
+      "prompt": "Independent challenge: Model a target action plan for weekly classroom dry waste (in 100g units, total ≥ 40) and choose the strongest evidence-backed 3-point plan.",
+      "config": {
+        "title": "Cleaned Classroom Waste Breakdown (x100g per week)",
+        "xLabel": "Waste Category",
+        "yLabel": "Weight",
+        "unit": "x100g",
+        "editableValues": true,
+        "minTotal": 40,
+        "initialRows": [
+          {
+            "id": "paper",
+            "label": "Scrap Paper",
+            "value": 36
+          },
+          {
+            "id": "wrapper",
+            "label": "Snack Wrappers",
+            "value": 22
+          },
+          {
+            "id": "craft",
+            "label": "Craft Offcuts",
+            "value": 18
+          },
+          {
+            "id": "other",
+            "label": "Other Dry",
+            "value": 10
+          }
+        ],
+        "questionPrompt": "Which set of 3 recommendations best follows from our cleaned electricity & waste charts?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "1) Add recess fan-off checklist on >32°C days; 2) Place a two-sided scrap-paper reuse tray; 3) Re-audit next month to verify impact."
+          },
+          {
+            "id": "b",
+            "text": "1) Stop measuring waste; 2) Delete high-waste days; 3) Never share results."
+          },
+          {
+            "id": "c",
+            "text": "1) Keep fans on overnight; 2) Mix uncleaned typos into charts; 3) Guess totals."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Keep total ≥ 40 and select the actionable, measurable 3-step plan."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Write your headline data story sentence combining one cleaned metric and one practical school action.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Cleaned audit data showed fan use rose from 110 min (28°C) to 230 min (35°C), so we recommend cross-ventilation and recess switch checks.",
+        "Because scrap paper was the largest waste bar, adding a classroom reuse tray directly targets the biggest source."
+      ],
+      "rubric": [
+        "Cites cleaned quantitative value with unit",
+        "Links measurement to a specific constructive action"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Assemble your Unit 5.2 Data Storytelling Report (4 steps).",
+      "artifactKind": "data-story-report",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "ds-1",
+          "label": "Cleaned finding: Mean temp 30.9°C, fan peak 230 min (Day 6)",
+          "icon": "sun"
+        },
+        {
+          "id": "ds-2",
+          "label": "Action 1: Recess fan-off monitor & cross-ventilation on >32°C days",
+          "icon": "step"
+        },
+        {
+          "id": "ds-3",
+          "label": "Action 2: Scrap-paper reuse tray targeting largest waste bar",
+          "icon": "sprout"
+        },
+        {
+          "id": "ds-4",
+          "label": "Action 3 & Scope: Re-audit next month; 10-day sample noted",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Data Storytelling",
+    "explanation": "Numbers alone rarely change habits; data storytelling pairs a clear, honest chart with specific actions supported directly by the measurements.",
+    "everydayExample": "With `sample-data.csv` honestly cleaned, visualise the cleaned classroom audit trend and craft three evidence-backed recommendations for your school.",
+    "keyRule": "Strong evidence-based recommendation. It uses the cleaned data directly and targets peak afternoon usage."
+  },
+  "workedExample": {
+    "title": "Worked Example: Data Storytelling",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Plot cleaned audit measurements, quantify trends accurately, and translate cleaned evidence into practical, honest school recommendations.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Strong evidence-based recommendation. It uses the cleaned data directly and targets peak afternoon usage.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think: Would 10 hot summer days tell you how much fan runtime happens in winter?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

@@ -1,0 +1,411 @@
+{
+  "missionId": "G3-U2-M3",
+  "lessonVersion": 1,
+  "title": "Yes/No Decision Trees",
+  "scenario": "Kiko is building a Yes/No field guide to classify local garden animals and classroom waste items. Help choose crisp Yes/No questions and test unseen cards.",
+  "objective": "Build an acyclic Yes/No decision tree and verify its branches on unseen labelled test cards.",
+  "companion": "Kiko",
+  "connect": {
+    "story": "A decision tree asks one simple Yes/No question at a time. Each answer sends an item down a clear branch until it reaches a final group (a leaf).",
+    "priorLink": "TWAU / Science: classifying local animals and wet vs. dry classroom waste.",
+    "predictionQuestion": "What makes a good Yes/No question for a decision tree?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "A clear observable question with a definite Yes or No answer (like 'Does it have wings?')."
+      },
+      {
+        "id": "p2",
+        "text": "An opinion question (like 'Is it cute?')."
+      },
+      {
+        "id": "p3",
+        "text": "Asking the exact same question twice in a row."
+      }
+    ],
+    "predictionNote": "Correct. Observable Yes/No questions keep everyone; and every computer rule; consistent."
+  },
+  "offline": {
+    "summary": "Draw a large Yes/No branching tree on chart paper and test 6 animal or waste picture cards by walking each card physically down the YES or NO arrows.",
+    "safetyNote": "Use clean paper picture cards for waste items; never handle real trash in class.",
+    "checklist": [
+      "Write one root Yes/No question at the top of your paper.",
+      "Draw clear YES and NO arrows to a second question or final category boxes.",
+      "Test a classmate's unseen card down your arrows and check if it lands in the right box."
+    ],
+    "recordingPrompt": "Record one test card result from your paper decision tree:",
+    "observationChips": [
+      "Asking 'Does it have feathers?' separated birds cleanly on the first step.",
+      "A frog answered No to feathers and Yes to lives near water.",
+      "My partner's unseen card showed a missing branch we fixed."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Chart paper or notebooks",
+      "6–8 local animal or clean waste picture cards"
+    ],
+    "offlineInstructions": [
+      "Model a 2-step Yes/No tree on the board with 3 local animals (Myna, Frog, Cow).",
+      "Have learners test unseen cards and fix any branch that misclassifies an item."
+    ],
+    "expectedSolutions": [
+      "q1: 'Does it have feathers?' (observable Yes/No).",
+      "q2 (Animal tree): Root = 'Does it have feathers?' → Yes: Bird; No → Sub-question = 'Does it have 6 legs?' → Yes: Insect; No: Mammal.",
+      "q3 (Waste tree): Root = 'Is it food peel or plant waste?' → Yes: Wet Compost Bin; No → Sub-question = 'Is it clean paper or cardboard?' → Yes: Paper Recycle Bin; No: Dry Plastic/Other Bin."
+    ],
+    "misconceptions": [
+      "Using subjective questions ('Is it nice?') or repeating the same question on a child branch."
+    ],
+    "differentiation": [
+      "Support: Build the single-question split first, then add the No-branch sub-question.",
+      "Extension: Try the Replay Variant classifying geometric shapes."
+    ],
+    "review": "Verify the learner checks every unseen test card in the trace table.",
+    "noDeviceOption": "Draw the two-level trees on paper and trace each test item by finger."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Which question works best inside a Yes/No decision tree for animals?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Does it have feathers?"
+        },
+        {
+          "id": "b",
+          "text": "Is it my favourite animal?"
+        },
+        {
+          "id": "c",
+          "text": "What colour do you prefer?"
+        }
+      ],
+      "answerId": "a",
+      "hint": "A decision tree needs a clear Yes or No question based on facts anyone can check.",
+      "feedback": {
+        "correct": "Correct. 'Does it have feathers?' has a clear, observable Yes or No answer.",
+        "incorrect": "Opinions and open-ended questions cannot split a Yes/No branch reliably."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "tree",
+      "prompt": "Build a 2-step Yes/No tree to sort unseen schoolyard animals into Bird, Insect, or Mammal.",
+      "config": {
+        "allowSubQuestions": true,
+        "questions": [
+          {
+            "id": "q-feathers",
+            "label": "Does it have feathers?",
+            "attribute": "hasFeathers"
+          },
+          {
+            "id": "q-sixlegs",
+            "label": "Does it have 6 legs?",
+            "attribute": "hasSixLegs"
+          }
+        ],
+        "leaves": [
+          {
+            "id": "bird",
+            "label": "Bird"
+          },
+          {
+            "id": "insect",
+            "label": "Insect"
+          },
+          {
+            "id": "mammal",
+            "label": "Mammal"
+          }
+        ],
+        "testItems": [
+          {
+            "id": "myna",
+            "name": "Indian Myna",
+            "attributes": {
+              "hasFeathers": true,
+              "hasSixLegs": false
+            },
+            "expectedLeaf": "bird"
+          },
+          {
+            "id": "ant",
+            "name": "Garden Ant",
+            "attributes": {
+              "hasFeathers": false,
+              "hasSixLegs": true
+            },
+            "expectedLeaf": "insect"
+          },
+          {
+            "id": "squirrel",
+            "name": "Palm Squirrel",
+            "attributes": {
+              "hasFeathers": false,
+              "hasSixLegs": false
+            },
+            "expectedLeaf": "mammal"
+          },
+          {
+            "id": "butterfly",
+            "name": "Monarch Butterfly",
+            "attributes": {
+              "hasFeathers": false,
+              "hasSixLegs": true
+            },
+            "expectedLeaf": "insect"
+          }
+        ]
+      },
+      "hint": "Start with 'Does it have feathers?' (Yes → Bird), then on the No branch ask 'Does it have 6 legs?' (Yes → Insect, No → Mammal)."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "tree",
+      "prompt": "Independent challenge: build a Yes/No tree to route classroom waste cards into Wet Compost, Paper Recycle, or Dry Plastic/Other.",
+      "config": {
+        "allowSubQuestions": true,
+        "questions": [
+          {
+            "id": "q-food",
+            "label": "Is it food peel or plant waste?",
+            "attribute": "isOrganic"
+          },
+          {
+            "id": "q-paper",
+            "label": "Is it clean paper or cardboard?",
+            "attribute": "isPaper"
+          }
+        ],
+        "leaves": [
+          {
+            "id": "wet",
+            "label": "Wet Compost Bin"
+          },
+          {
+            "id": "paper",
+            "label": "Paper Recycle Bin"
+          },
+          {
+            "id": "dry",
+            "label": "Dry Plastic / Other Bin"
+          }
+        ],
+        "testItems": [
+          {
+            "id": "peel",
+            "name": "Banana peel card",
+            "attributes": {
+              "isOrganic": true,
+              "isPaper": false
+            },
+            "expectedLeaf": "wet"
+          },
+          {
+            "id": "sheet",
+            "name": "Scrap notebook page",
+            "attributes": {
+              "isOrganic": false,
+              "isPaper": true
+            },
+            "expectedLeaf": "paper"
+          },
+          {
+            "id": "wrapper",
+            "name": "Clean plastic pen cap",
+            "attributes": {
+              "isOrganic": false,
+              "isPaper": false
+            },
+            "expectedLeaf": "dry"
+          },
+          {
+            "id": "leaf",
+            "name": "Dry garden leaf",
+            "attributes": {
+              "isOrganic": true,
+              "isPaper": false
+            },
+            "expectedLeaf": "wet"
+          }
+        ]
+      },
+      "hint": "Ask about food/plant waste first (Yes → Wet Compost), then ask about clean paper on the No branch.",
+      "replayVariant": {
+        "label": "Replay Variant: Classify Classroom Shapes",
+        "prompt": "Build a Yes/No tree to sort shapes into Circle, Triangle, or Four-Sided Shape.",
+        "config": {
+          "allowSubQuestions": true,
+          "questions": [
+            {
+              "id": "q-curved",
+              "label": "Does it have a curved edge?",
+              "attribute": "curved"
+            },
+            {
+              "id": "q-three",
+              "label": "Does it have exactly 3 sides?",
+              "attribute": "threeSides"
+            }
+          ],
+          "leaves": [
+            {
+              "id": "circle",
+              "label": "Circle"
+            },
+            {
+              "id": "triangle",
+              "label": "Triangle"
+            },
+            {
+              "id": "quad",
+              "label": "Four-Sided Shape"
+            }
+          ],
+          "testItems": [
+            {
+              "id": "c1",
+              "name": "Clock face",
+              "attributes": {
+                "curved": true,
+                "threeSides": false
+              },
+              "expectedLeaf": "circle"
+            },
+            {
+              "id": "t1",
+              "name": "Set-square",
+              "attributes": {
+                "curved": false,
+                "threeSides": true
+              },
+              "expectedLeaf": "triangle"
+            },
+            {
+              "id": "q1",
+              "name": "Notebook cover",
+              "attributes": {
+                "curved": false,
+                "threeSides": false
+              },
+              "expectedLeaf": "quad"
+            }
+          ]
+        },
+        "hint": "Check for a curved edge first (Yes → Circle), then check for 3 sides on the No branch."
+      }
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Why do we test a decision tree on NEW unseen cards instead of only the examples we first thought of?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Testing unseen cards shows whether our Yes/No questions work on new items or miss an edge case.",
+        "When the butterfly card went down the tree, checking 6 legs put it in Insect accurately."
+      ],
+      "rubric": [
+        "Mentions unseen test cards",
+        "Explains checking for mistakes or missing branches"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Decision Tree Guide showing 3–5 clear steps from Root Question to Tested Leaf.",
+      "artifactKind": "sequence-flowchart",
+      "minSteps": 3,
+      "maxSteps": 5,
+      "suggestedSteps": [
+        {
+          "id": "t-q1",
+          "label": "Ask Root Yes/No Question",
+          "icon": "check"
+        },
+        {
+          "id": "t-yes",
+          "label": "Follow YES branch to category",
+          "icon": "step"
+        },
+        {
+          "id": "t-q2",
+          "label": "On NO branch, ask 2nd Question",
+          "icon": "check"
+        },
+        {
+          "id": "t-test",
+          "label": "Test unseen cards down arrows",
+          "icon": "sprout"
+        },
+        {
+          "id": "t-fix",
+          "label": "Fix any misclassified branch",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Yes/No Decision Trees",
+    "explanation": "A decision tree asks one simple Yes/No question at a time. Each answer sends an item down a clear branch until it reaches a final group (a leaf).",
+    "everydayExample": "Kiko is building a Yes/No field guide to classify local garden animals and classroom waste items. Help choose crisp Yes/No questions and test unseen cards.",
+    "keyRule": "Correct. Observable Yes/No questions keep everyone; and every computer rule; consistent."
+  },
+  "workedExample": {
+    "title": "Worked Example: Yes/No Decision Trees",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Build an acyclic Yes/No decision tree and verify its branches on unseen labelled test cards.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Observable Yes/No questions keep everyone; and every computer rule; consistent.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "A decision tree needs a clear Yes or No question based on facts anyone can check.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

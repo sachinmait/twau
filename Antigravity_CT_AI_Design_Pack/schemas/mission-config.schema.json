@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CT Quest Mission Lesson Config",
+  "type": "object",
+  "required": [
+    "missionId",
+    "lessonVersion",
+    "title",
+    "scenario",
+    "objective",
+    "companion",
+    "teacher",
+    "worksheet",
+    "completion"
+  ],
+  "properties": {
+    "missionId": {
+      "type": "string",
+      "pattern": "^G[3-6]-U[1-4]-M[1-5]$"
+    },
+    "lessonVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "scenario": { "type": "string", "minLength": 1 },
+    "objective": { "type": "string", "minLength": 1 },
+    "companion": { "enum": ["Tara", "Binni", "Kiko", "Nila"] },
+    "teacher": {
+      "type": "object",
+      "required": ["materials", "offlineInstructions", "misconceptions", "differentiation", "review"],
+      "properties": {
+        "materials": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "offlineInstructions": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "misconceptions": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "differentiation": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "review": { "type": "string", "minLength": 1 }
+      }
+    },
+    "worksheet": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "prompt"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "type": {
+            "enum": [
+              "choice",
+              "multiChoice",
+              "reorder",
+              "match",
+              "number",
+              "shortText",
+              "grid",
+              "tree",
+              "table",
+              "chart",
+              "drawing",
+              "reflection",
+              "checklist",
+              "engineState",
+              "artifact",
+              "sort-pattern",
+              "ipo",
+              "blocks",
+              "privacy",
+              "traffic",
+              "binary",
+              "rule-vs-example",
+              "classifier-demo",
+              "media-check",
+              "ecosystem",
+              "irrigation",
+              "data-clean",
+              "classifier-lab",
+              "fairness-lab",
+              "ethics",
+              "pixels-edges",
+              "neural",
+              "text-classifier",
+              "text-predict",
+              "fact-check",
+              "prompt-ethics",
+              "capstone"
+            ]
+          },
+          "prompt": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "completion": {
+      "type": "object",
+      "required": ["objectiveTaskIds", "requiredArtifactIds", "humanReviewRequired", "assistanceRecorded", "noTimeScore"],
+      "properties": {
+        "objectiveTaskIds": { "type": "array", "items": { "type": "string" } },
+        "requiredArtifactIds": { "type": "array", "items": { "type": "string" } },
+        "humanReviewRequired": { "type": "boolean" },
+        "assistanceRecorded": { "type": "boolean" },
+        "noTimeScore": { "const": true }
+      }
+    }
+  }
+}

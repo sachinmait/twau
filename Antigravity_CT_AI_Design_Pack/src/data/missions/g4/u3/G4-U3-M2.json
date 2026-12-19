@@ -1,0 +1,347 @@
+{
+  "missionId": "G4-U3-M2",
+  "lessonVersion": 1,
+  "title": "Learning from Examples",
+  "scenario": "Instead of writing one rigid rule, let's teach a deterministic Example Learner using labelled animal cards; and watch what happens when training examples leave out exceptions.",
+  "objective": "Contrast hand-written rules with learning from labelled examples and demonstrate how missing varieties in training cards cause test mistakes.",
+  "companion": "Tara",
+  "connect": {
+    "story": "Machine Learning works differently from regular coding: instead of typing every rule by hand, people provide labelled EXAMPLES so the computer finds patterns across their features.",
+    "priorLink": "Unit 4.3 Bridge: moving from rigid rules (M1) to learning from sample examples.",
+    "predictionQuestion": "If you ONLY show an Example Learner flying songbirds (Sparrow, Pigeon, Crow) and zero flightless birds, what might happen when you test it on an Ostrich?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "It may make mistakes on Ostrich because it never saw a flightless bird example during training."
+      },
+      {
+        "id": "p2",
+        "text": "It automatically knows every animal on Earth without examples."
+      },
+      {
+        "id": "p3",
+        "text": "Training examples never affect predictions."
+      }
+    ],
+    "predictionNote": "Exact. An example learner is only as good as the variety and accuracy of its training examples."
+  },
+  "offline": {
+    "summary": "Play the 'Guess the Animal Classifier' card game: give a teammate only 3 narrow training cards first, test them on an exception card, then add diverse training cards and re-test.",
+    "safetyNote": "Tabletop card game.",
+    "checklist": [
+      "Give your partner 3 'typical' training cards (only flying birds + walking mammals).",
+      "Test your partner on an exception card (Penguin or Bat) and note the result.",
+      "Add diverse training cards and test again to compare."
+    ],
+    "recordingPrompt": "Record what changed when you gave more diverse training cards:",
+    "observationChips": [
+      "With only flying birds in training, our learner got confused on flightless birds.",
+      "Adding both typical examples and exceptions raised test accuracy.",
+      "You need examples from BOTH categories (Bird AND Not Bird) to learn."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Animal classifier card deck (Training set + Separate Unseen Test set)"
+    ],
+    "offlineInstructions": [
+      "Keep training cards and unseen test cards visibly separate on the desk; previewing Grade 5's Train/Test split."
+    ],
+    "expectedSolutions": [
+      "q1: 'Learning patterns from labelled training examples instead of hand-coding every single rule'.",
+      "q2 (Example Learner): Select ≥4 diverse training cards covering both Bird (including a flightless bird!) and Not Bird (including a flying mammal/insect!) so unseen test animals score ≥75% (3/4 or 4/4).",
+      "q3 (Match): Pair Traditional Coding vs. Machine Learning concepts accurately."
+    ],
+    "misconceptions": [
+      "Thinking an example learner 'understands' animals like a biologist rather than matching feature similarity."
+    ],
+    "differentiation": [
+      "Support: Try selecting only Sparrow, Crow, Cat, Dog first to see what fails, then add Penguin and Bat.",
+      "Extension: Inspect the '% feature match' column to explain how nearest-neighbour similarity works."
+    ],
+    "review": "Verify learner selects diverse training examples covering both classes and exceptions.",
+    "noDeviceOption": "Play the two-round Guess the Animal card game on paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "How is Machine Learning different from regular rule-based coding?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Instead of writing every rule by hand, humans provide labelled examples so the model finds patterns across features."
+        },
+        {
+          "id": "b",
+          "text": "Machine Learning works with zero examples and zero data."
+        },
+        {
+          "id": "c",
+          "text": "Machine Learning never makes mistakes."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Compare 'Rule-Based Robot' (M1) with 'Learning from Examples' (M2).",
+      "feedback": {
+        "correct": "Correct. Machine Learning discovers patterns from labelled examples; which means example variety matters hugely.",
+        "incorrect": "Machine Learning relies on labelled examples (data), and it can still make mistakes when examples are limited."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "rule-vs-example",
+      "prompt": "Train our deterministic Example Learner. Pick at least 4 diverse training cards (both Birds & Not-Birds, including exceptions) and test it on 4 unseen animals.",
+      "config": {
+        "mode": "example-learner",
+        "targetLabel": "Bird",
+        "minTrainingSelected": 4,
+        "animals": [
+          {
+            "id": "tr-sparrow",
+            "name": "Sparrow",
+            "trueLabel": "Bird",
+            "features": {
+              "hasFeathers": true,
+              "canFly": true,
+              "laysEggs": true,
+              "hasBeak": true
+            }
+          },
+          {
+            "id": "tr-crow",
+            "name": "Crow",
+            "trueLabel": "Bird",
+            "features": {
+              "hasFeathers": true,
+              "canFly": true,
+              "laysEggs": true,
+              "hasBeak": true
+            }
+          },
+          {
+            "id": "tr-penguin",
+            "name": "Penguin",
+            "trueLabel": "Bird",
+            "features": {
+              "hasFeathers": true,
+              "canFly": false,
+              "laysEggs": true,
+              "hasBeak": true
+            }
+          },
+          {
+            "id": "tr-dog",
+            "name": "Dog",
+            "trueLabel": "Not Bird",
+            "features": {
+              "hasFeathers": false,
+              "canFly": false,
+              "laysEggs": false,
+              "hasBeak": false
+            }
+          },
+          {
+            "id": "tr-bat",
+            "name": "Fruit Bat",
+            "trueLabel": "Not Bird",
+            "features": {
+              "hasFeathers": false,
+              "canFly": true,
+              "laysEggs": false,
+              "hasBeak": false
+            }
+          },
+          {
+            "id": "tr-frog",
+            "name": "Tree Frog",
+            "trueLabel": "Not Bird",
+            "features": {
+              "hasFeathers": false,
+              "canFly": false,
+              "laysEggs": true,
+              "hasBeak": false
+            }
+          }
+        ],
+        "testAnimals": [
+          {
+            "id": "te-myna",
+            "name": "Indian Myna (Unseen)",
+            "trueLabel": "Bird",
+            "features": {
+              "hasFeathers": true,
+              "canFly": true,
+              "laysEggs": true,
+              "hasBeak": true
+            }
+          },
+          {
+            "id": "te-emu",
+            "name": "Emu (Unseen flightless)",
+            "trueLabel": "Bird",
+            "features": {
+              "hasFeathers": true,
+              "canFly": false,
+              "laysEggs": true,
+              "hasBeak": true
+            }
+          },
+          {
+            "id": "te-flyfox",
+            "name": "Flying Fox (Unseen bat)",
+            "trueLabel": "Not Bird",
+            "features": {
+              "hasFeathers": false,
+              "canFly": true,
+              "laysEggs": false,
+              "hasBeak": false
+            }
+          },
+          {
+            "id": "te-goat",
+            "name": "Goat (Unseen)",
+            "trueLabel": "Not Bird",
+            "features": {
+              "hasFeathers": false,
+              "canFly": false,
+              "laysEggs": false,
+              "hasBeak": false
+            }
+          }
+        ]
+      },
+      "hint": "Try including Sparrow + Penguin (Birds) AND Dog + Fruit Bat (Not Birds), then check the unseen predictions table."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "match",
+      "prompt": "Independent challenge: match each concept to whether it describes Regular Rule Coding or Learning from Examples.",
+      "pairs": [
+        {
+          "id": "m1",
+          "left": "Human writes exact IF-THEN rules by hand",
+          "right": "Traditional Rule-Based Coding"
+        },
+        {
+          "id": "m2",
+          "left": "System learns patterns from labelled training cards",
+          "right": "Example-Based Machine Learning"
+        },
+        {
+          "id": "m3",
+          "left": "Keeping new cards aside to measure mistakes honestly",
+          "right": "Unseen Test Set"
+        },
+        {
+          "id": "m4",
+          "left": "Training only on flying birds causes mistakes on Emu",
+          "right": "Limited Training Data Gap"
+        }
+      ],
+      "hint": "Match each description on the left to its exact ML or coding term on the right."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "What happened when you tested the Example Learner on unseen exceptions like Emu or Flying Fox?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Adding Penguin and Fruit Bat to the training set helped the learner match Emu and Flying Fox accurately.",
+        "Without diverse examples from both categories, the learner guessed wrong on exceptions."
+      ],
+      "rubric": [
+        "Connects diverse training examples to better predictions on unseen exceptions"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Examples & Predictions Lab Summary (3–4 steps).",
+      "artifactKind": "dataset-card",
+      "minSteps": 3,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "ex-1",
+          "label": "Select balanced training cards (Birds + Not Birds)",
+          "icon": "step"
+        },
+        {
+          "id": "ex-2",
+          "label": "Include tricky exceptions (Penguin & Bat)",
+          "icon": "check"
+        },
+        {
+          "id": "ex-3",
+          "label": "Test on separate unseen animals (Emu, Flying Fox)",
+          "icon": "sprout"
+        },
+        {
+          "id": "ex-4",
+          "label": "Compare feature match scores & errors honestly",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Learning from Examples",
+    "explanation": "Machine Learning works differently from regular coding: instead of typing every rule by hand, people provide labelled EXAMPLES so the computer finds patterns across their features.",
+    "everydayExample": "Instead of writing one rigid rule, let's teach a deterministic Example Learner using labelled animal cards; and watch what happens when training examples leave out exceptions.",
+    "keyRule": "Exact. An example learner is only as good as the variety and accuracy of its training examples."
+  },
+  "workedExample": {
+    "title": "Worked Example: Learning from Examples",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Contrast hand-written rules with learning from labelled examples and demonstrate how missing varieties in training cards cause test mistakes.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Exact. An example learner is only as good as the variety and accuracy of its training examples.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Compare 'Rule-Based Robot' (M1) with 'Learning from Examples' (M2).",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

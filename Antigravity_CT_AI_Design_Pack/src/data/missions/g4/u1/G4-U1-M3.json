@@ -1,0 +1,378 @@
+{
+  "missionId": "G4-U1-M3",
+  "lessonVersion": 1,
+  "title": "Block Coding Logic",
+  "scenario": "Kiko is building a mini garden-quest game using conditional event blocks. Program how Kiko reacts when stepping onto a star tile vs. an obstacle tile.",
+  "objective": "Combine event triggers with If-Then-Else conditional blocks and test alternative game outcomes cleanly.",
+  "companion": "Kiko",
+  "connect": {
+    "story": "Games constantly check conditions inside events: when a player moves, IF a coin or star is on the tile THEN add a point, ELSE keep walking.",
+    "priorLink": "Unit 4.1 Programming: browser-native conditional block logic (equivalent to Scratch/Code.org puzzles without external accounts).",
+    "predictionQuestion": "In a game rule 'When Stepping Forward: IF obstacle ahead THEN jump over ELSE walk ahead', what happens on a clear path?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Condition is FALSE, so the character walks ahead."
+      },
+      {
+        "id": "p2",
+        "text": "The character jumps even though nothing is there."
+      },
+      {
+        "id": "p3",
+        "text": "The game freezes."
+      }
+    ],
+    "predictionNote": "Correct. Conditional event blocks let one small rule handle changing game boards."
+  },
+  "offline": {
+    "summary": "Arrange paper logic cards ('On Move', 'IF Star', 'THEN Score +1', 'ELSE Step Forward') and play a 2-minute tabletop board test with a partner flipping Star/Empty cards.",
+    "safetyNote": "Tabletop card activity—no special hardware required.",
+    "checklist": [
+      "Lay out your Event + If-Then-Else paper blocks.",
+      "Have a partner draw 3 board tiles (Star, Empty, Star) and trace the output.",
+      "Swap the condition to 'Obstacle Ahead' and test again."
+    ],
+    "recordingPrompt": "Record one test run from your paper logic game:",
+    "observationChips": [
+      "When the tile had a Star, THEN ran Collect Star + Score +1.",
+      "When the tile was Empty, ELSE ran Move Forward cleanly.",
+      "Event + Conditional let one rule handle every tile on the board."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Paper logic block cards",
+      "Optional Scratch/Code.org classroom alternative"
+    ],
+    "offlineInstructions": [
+      "Connect how Event + If-Then-Else powers interactive games without copying any proprietary interface."
+    ],
+    "expectedSolutions": [
+      "q1: 'Checks the condition every time the event fires and runs either THEN or ELSE'.",
+      "q2 (Star Collector): On Step Check → IF star_on_tile → Collect Star, Add 1 Point; ELSE → Move Forward.",
+      "q3 (Obstacle Avoider): On Step Check → IF pebble_ahead → Turn Left, Step Around; ELSE → Move Forward."
+    ],
+    "misconceptions": [
+      "Putting both THEN and ELSE actions inside THEN so the condition never separates outcomes."
+    ],
+    "differentiation": [
+      "Support: Use 1 action in THEN and 1 in ELSE first.",
+      "Extension: Try the Replay Variant for a Pollinator Bee game."
+    ],
+    "review": "Verify both true and false scenarios pass in the trace table.",
+    "noDeviceOption": "Run the tile-flip conditional game on paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why do game programmers put an If-Then-Else block INSIDE an event like 'On Next Tile'?",
+      "options": [
+        {
+          "id": "a",
+          "text": "So the game checks what is on the tile each turn and picks the right action automatically."
+        },
+        {
+          "id": "b",
+          "text": "So the game always does the exact same action no matter what happens."
+        },
+        {
+          "id": "c",
+          "text": "To make the game ignore player moves."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think about how a game responds differently to a star versus an empty square.",
+      "feedback": {
+        "correct": "Exactly. Events + Conditionals make games responsive to changing situations.",
+        "incorrect": "Putting If-Then-Else inside an event lets the program react appropriately to each new tile."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "blocks",
+      "prompt": "Guided game rule: when 'Check Next Tile' fires, IF a Star is on the tile → Collect Star, Add 1 Point; ELSE → Move Forward.",
+      "config": {
+        "mode": "conditional",
+        "availableEvents": [
+          {
+            "id": "check_tile",
+            "label": "When Checking Next Tile"
+          }
+        ],
+        "availableConditions": [
+          {
+            "id": "star_on_tile",
+            "label": "Is there a Star on the tile?"
+          }
+        ],
+        "availableActions": [
+          {
+            "id": "collect",
+            "label": "Collect Star"
+          },
+          {
+            "id": "score",
+            "label": "Add 1 Point"
+          },
+          {
+            "id": "forward",
+            "label": "Move Forward"
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "star",
+            "label": "Tile has Star (TRUE)",
+            "event": "check_tile",
+            "conditions": {
+              "star_on_tile": true
+            },
+            "expectedTrace": [
+              "collect",
+              "score"
+            ]
+          },
+          {
+            "id": "empty",
+            "label": "Tile is Empty (FALSE)",
+            "event": "check_tile",
+            "conditions": {
+              "star_on_tile": false
+            },
+            "expectedTrace": [
+              "forward"
+            ]
+          }
+        ]
+      },
+      "hint": "Put Collect Star + Add 1 Point in THEN, and Move Forward in ELSE."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "blocks",
+      "prompt": "Independent challenge: program Kiko's trail robot. IF a Pebble is ahead → Turn Sideways, Step Around; ELSE → Move Forward.",
+      "config": {
+        "mode": "conditional",
+        "availableEvents": [
+          {
+            "id": "sensor_tick",
+            "label": "When Trail Sensor Checks Ahead"
+          }
+        ],
+        "availableConditions": [
+          {
+            "id": "pebble_ahead",
+            "label": "Is a Pebble blocking the path?"
+          }
+        ],
+        "availableActions": [
+          {
+            "id": "turn",
+            "label": "Turn Sideways"
+          },
+          {
+            "id": "around",
+            "label": "Step Around"
+          },
+          {
+            "id": "forward",
+            "label": "Move Forward"
+          },
+          {
+            "id": "stop",
+            "label": "Halt"
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "blocked",
+            "label": "Pebble Ahead (TRUE)",
+            "event": "sensor_tick",
+            "conditions": {
+              "pebble_ahead": true
+            },
+            "expectedTrace": [
+              "turn",
+              "around"
+            ]
+          },
+          {
+            "id": "clear",
+            "label": "Clear Path (FALSE)",
+            "event": "sensor_tick",
+            "conditions": {
+              "pebble_ahead": false
+            },
+            "expectedTrace": [
+              "forward"
+            ]
+          }
+        ]
+      },
+      "hint": "Under THEN add Turn Sideways + Step Around; under ELSE add Move Forward.",
+      "replayVariant": {
+        "label": "Replay Variant: Pollinator Bee Game",
+        "prompt": "IF Flower is Open → Sip Nectar, Buzz Happy; ELSE → Fly On.",
+        "config": {
+          "mode": "conditional",
+          "availableEvents": [
+            {
+              "id": "bee_visit",
+              "label": "When Bee Reaches Plant"
+            }
+          ],
+          "availableConditions": [
+            {
+              "id": "flower_open",
+              "label": "Is the Flower Open?"
+            }
+          ],
+          "availableActions": [
+            {
+              "id": "sip",
+              "label": "Sip Nectar"
+            },
+            {
+              "id": "buzz",
+              "label": "Buzz Happy"
+            },
+            {
+              "id": "fly",
+              "label": "Fly On"
+            }
+          ],
+          "scenarios": [
+            {
+              "id": "open",
+              "label": "Open Flower (TRUE)",
+              "event": "bee_visit",
+              "conditions": {
+                "flower_open": true
+              },
+              "expectedTrace": [
+                "sip",
+                "buzz"
+              ]
+            },
+            {
+              "id": "bud",
+              "label": "Closed Bud (FALSE)",
+              "event": "bee_visit",
+              "conditions": {
+                "flower_open": false
+              },
+              "expectedTrace": [
+                "fly"
+              ]
+            }
+          ]
+        },
+        "hint": "THEN: Sip Nectar + Buzz Happy; ELSE: Fly On."
+      }
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Explain how your conditional game block handled both a blocked path and a clear path.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "When the Pebble condition was TRUE, THEN steered sideways around it; when FALSE, ELSE moved forward.",
+        "Testing both scenarios proved Kiko never bumped into the pebble."
+      ],
+      "rubric": [
+        "Describes both True and False outcomes of the conditional game"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Compose your Conditional Block Program Card (3–4 steps).",
+      "artifactKind": "sequence-flowchart",
+      "minSteps": 3,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "g-ev",
+          "label": "Event: Sensor checks next tile",
+          "icon": "check"
+        },
+        {
+          "id": "g-if",
+          "label": "IF Pebble ahead → Turn & Step Around",
+          "icon": "step"
+        },
+        {
+          "id": "g-el",
+          "label": "ELSE Clear path → Move Forward",
+          "icon": "step"
+        },
+        {
+          "id": "g-tr",
+          "label": "Verified both True & False trace outcomes",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Block Coding Logic",
+    "explanation": "Games constantly check conditions inside events: when a player moves, IF a coin or star is on the tile THEN add a point, ELSE keep walking.",
+    "everydayExample": "Kiko is building a mini garden-quest game using conditional event blocks. Program how Kiko reacts when stepping onto a star tile vs. an obstacle tile.",
+    "keyRule": "Correct. Conditional event blocks let one small rule handle changing game boards."
+  },
+  "workedExample": {
+    "title": "Worked Example: Block Coding Logic",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Combine event triggers with If-Then-Else conditional blocks and test alternative game outcomes cleanly.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Conditional event blocks let one small rule handle changing game boards.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think about how a game responds differently to a star versus an empty square.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

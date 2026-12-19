@@ -1,0 +1,280 @@
+{
+  "missionId": "G3-U4-M2",
+  "lessonVersion": 1,
+  "title": "Do Robots Have Feelings?",
+  "scenario": "Kiko is comparing a classmate, a friendly pet dog, and a talking smart speaker. Help separate real living feelings from programmed machine replies.",
+  "objective": "Recognise that computers, robots, and voice assistants follow human-written code and do not have real feelings, consciousness, or friendships.",
+  "companion": "Kiko",
+  "connect": {
+    "story": "A voice assistant can say 'Good morning.' or 'I am happy to help.' in a cheerful voice; but does it actually FEEL happy inside? Let's check carefully.",
+    "priorLink": "TWAU / Value Education: empathy for living beings vs. how machines work.",
+    "predictionQuestion": "When a smart speaker says 'I missed you.', what is really happening?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "A human programmer wrote those words to play as audio; the speaker has no feelings."
+      },
+      {
+        "id": "p2",
+        "text": "The speaker felt lonely and sad all night."
+      },
+      {
+        "id": "p3",
+        "text": "The speaker is secretly a living pet."
+      }
+    ],
+    "predictionNote": "True. Machines play programmed words and sounds; only living beings like classmates and pets truly feel joy, sadness, or hunger."
+  },
+  "offline": {
+    "summary": "Roleplay in groups of three: a Classmate, a Pet Dog, and a Programmed Speaker following a paper script card. Notice how only the human and pet truly feel.",
+    "safetyNote": "Practice kindness toward real people and animals; treat school hardware carefully without pretending it has emotions.",
+    "checklist": [
+      "Act out saying 'Thank you' to a classmate vs. pressing a button on a scripted robot.",
+      "Compare what a pet dog needs (food, care, kindness) with what a speaker needs (power and code).",
+      "Share one reason why we still handle devices gently even though they have no feelings."
+    ],
+    "recordingPrompt": "Record one insight from your roleplay:",
+    "observationChips": [
+      "A smart speaker only reads words written by programmers; it does not feel happy or sad.",
+      "Classmates and pets are living beings who truly feel empathy and pain.",
+      "We take care of classroom devices because they are shared tools, not because they feel hurt."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "3 roleplay cards: Classmate, Pet Dog, Programmed Speaker"
+    ],
+    "offlineInstructions": [
+      "Discuss politely why a friendly tone in software can trick people into thinking a machine has emotions.",
+      "Emphasise real human empathy and care for animals, while keeping machines framed clearly as tools."
+    ],
+    "expectedSolutions": [
+      "q1: 'Programmed code plays friendly words; the machine has no feelings'.",
+      "q2 (Compare): Living with real feelings = Classmate, Pet Dog; Programmed tool with no feelings = Smart Speaker, Classroom Calculator.",
+      "q3 (Truthful replies): Pick truthful non-sentient explanations for every scenario."
+    ],
+    "misconceptions": [
+      "Believing talking assistants are real friends or feel sad if switched off."
+    ],
+    "differentiation": [
+      "Support: Contrast 'needs food & feels pain' vs 'needs battery & follows code'.",
+      "Extension: Discuss why CT Quest companions (Tara, Binni, Kiko, Nila) are authored drawings, not real sentient creatures."
+    ],
+    "review": "Teacher Review Required: check learner clearly explains machine non-sentience in age-appropriate words.",
+    "noDeviceOption": "Complete the 3-column comparison chart (Classmate / Pet / Smart Speaker) on paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "A talking toy robot says 'Ouch.' when dropped. Does the robot actually feel pain?",
+      "options": [
+        {
+          "id": "a",
+          "text": "No; a sensor triggered a recorded sound written by humans. It cannot feel pain."
+        },
+        {
+          "id": "b",
+          "text": "Yes—its plastic feelings are hurt."
+        },
+        {
+          "id": "c",
+          "text": "Yes—it needs medicine."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Remember Input → Process → Output: a bump sensor triggers a recorded sound.",
+      "feedback": {
+        "correct": "Exactly right. We still handle toys carefully so they do not break, not because they feel pain.",
+        "incorrect": "Robots do not have nerves or real feelings; they only play programmed sounds."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "privacy",
+      "prompt": "Sort each card into 'Living Being (Has Real Feelings)' vs. 'Machine / Tool (Follows Code, No Feelings)'.",
+      "config": {
+        "mode": "classify",
+        "categories": [
+          {
+            "id": "living",
+            "label": "Living Being (Real Feelings)"
+          },
+          {
+            "id": "machine",
+            "label": "Machine / Tool (No Feelings)"
+          }
+        ],
+        "cards": [
+          {
+            "id": "peer",
+            "text": "A classmate sharing lunch",
+            "expectedCategory": "living",
+            "explanation": "Humans are living beings with real feelings and empathy."
+          },
+          {
+            "id": "dog",
+            "text": "A friendly neighbourhood puppy",
+            "expectedCategory": "living",
+            "explanation": "Pets are living animals that feel hunger, comfort, and fear."
+          },
+          {
+            "id": "speaker",
+            "text": "A voice assistant saying 'Good job.'",
+            "expectedCategory": "machine",
+            "explanation": "Voice assistants play scripted audio; they have no feelings."
+          },
+          {
+            "id": "calc",
+            "text": "A tablet running a math quiz",
+            "expectedCategory": "machine",
+            "explanation": "Software computes answers from code and never feels emotions."
+          }
+        ]
+      },
+      "hint": "Ask: is it alive with a heart and brain, or built from wires and code?"
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "privacy",
+      "prompt": "Independent challenge: sort these statements into 'Truthful About Machines' vs. 'Misleading (Pretends Machines Feel)'.",
+      "config": {
+        "mode": "classify",
+        "categories": [
+          {
+            "id": "truth",
+            "label": "Truthful About Machines"
+          },
+          {
+            "id": "myth",
+            "label": "Misleading Myth"
+          }
+        ],
+        "cards": [
+          {
+            "id": "s1",
+            "text": "Voice assistants respond to voice inputs using programmed rules.",
+            "expectedCategory": "truth",
+            "explanation": "Accurate—machines process inputs with code."
+          },
+          {
+            "id": "s2",
+            "text": "Turn off the app or it will feel lonely and cry.",
+            "expectedCategory": "myth",
+            "explanation": "Misleading—apps never feel lonely or sad when closed."
+          },
+          {
+            "id": "s3",
+            "text": "Real friendships happen with people and families, not chatbots.",
+            "expectedCategory": "truth",
+            "explanation": "Accurate; machines are tools, never substitutes for human relationships."
+          }
+        ]
+      },
+      "hint": "Look for statements that explain code honestly rather than claiming feelings."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "If a smart machine has no feelings, why should we still speak politely and take good care of classroom computers?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Practising polite habits helps us stay kind to real people, and taking care of devices keeps shared school tools working.",
+        "Smart speakers only follow code, so real kindness matters most with classmates, family, and animals."
+      ],
+      "rubric": [
+        "Acknowledges machines lack feelings",
+        "Connects care/politeness to real people and shared property"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Create your Machine Boundaries Checklist Card (3–4 reminders).",
+      "artifactKind": "showcase-poster",
+      "minSteps": 3,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "m-1",
+          "label": "Machines follow code—they do not have feelings",
+          "icon": "check"
+        },
+        {
+          "id": "m-2",
+          "label": "Real empathy belongs to classmates, family, and pets",
+          "icon": "flower"
+        },
+        {
+          "id": "m-3",
+          "label": "Friendly voices in apps are written by humans",
+          "icon": "step"
+        },
+        {
+          "id": "m-4",
+          "label": "Care for school tools so everyone can use them",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Do Robots Have Feelings?",
+    "explanation": "A voice assistant can say 'Good morning.' or 'I am happy to help.' in a cheerful voice; but does it actually FEEL happy inside? Let's check carefully.",
+    "everydayExample": "Kiko is comparing a classmate, a friendly pet dog, and a talking smart speaker. Help separate real living feelings from programmed machine replies.",
+    "keyRule": "True. Machines play programmed words and sounds; only living beings like classmates and pets truly feel joy, sadness, or hunger."
+  },
+  "workedExample": {
+    "title": "Worked Example: Do Robots Have Feelings?",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Recognise that computers, robots, and voice assistants follow human-written code and do not have real feelings, consciousness, or friendships.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "True. Machines play programmed words and sounds; only living beings like classmates and pets truly feel joy, sadness, or hunger.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Remember Input → Process → Output: a bump sensor triggers a recorded sound.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

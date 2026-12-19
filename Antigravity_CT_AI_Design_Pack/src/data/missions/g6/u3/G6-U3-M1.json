@@ -1,0 +1,268 @@
+{
+  "missionId": "G6-U3-M1",
+  "lessonVersion": 1,
+  "title": "Data Trails and Privacy",
+  "scenario": "Every permission tap leaves a data trail. Trace what a hypothetical flashlight app, homework-timer app, and transit-tracker app really need vs. what they should NEVER collect; applying the Data Minimisation principle.",
+  "objective": "Trace hypothetical app data flows, distinguish necessary vs. excessive device permissions, and apply data minimisation checklists.",
+  "companion": "Tara",
+  "connect": {
+    "story": "Data minimisation is a core civic privacy rule: an app should request ONLY the exact information required for its stated function; nothing extra, and zero hidden tracking of students.",
+    "priorLink": "Social Studies / Civics: digital rights, informed consent, and personal privacy.",
+    "predictionQuestion": "A fictional offline calculator app asks for permanent GPS location, contacts list, and microphone access. What is the safest response?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Deny those unnecessary permissions (and avoid the app); a calculator needs zero location, contacts, or microphone data."
+      },
+      {
+        "id": "p2",
+        "text": "Tap Allow on everything quickly so the popup disappears."
+      },
+      {
+        "id": "p3",
+        "text": "Type your home address inside the calculator."
+      }
+    ],
+    "predictionNote": "Correct. Always ask: 'Does this feature truly need this permission to work?'"
+  },
+  "offline": {
+    "summary": "Map the data flow of a fictional school bus-status app on paper: draw boxes for Input, Processing, Storage, and Deletion, crossing out any unnecessary personal fields.",
+    "safetyNote": "Discuss hypothetical fictional apps only; never inspect or share classmates' private accounts or devices.",
+    "checklist": [
+      "List the exact minimal data a bus-status display needs (Route #, Bus GPS, Estimated Arrival).",
+      "Cross out unnecessary personal data (student home addresses, contacts, camera).",
+      "Add a retention rule: how soon temporary logs are deleted."
+    ],
+    "recordingPrompt": "Record one permission rule your group added to your paper data-flow map:",
+    "observationChips": [
+      "Data minimisation: collect only what is strictly required for the stated feature.",
+      "Local browser storage without accounts prevents sending student data to remote servers.",
+      "Every app should explain clearly what it saves and offer one-click deletion."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Paper data-flow diagram templates (Input → Store → Delete)"
+    ],
+    "offlineInstructions": [
+      "Connect this directly to CT Quest's own architecture: zero login, zero remote tracking, explicit Export/Clear controls in Settings."
+    ],
+    "expectedSolutions": [
+      "q1: 'Data minimisation means collecting only the smallest amount of data genuinely needed for the tool's purpose'.",
+      "q2 (3 Hypothetical App Permission Cases): Case 1 (Offline Flashcard App) -> Keep local progress only, deny GPS/Contacts/Mic; Case 2 (School Garden Weather Display) -> Log aggregate temperature/rainfall only, zero student photos; Case 3 (Shared Lab Tablet) -> Offer Guest Mode and Clear Local Data button."
+    ],
+    "misconceptions": [
+      "Assuming 'free' apps have no cost (excessive behavioral tracking is often the hidden trade-off)."
+    ],
+    "differentiation": [
+      "Support: For each case, ask: 'Could this tool still do its job WITHOUT that extra personal permission?'",
+      "Extension: Design a 4-item Minimal-Data Label (like a nutrition label) for a fictional school library book-finder app."
+    ],
+    "review": "Teacher Review Required: review learner's data-flow reasoning and minimal-data checklist.",
+    "noDeviceOption": "Draw the 3-app permission audit chart on paper marking Needed vs Excessive permissions."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "What does the privacy principle of **Data Minimisation** require when designing a student learning app?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Collect and store only the minimum non-identifying information strictly required for learning, and keep it local whenever possible."
+        },
+        {
+          "id": "b",
+          "text": "Collect every sensor and personal detail 'just in case' it might be useful someday."
+        },
+        {
+          "id": "c",
+          "text": "Share student activity logs publicly to save storage space."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think: less personal data collected means far less risk if anything is ever leaked or misused.",
+      "feedback": {
+        "correct": "Correct. Collecting only what is truly needed protects users by design.",
+        "incorrect": "Gathering 'just-in-case' personal data violates data minimisation and increases privacy risk."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "ethics",
+      "prompt": "Audit the data trails of all three hypothetical classroom/everyday apps below and pick the minimal-data privacy design for each.",
+      "config": {
+        "disclaimer": "Hypothetical fictional app scenarios only; practice auditing permissions and data trails without sharing any real personal information.",
+        "scenarios": [
+          {
+            "id": "dp1",
+            "title": "Fictional Offline Vocabulary Flashcard App",
+            "description": "A fictional vocabulary practice app requests permission to access your GPS location, phone contacts, and microphone continuously.",
+            "options": [
+              {
+                "id": "a",
+                "text": "Block GPS, contacts, and microphone; an offline flashcard quiz only needs local quiz progress stored on the device."
+              },
+              {
+                "id": "b",
+                "text": "Grant all three permissions so the popup goes away."
+              },
+              {
+                "id": "c",
+                "text": "Upload your contacts list so the app can message your friends."
+              }
+            ],
+            "expectedOptionId": "a",
+            "explanation": "Flashcards require zero location, contacts, or microphone data; excessive permissions create an unnecessary data trail."
+          },
+          {
+            "id": "dp2",
+            "title": "Fictional School Garden Weather Kiosk",
+            "description": "Students want a hallway tablet showing daily garden temperature and moisture. Someone suggests adding a camera that photographs every student walking past.",
+            "options": [
+              {
+                "id": "a",
+                "text": "Reject the hallway camera; record only aggregate temperature and moisture numbers with zero personal photos."
+              },
+              {
+                "id": "b",
+                "text": "Keep the camera running 24/7 and post photos online."
+              },
+              {
+                "id": "c",
+                "text": "Require students to type their home phone number to read the temperature."
+              }
+            ],
+            "expectedOptionId": "a",
+            "explanation": "Weather monitoring needs environmental numbers only; never personal biometric photos or phone numbers."
+          },
+          {
+            "id": "dp3",
+            "title": "Fictional Shared School Computer Lab App",
+            "description": "Five classes share the same 20 lab computers during the week. How should a local browser companion handle saved drafts?",
+            "options": [
+              {
+                "id": "a",
+                "text": "Use anonymous aliases, offer Guest Mode, and provide an explicit 'Export & Clear Local Data' control at the end of class."
+              },
+              {
+                "id": "b",
+                "text": "Force students to stay permanently signed in with full personal profiles."
+              },
+              {
+                "id": "c",
+                "text": "Never let users clear saved data."
+              }
+            ],
+            "expectedOptionId": "a",
+            "explanation": "Anonymous local aliases, Guest Mode, and explicit clear/export controls protect privacy on shared school devices."
+          }
+        ],
+        "feedback": {
+          "correct": "All 3 data-trail audits verified. Data minimisation, explicit consent, and clear local controls protect learners."
+        }
+      },
+      "hint": "In every scenario, pick the option that collects ONLY the minimal non-identifying data needed for the tool's real job."
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Explain how practising Data Minimisation protects students and families when using digital apps or AI tools.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "When an app only keeps minimal non-identifying data locally, personal details cannot be leaked, sold, or misused.",
+        "Checking permissions before clicking 'Allow' helps stop hidden data trails."
+      ],
+      "rubric": [
+        "Defines data minimisation accurately",
+        "Gives a concrete permission or shared-device safeguard"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Data-Flow & Minimal-Data Privacy Checklist (4 steps).",
+      "artifactKind": "ai-ethics-charter",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "pr1-1",
+          "label": "Ask: What is the smallest data needed for this feature?",
+          "icon": "check"
+        },
+        {
+          "id": "pr1-2",
+          "label": "Deny unrelated permissions (GPS, contacts, camera, mic)",
+          "icon": "step"
+        },
+        {
+          "id": "pr1-3",
+          "label": "Prefer local browser storage & anonymous aliases over accounts",
+          "icon": "sun"
+        },
+        {
+          "id": "pr1-4",
+          "label": "Provide clear Export and One-Click Clear Data controls",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Data Trails and Privacy",
+    "explanation": "Data minimisation is a core civic privacy rule: an app should request ONLY the exact information required for its stated function; nothing extra, and zero hidden tracking of students.",
+    "everydayExample": "Every permission tap leaves a data trail. Trace what a hypothetical flashlight app, homework-timer app, and transit-tracker app really need vs. what they should NEVER collect; applying the Data Minimisation principle.",
+    "keyRule": "Correct. Always ask: 'Does this feature truly need this permission to work?'"
+  },
+  "workedExample": {
+    "title": "Worked Example: Data Trails and Privacy",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Trace hypothetical app data flows, distinguish necessary vs. excessive device permissions, and apply data minimisation checklists.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Always ask: 'Does this feature truly need this permission to work?'",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think: less personal data collected means far less risk if anything is ever leaked or misused.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

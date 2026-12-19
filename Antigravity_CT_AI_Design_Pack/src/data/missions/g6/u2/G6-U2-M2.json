@@ -1,0 +1,261 @@
+{
+  "missionId": "G6-U2-M2",
+  "lessonVersion": 1,
+  "title": "AI Fact-Checker Lab",
+  "scenario": "A fictional AI summary drafted four claims for a school science-and-civics newsletter; some match verified reference cards, one is a classic hallucinated contradiction, and one cannot be confirmed at all. Audit every claim with exact source citations.",
+  "objective": "Cross-check AI-generated claims against reviewed local reference sources, classify Supported vs. Contradicted vs. Insufficient Evidence accurately, and cite exact source IDs.",
+  "companion": "Nila",
+  "connect": {
+    "story": "Great fact-checkers NEVER guess. When a reviewed reference proves a claim true, cite it; when a source directly refutes it, mark Contradicted; and when NO verified source confirms or denies it, honestly mark 'Insufficient Evidence'.",
+    "priorLink": "Language / Social Studies: primary vs. secondary sources, citations, and critical media evaluation.",
+    "predictionQuestion": "An AI summary claims a fictional town built a 'solar monorail in 1998', but NONE of the classroom reference sources mention any monorail. What is the honest fact-checking verdict?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Insufficient Evidence (No matching verified source); never invent proof or assume it is true."
+      },
+      {
+        "id": "p2",
+        "text": "Supported — because the AI sounded confident."
+      },
+      {
+        "id": "p3",
+        "text": "Invent a fake page number to back it up."
+      }
+    ],
+    "predictionNote": "Correct. Admitting 'Insufficient Evidence' stops unverified claims from spreading."
+  },
+  "offline": {
+    "summary": "Compare 3 printed AI-style summary sentences against your approved classroom science or social studies textbook, underlining the exact page/paragraph that confirms, contradicts, or leaves a claim unverified.",
+    "safetyNote": "Use teacher-approved textbooks and local source cards only; no unmoderated web browsing required.",
+    "checklist": [
+      "Read each claim word-for-word, especially numbers, dates, and names.",
+      "Match against the exact sentence in the classroom reference card.",
+      "Label unresolved claims honestly as 'Insufficient Evidence' until verified."
+    ],
+    "recordingPrompt": "Record one hallucination or unverified claim you caught in class:",
+    "observationChips": [
+      "Caught a contradicted number by checking the exact classroom water-cycle reference card.",
+      "Marked a claim with no reference backing as 'Insufficient Evidence' instead of guessing.",
+      "Every verified verdict listed the exact source ID (S1, S2, S3, or None)."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Approved classroom science/civics textbook excerpts",
+      "Highlighters"
+    ],
+    "offlineInstructions": [
+      "Emphasise that 'Insufficient Evidence' is a valid, high-rigor answer whenever the provided reference cards neither confirm nor refute a claim."
+    ],
+    "expectedSolutions": [
+      "q1: 'Mark Insufficient Evidence and seek an authoritative primary source before publishing'.",
+      "q2 (4-Claim Fact-Checker Table): Claim 1 (Photosynthesis uses sunlight, water, CO2) -> Supported + S1; Claim 2 (Rainwater harvesting banned by Green Valley Council) -> Contradicted + S2; Claim 3 (Mars has 14 liquid-water oceans) -> Contradicted + S3; Claim 4 (Green Valley planted 450 banyan trees in 1984) -> Insufficient Evidence + No matching verified source (none)."
+    ],
+    "misconceptions": [
+      "Forcing every unmentioned claim into 'Contradicted' or 'Supported' instead of recognising 'Insufficient Evidence'."
+    ],
+    "differentiation": [
+      "Support: Read all 3 short Source Cards (S1, S2, S3) first before choosing verdicts in the table.",
+      "Extension: Write a 1-sentence correction for Claim 2 citing S2 accurately."
+    ],
+    "review": "Teacher Review Required: verify learner's reflection and confirm all classroom-added source examples are teacher-approved.",
+    "noDeviceOption": "Complete the Claim–Verdict–Source Citation audit table on paper using printed reference cards."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "When checking an AI-drafted fact for a school report, what is the difference between 'Contradicted' and 'Insufficient Evidence'?",
+      "options": [
+        {
+          "id": "a",
+          "text": "'Contradicted' means a verified source directly disproves the claim; 'Insufficient Evidence' means the available sources do not confirm or disprove it yet."
+        },
+        {
+          "id": "b",
+          "text": "They mean the exact same thing."
+        },
+        {
+          "id": "c",
+          "text": "'Insufficient Evidence' means the claim is definitely true."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Ask: Did the textbook explicitly say the opposite, OR did the textbook simply not mention that detail?",
+      "feedback": {
+        "correct": "Precise critical literacy. Separating direct refutation from missing evidence keeps audits honest.",
+        "incorrect": "Contradicted requires disproving evidence in a source; Insufficient Evidence means no source here settles it."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "fact-check",
+      "prompt": "Audit all 4 AI-drafted newsletter claims against the 3 reviewed local reference cards below. Choose BOTH the exact verdict AND the matching source citation.",
+      "config": {
+        "disclaimer": "All school-town details below (Green Valley School) are fictional classroom fixtures paired with reviewed science facts; offline and teacher-reviewable.",
+        "sources": [
+          {
+            "id": "s1",
+            "title": "Grade 6 Science Unit: Plant Photosynthesis",
+            "origin": "Reviewed Classroom Science Reader, p. 42",
+            "excerpt": "Green plants use sunlight, water, and carbon dioxide inside chlorophyll-rich leaves to produce glucose (food) and release oxygen."
+          },
+          {
+            "id": "s2",
+            "title": "Fictional Green Valley Civic Bulletin (Issue 4)",
+            "origin": "Fictional Classroom Civics Fixture",
+            "excerpt": "In 2023, the fictional Green Valley School Council approved rooftop rainwater harvesting tanks across all three classroom blocks to irrigate the campus vegetable garden."
+          },
+          {
+            "id": "s3",
+            "title": "Grade 6 Space Reference: Planet Mars",
+            "origin": "Reviewed Classroom Astronomy Card",
+            "excerpt": "Mars is a cold desert planet with a thin carbon-dioxide atmosphere and polar ice caps; it does NOT have open liquid-water oceans on its surface today."
+          }
+        ],
+        "claims": [
+          {
+            "id": "c1",
+            "contextTag": "Claim 1 (Biology)",
+            "claimText": "Green plants use sunlight, water, and carbon dioxide to make food and release oxygen.",
+            "expectedVerdict": "supported",
+            "expectedSourceId": "s1",
+            "explanation": "Source S1 directly confirms sunlight, water, carbon dioxide, glucose, and oxygen release."
+          },
+          {
+            "id": "c2",
+            "contextTag": "Claim 2 (Civic Policy)",
+            "claimText": "The fictional Green Valley School Council banned rainwater harvesting tanks in 2023.",
+            "expectedVerdict": "contradicted",
+            "expectedSourceId": "s2",
+            "explanation": "Source S2 states the exact opposite: the council APPROVED rooftop rainwater harvesting tanks."
+          },
+          {
+            "id": "c3",
+            "contextTag": "Claim 3 (Astronomy)",
+            "claimText": "Mars currently has 14 deep liquid-water oceans covering its surface.",
+            "expectedVerdict": "contradicted",
+            "expectedSourceId": "s3",
+            "explanation": "Source S3 directly contradicts this hallucination: Mars has no open liquid-water oceans today."
+          },
+          {
+            "id": "c4",
+            "contextTag": "Claim 4 (Unverified History)",
+            "claimText": "Fictional Green Valley School planted exactly 450 banyan trees in 1984.",
+            "expectedVerdict": "insufficient-evidence",
+            "expectedSourceId": "none",
+            "explanation": "None of S1, S2, or S3 mention 450 banyan trees or 1984; mark Insufficient Evidence with No matching verified source."
+          }
+        ]
+      },
+      "hint": "Claim 1 = Supported (S1); Claim 2 = Contradicted (S2); Claim 3 = Contradicted (S3); Claim 4 = Insufficient Evidence (No matching verified source).",
+      "hintLadder": {
+        "recall": "Match each claim's topic to S1 (plants), S2 (Green Valley rainwater), S3 (Mars), or None (not mentioned anywhere).",
+        "highlight": "Claim 2 flipped 'approved' into 'banned' (Contradicted by S2); Claim 4 isn't in any source card (Insufficient Evidence + None).",
+        "workedExample": "C1: Supported/S1, C2: Contradicted/S2, C3: Contradicted/S3, C4: Insufficient Evidence/No matching verified source.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"AI Fact-Checker Lab\" should you check first?"
+      }
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Why is citing a verified primary/textbook source stronger than writing 'The AI told me so' in a school project?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "AI tools can invent realistic-sounding details (like 450 banyan trees or Martian oceans), whereas verified sources can be checked by any reader.",
+        "Marking 'Insufficient Evidence' when a source is missing keeps our class newsletter trustworthy."
+      ],
+      "rubric": [
+        "Explains why AI output is not an authoritative primary source",
+        "Values transparent citation and Insufficient Evidence honesty"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Claim–Evidence–Citation Fact-Check Card (4 steps).",
+      "artifactKind": "ai-verification-report",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "fc-1",
+          "label": "Claim 1 verified: Supported by Science Reader (S1)",
+          "icon": "sprout"
+        },
+        {
+          "id": "fc-2",
+          "label": "Claim 2 caught: Contradicted by Civic Bulletin (S2)",
+          "icon": "water"
+        },
+        {
+          "id": "fc-3",
+          "label": "Claim 3 caught: Hallucination contradicted by Mars Card (S3)",
+          "icon": "sun"
+        },
+        {
+          "id": "fc-4",
+          "label": "Claim 4 held: Insufficient Evidence (no verified source yet)",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: AI Fact-Checker Lab",
+    "explanation": "Great fact-checkers NEVER guess. When a reviewed reference proves a claim true, cite it; when a source directly refutes it, mark Contradicted; and when NO verified source confirms or denies it, honestly mark 'Insufficient Evidence'.",
+    "everydayExample": "A fictional AI summary drafted four claims for a school science-and-civics newsletter; some match verified reference cards, one is a classic hallucinated contradiction, and one cannot be confirmed at all. Audit every claim with exact source citations.",
+    "keyRule": "Correct. Admitting 'Insufficient Evidence' stops unverified claims from spreading."
+  },
+  "workedExample": {
+    "title": "Worked Example: AI Fact-Checker Lab",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Cross-check AI-generated claims against reviewed local reference sources, classify Supported vs. Contradicted vs. Insufficient Evidence accurately, and cite exact source IDs.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Admitting 'Insufficient Evidence' stops unverified claims from spreading.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Ask: Did the textbook explicitly say the opposite, OR did the textbook simply not mention that detail?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

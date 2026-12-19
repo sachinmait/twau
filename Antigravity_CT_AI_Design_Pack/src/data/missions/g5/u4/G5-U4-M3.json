@@ -1,0 +1,225 @@
+{
+  "missionId": "G5-U4-M3",
+  "lessonVersion": 1,
+  "title": "Debiasing Challenge",
+  "scenario": "Time to fix the skewed fruit classifier. Balance the training dataset with underrepresented Green Raw Mangoes and Shaded Apples, aim to exceed our >85% classroom goal on the locked benchmark, and then test on a brand-new Fresh Unseen Holdout.",
+  "objective": "Balance training representation across subgroups, measure before/after accuracy on a locked benchmark against an >85% goal, verify generalisation on a separate unseen holdout, and state remaining limitations.",
+  "companion": "Tara",
+  "connect": {
+    "story": "Exceeding 85% on a classroom benchmark is an exciting engineering goal; NOT a magic guarantee of perfection. True scientists verify on a completely fresh unseen holdout AND openly list what could still fool the model.",
+    "priorLink": "Social Studies / Math: percentages, before/after comparison tables, and fair representation.",
+    "predictionQuestion": "After balancing your training set and passing >85% on the locked 8-item benchmark, why do we ALSO run a separate Fresh Unseen Holdout (4 brand-new items)?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "To verify the balanced model generalises to brand-new examples it never influenced during tuning; and remember >85% is still a goal, not a guarantee."
+      },
+      {
+        "id": "p2",
+        "text": "Because once a model passes 85%, it can never make another mistake anywhere in the world."
+      },
+      {
+        "id": "p3",
+        "text": "To copy the holdout labels back into the training data."
+      }
+    ],
+    "predictionNote": "Real scientific rigor. Independent holdout testing + honest limitation statements prevent overconfidence."
+  },
+  "offline": {
+    "summary": "Design a balanced dataset collection plan on paper covering at least 4 fruit varieties/lighting conditions with equal counts per class, and sketch a Before vs After subgroup accuracy table.",
+    "safetyNote": "Use fruit/object samples only—never photograph people.",
+    "checklist": [
+      "Plan balanced counts across Yellow Mango, Green Raw Mango, Red Apple, and Shaded Apple.",
+      "Keep 3 separate sets: Training Set, Locked Benchmark, and Fresh Unseen Holdout.",
+      "Write 2 limitations even after passing >85% (e.g., green apples or blurry photos were not trained)."
+    ],
+    "recordingPrompt": "Record your Before vs After benchmark & holdout results:",
+    "observationChips": [
+      "Adding Green Raw Mangoes & Shaded Apples lifted locked benchmark accuracy above 85%.",
+      "Fresh Unseen Holdout (4 new items) confirmed generalisation without peeking during tuning.",
+      "Passing 85% is a classroom goal, NOT a guarantee; unseen varieties like green apples could still fail."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Before/After Dataset Audit Table worksheet"
+    ],
+    "offlineInstructions": [
+      "Check that learners explain BOTH why balanced training lifted green-mango accuracy AND why >85% does not guarantee perfection on unseen fruit types (e.g., green Granny Smith apples or sliced fruit)."
+    ],
+    "expectedSolutions": [
+      "q1: 'Exceeding 85% is a classroom challenge goal; it is NOT a guarantee of universal accuracy or fairness across unseen real-world cases'.",
+      "q2 (Debiasing Challenge Lab): Select the diverse balanced training set (including Green Raw Mangoes & Shaded Apples), click 'Train & Evaluate on Locked Benchmark (8 items)' (exceeds 85%), click 'Run Fresh Unseen Holdout (4 items)', document a limitation, and select Option A."
+    ],
+    "misconceptions": [
+      "Treating '>85%' as proof that a classifier is '100% fair' or ready for real-world deployment without ongoing audits."
+    ],
+    "differentiation": [
+      "Support: Click 'Select Diverse Balanced Set (11)', then click 'Train & Evaluate on Locked Benchmark (8 items)', then 'Run Fresh Unseen Holdout (4 items)'.",
+      "Extension: Try adding ONLY Green Raw Mangoes (without Shaded Apples) first, compare the subgroup table, and see why every subgroup matters."
+    ],
+    "review": "Teacher Review Required: review learner's Before/After per-group table and Limitations & Uncertainty log.",
+    "noDeviceOption": "Fill out the Before vs After subgroup table on paper and list two unseen-condition limitations."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why do responsible AI engineers say '>85% accuracy is a goal, not a guarantee'?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because a model can still miss unseen varieties, lighting, or edge cases; and up to 15% errors can still hurt real users if unmonitored."
+        },
+        {
+          "id": "b",
+          "text": "Because 85% is actually lower than 50%."
+        },
+        {
+          "id": "c",
+          "text": "Because percentages cannot be measured on holdout sets."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Think: What happens to the other 15%, or to a brand-new fruit colour never included in the dataset?",
+      "feedback": {
+        "correct": "Correct. Benchmarks measure progress, never perfection.",
+        "incorrect": "Even a strong score leaves room for mistakes on unseen varieties or real-world shifts."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "fairness-lab",
+      "prompt": "Debiasing Challenge: Add underrepresented Green Raw Mangoes and Shaded Apples to balance your training set, evaluate on the Locked Benchmark (goal: >85%), AND run the Fresh Unseen Holdout (4 brand-new items).",
+      "config": {
+        "mode": "debias-challenge",
+        "defaultK": 3,
+        "goalAccuracyPercent": 85,
+        "disclaimer": "Live Local Debiasing Lab: Aim to exceed 85% on the 8-item locked benchmark by balancing training representation, then verify on the 4-item Fresh Unseen Holdout. Remember: >85% is a classroom challenge goal, NOT a guarantee for all unseen fruits.",
+        "questionPrompt": "Compare your Skewed Baseline vs Balanced Model on BOTH the Locked Benchmark and Fresh Unseen Holdout. What is the most honest conclusion?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "Balancing underrepresented subgroups dramatically reduced subgroup errors and generalized to the Fresh Holdout; yet unseen cases (like green apples or sliced fruit) remain limitations."
+          },
+          {
+            "id": "b",
+            "text": "Our balanced model is now guaranteed to classify every fruit on Earth with zero errors."
+          },
+          {
+            "id": "c",
+            "text": "Balancing the training data made zero difference."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Click 'Select Diverse Balanced Set (11)', then 'Train & Evaluate on Locked Benchmark (8 items)', then 'Run Fresh Unseen Holdout (4 items)', and select Option A.",
+      "hintLadder": {
+        "recall": "Include both Green Raw Mangoes and Shaded Apples in your training set, then run BOTH Benchmark and Fresh Holdout.",
+        "highlight": "Verify your Benchmark accuracy exceeds 85% and Fresh Unseen Holdout has run, then check Option A.",
+        "workedExample": "Click Select Diverse Balanced Set (11) -> Train & Evaluate on Locked Benchmark -> Run Fresh Unseen Holdout -> Option A.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Debiasing Challenge\" should you check first?"
+      }
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Report your exact Before (Skewed) vs After (Balanced) benchmark scores, your Fresh Holdout score, and one limitation that still remains.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Balancing the training set raised locked benchmark accuracy from the skewed baseline to above 85% and fixed green-mango errors.",
+        "On the Fresh Unseen Holdout (4 new items), my model generalized well, though unseen varieties like green apples remain a limitation."
+      ],
+      "rubric": [
+        "Reports Before, After, and Fresh Holdout metrics accurately",
+        "States a realistic remaining limitation"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Before/After & Per-Group Debiasing Table Card (4 steps).",
+      "artifactKind": "model-audit-board",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "db-1",
+          "label": "Before (Skewed 6): Green Raw Mangoes suffered high subgroup errors",
+          "icon": "step"
+        },
+        {
+          "id": "db-2",
+          "label": "Intervention: Added Green Raw Mangoes & Shaded Apples (11 total)",
+          "icon": "sprout"
+        },
+        {
+          "id": "db-3",
+          "label": "After: Exceeded >85% goal on Locked Benchmark + verified Fresh Holdout",
+          "icon": "check"
+        },
+        {
+          "id": "db-4",
+          "label": "Limitation: >85% is a goal, not a guarantee (e.g. green apples untested)",
+          "icon": "sun"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Debiasing Challenge",
+    "explanation": "Exceeding 85% on a classroom benchmark is an exciting engineering goal; NOT a magic guarantee of perfection. True scientists verify on a completely fresh unseen holdout AND openly list what could still fool the model.",
+    "everydayExample": "Time to fix the skewed fruit classifier. Balance the training dataset with underrepresented Green Raw Mangoes and Shaded Apples, aim to exceed our >85% classroom goal on the locked benchmark, and then test on a brand-new Fresh Unseen Holdout.",
+    "keyRule": "Real scientific rigor. Independent holdout testing + honest limitation statements prevent overconfidence."
+  },
+  "workedExample": {
+    "title": "Worked Example: Debiasing Challenge",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Balance training representation across subgroups, measure before/after accuracy on a locked benchmark against an >85% goal, verify generalisation on a separate unseen holdout, and state remaining limitations.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Real scientific rigor. Independent holdout testing + honest limitation statements prevent overconfidence.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Think: What happens to the other 15%, or to a brand-new fruit colour never included in the dataset?",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

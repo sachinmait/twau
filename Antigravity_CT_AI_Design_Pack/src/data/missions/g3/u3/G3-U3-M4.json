@@ -1,0 +1,294 @@
+{
+  "missionId": "G3-U3-M4",
+  "lessonVersion": 1,
+  "title": "Smart Device Design",
+  "scenario": "Unit 3.3 Project. Design a 'Smart School Bag' or 'Smart Plant Pot' by pairing sensors, rules, and outputs; plus two test cases.",
+  "objective": "Design a labelled smart school bag or plant pot with clear Input → Process → Output rules and testable scenarios.",
+  "companion": "Binni",
+  "connect": {
+    "story": "Inventors design devices to solve everyday school needs; like reminding you when a water bottle is missing or when a classroom plant pot gets dry.",
+    "priorLink": "Unit 3.3 Capstone: applying Input → Process → Output and sensor selection to a real school object.",
+    "predictionQuestion": "For a Smart Plant Pot that alerts students when soil is dry, which sensor fits best as the Input?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "A soil moisture sensor inside the pot"
+      },
+      {
+        "id": "p2",
+        "text": "A loud siren speaker"
+      },
+      {
+        "id": "p3",
+        "text": "A paintbrush"
+      }
+    ],
+    "predictionNote": "Correct. A soil moisture sensor measures dryness (Input), and a light or chime warns students (Output)."
+  },
+  "offline": {
+    "summary": "Sketch your Smart School Bag or Smart Plant Pot on paper with coloured arrows labelling every Input Sensor, Processing Rule, and Output Part.",
+    "safetyNote": "This is a paper/conceptual design; do not wire batteries or electronics without teacher supervision.",
+    "checklist": [
+      "Draw your Smart School Bag or Smart Plant Pot clearly on A4 paper.",
+      "Label at least 1 Input Sensor, 1 If-Rule, and 1 Output indicator.",
+      "Share two test cases with a partner: what happens when the sensor triggers vs. when it does not?"
+    ],
+    "recordingPrompt": "Record which device you sketched and one test case:",
+    "observationChips": [
+      "Smart Plant Pot: Dry soil → Blinking blue LED reminder.",
+      "Smart School Bag: Weight sensor checks if water bottle pocket is empty → Gentle chime.",
+      "Added a manual OFF switch so the device stays quiet during class."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "A4 drawing paper",
+      "Coloured pencils",
+      "IPO sticker/label strips"
+    ],
+    "offlineInstructions": [
+      "Invite learners to choose either Smart School Bag or Smart Plant Pot.",
+      "Ensure every drawing clearly labels Input, Rule, Output, and a quiet/off test case.",
+      "Review offline drawings alongside the in-app artifact card."
+    ],
+    "expectedSolutions": [
+      "q1: 'Clear Input sensor, Processing rule, and Output action'.",
+      "q2 (IPO): Smart Plant Pot (Moisture probe → If soil dry, turn on light → Blue LED glows); Smart School Bag (Pocket weight pad → If bottle missing, beep once → Gentle reminder chime).",
+      "q3 (Blocks): Event = Sensor Triggered → Glow Blue Light → Play Gentle Beep."
+    ],
+    "misconceptions": [
+      "Adding magical features without specifying what sensor actually measures the input."
+    ],
+    "differentiation": [
+      "Support: Use the Smart Plant Pot template with 1 sensor and 1 LED.",
+      "Extension: Add a 'Class Quiet Mode' condition."
+    ],
+    "review": "Teacher Review Required: verify labelled sketch/artifact has coherent sensor input, rule, output, and test cases.",
+    "noDeviceOption": "Complete the full labelled poster and test-case table on paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "What three parts must every realistic Smart Device Design clearly label?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Input sensor, Processing rule, and Output action"
+        },
+        {
+          "id": "b",
+          "text": "Only stickers and brand logos"
+        },
+        {
+          "id": "c",
+          "text": "A claim that the bag has human emotions"
+        }
+      ],
+      "answerId": "a",
+      "hint": "Remember the IPO model from Unit 3.3.",
+      "feedback": {
+        "correct": "Correct. Real designs explain what is sensed, what rule runs, and what output happens.",
+        "incorrect": "Every realistic device design needs an Input sensor, a Processing rule, and an Output."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "ipo",
+      "prompt": "Complete the IPO design blueprint for both the Smart Plant Pot and Smart School Bag.",
+      "config": {
+        "rows": [
+          {
+            "id": "pot",
+            "deviceName": "Smart Plant Pot",
+            "deviceCategory": "sensor-smart-machine",
+            "expectedInput": "Soil moisture sensor reads DRY",
+            "expectedProcess": "If dry, turn on water reminder",
+            "expectedOutput": "Blue LED light glows softly"
+          },
+          {
+            "id": "bag",
+            "deviceName": "Smart School Bag",
+            "deviceCategory": "sensor-smart-machine",
+            "expectedInput": "Bottle pocket weight sensor reads EMPTY",
+            "expectedProcess": "If empty at departure, alert once",
+            "expectedOutput": "Gentle reminder chime plays"
+          }
+        ],
+        "inputOptions": [
+          "Soil moisture sensor reads DRY",
+          "Bottle pocket weight sensor reads EMPTY"
+        ],
+        "processOptions": [
+          "If dry, turn on water reminder",
+          "If empty at departure, alert once"
+        ],
+        "outputOptions": [
+          "Blue LED light glows softly",
+          "Gentle reminder chime plays"
+        ]
+      },
+      "hint": "Pair the soil sensor with the plant pot and the weight pad with the school bag."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "blocks",
+      "prompt": "Independent challenge: program the test behaviour for your Smart Plant Pot so when 'Soil is Dry' triggers, it runs: Glow Blue LED → Show Water Icon.",
+      "config": {
+        "mode": "event",
+        "availableEvents": [
+          {
+            "id": "soil_dry",
+            "label": "When Moisture Sensor Reads DRY"
+          },
+          {
+            "id": "soil_wet",
+            "label": "When Moisture Sensor Reads WET"
+          }
+        ],
+        "availableActions": [
+          {
+            "id": "led",
+            "label": "Glow Blue LED"
+          },
+          {
+            "id": "icon",
+            "label": "Show Water Icon"
+          },
+          {
+            "id": "alarm",
+            "label": "Loud Siren"
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "s1",
+            "label": "Test Case 1: Dry soil",
+            "event": "soil_dry",
+            "conditions": {},
+            "expectedTrace": [
+              "led",
+              "icon"
+            ]
+          },
+          {
+            "id": "s2",
+            "label": "Test Case 2: Moist soil (stays quiet)",
+            "event": "soil_wet",
+            "conditions": {},
+            "expectedTrace": []
+          }
+        ]
+      },
+      "hint": "Select 'When Moisture Sensor Reads DRY', then add Glow Blue LED and Show Water Icon."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Describe one test case where your smart device SHOULD stay quiet or off, and why.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "When the soil is already moist, the Smart Plant Pot stays off so we do not overwater.",
+        "When the water bottle is already packed, the Smart School Bag stays quiet."
+      ],
+      "rubric": [
+        "Describes the non-trigger test case",
+        "Explains why staying quiet/off is helpful"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Unit 3.3 Capstone Artifact: Build your Labelled Smart Device Design Card (4–6 steps).",
+      "artifactKind": "smart-device-card",
+      "minSteps": 4,
+      "maxSteps": 6,
+      "suggestedSteps": [
+        {
+          "id": "d-goal",
+          "label": "Problem: Keep plant healthy or bag packed",
+          "icon": "sprout"
+        },
+        {
+          "id": "d-in",
+          "label": "Input: Moisture or weight sensor",
+          "icon": "water"
+        },
+        {
+          "id": "d-rule",
+          "label": "Process: Check clear If-Then rule",
+          "icon": "check"
+        },
+        {
+          "id": "d-out",
+          "label": "Output: Gentle light or reminder chime",
+          "icon": "sun"
+        },
+        {
+          "id": "d-test",
+          "label": "Test Case 1 (Trigger) & Test Case 2 (Quiet)",
+          "icon": "step"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": true,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Smart Device Design",
+    "explanation": "Inventors design devices to solve everyday school needs; like reminding you when a water bottle is missing or when a classroom plant pot gets dry.",
+    "everydayExample": "Unit 3.3 Project. Design a 'Smart School Bag' or 'Smart Plant Pot' by pairing sensors, rules, and outputs; plus two test cases.",
+    "keyRule": "Correct. A soil moisture sensor measures dryness (Input), and a light or chime warns students (Output)."
+  },
+  "workedExample": {
+    "title": "Worked Example: Smart Device Design",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Design a labelled smart school bag or plant pot with clear Input → Process → Output rules and testable scenarios.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. A soil moisture sensor measures dryness (Input), and a light or chime warns students (Output).",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Remember the IPO model from Unit 3.3.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "missionId": "G4-U4-M1",
+  "lessonVersion": 1,
+  "title": "Can Computers Make Things Up?",
+  "scenario": "Nila found two silly fictional classroom images; a flying elephant and a six-fingered poster hand. Help flag visual clues AND learn why clues are NOT final proof.",
+  "objective": "Inspect fictional edited/AI-style images, distinguish visual clues from definitive proof, and recognise that 'looks normal' does not prove an image is real.",
+  "companion": "Nila",
+  "connect": {
+    "story": "Modern software can generate convincing pictures of things that never happened; like elephants with butterfly wings. Even weirder, sometimes synthetic images have odd clues, while other times they look completely normal.",
+    "priorLink": "TWAU / Social Studies: fact vs. imagination and media literacy.",
+    "predictionQuestion": "If an image online has normal-looking hands and shadows, does that PROVE it is a real photograph?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "No. 'Looks normal' is NOT proof; we still need to check the source and ask a trusted adult."
+      },
+      {
+        "id": "p2",
+        "text": "Yes; only six-fingered images can ever be edited or AI-generated."
+      },
+      {
+        "id": "p3",
+        "text": "Computers can never make realistic pictures."
+      }
+    ],
+    "predictionNote": "Correct. Odd fingers are a helpful CLUE to investigate, never a magical proof test."
+  },
+  "offline": {
+    "summary": "Examine 2 silly fictional classroom drawings (a flying elephant and a six-fingered cartoon poster) in pairs and list what is a visual clue vs. what you would check to verify the truth.",
+    "safetyNote": "Use strictly fictional classroom illustrations; never fabricated images of real people or fake school notices.",
+    "checklist": [
+      "Spot one impossible or odd visual detail in each fictional sample.",
+      "Explain why odd visual clues alone are not enough to prove every real or fake photo.",
+      "Write one source question: 'Who made this, and where did it originally come from?'"
+    ],
+    "recordingPrompt": "Record one Clue vs. Proof lesson from your discussion:",
+    "observationChips": [
+      "Butterfly wings on an elephant are an obvious clue the picture is imaginary.",
+      "Six fingers are a clue to check the source; not final proof by itself.",
+      "Even a normal-looking image still needs source verification."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Fictional classroom illustration cards with 'Classroom Example' metadata"
+    ],
+    "offlineInstructions": [
+      "Emphasise both halves of media literacy: (1) spotting obvious clues, and (2) knowing that realistic synthetic images may show ZERO visual glitches."
+    ],
+    "expectedSolutions": [
+      "q1: 'Visual oddities are clues to investigate, not final proof; and normal-looking images can still be synthetic or edited'.",
+      "q2 (Media Check): Flag genuine clues on both fictional scenes and choose the source-checking conclusion.",
+      "q3 (Clue vs Proof Sort): Clue to check vs. Real verification step."
+    ],
+    "misconceptions": [
+      "Teaching children that 'counting fingers' reliably detects all AI-generated images."
+    ],
+    "differentiation": [
+      "Support: Inspect one fictional scene at a time.",
+      "Extension: Discuss why a cartoon illustration in a storybook is fun art (honestly labelled), whereas passing off edited media as real news is misleading."
+    ],
+    "review": "Confirm learner separates visual clues from real source verification.",
+    "noDeviceOption": "Complete the Clue-vs-Proof table on paper with printed classroom examples."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Which statement about spotting edited or AI-generated pictures is TRUE?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Strange details (like 6 fingers) are useful clues to pause, but 'looks normal' does NOT prove a picture is real."
+        },
+        {
+          "id": "b",
+          "text": "Every AI picture always has 6 fingers."
+        },
+        {
+          "id": "c",
+          "text": "If a picture is online, it must be true."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Remember: visual oddities are clues, never a 100% test.",
+      "feedback": {
+        "correct": "Correct. Visual oddities are clues to slow down, and checking the source is what matters most.",
+        "incorrect": "Not all synthetic images have obvious glitches; always pair visual clues with source checks."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "media-check",
+      "prompt": "Inspect these two fictional classroom illustrations, flag visual clues, and pick the best verification conclusion.",
+      "config": {
+        "cases": [
+          {
+            "id": "elephant",
+            "title": "Flying Elephant at Fair",
+            "fictionalTag": "Fictional Classroom Example",
+            "sceneKind": "flying-elephant",
+            "caption": "Real photo of a flying elephant spotted over the town market today.",
+            "sourceInfo": "Anonymous forwarded post; no photographer or trusted news source",
+            "clues": [
+              {
+                "id": "c1",
+                "label": "Impossible biology (elephants do not have butterfly wings)",
+                "isGenuineClue": true
+              },
+              {
+                "id": "c2",
+                "label": "No trusted source or photographer listed",
+                "isGenuineClue": true
+              },
+              {
+                "id": "c3",
+                "label": "The sky is blue",
+                "isGenuineClue": false
+              }
+            ],
+            "verdictOptions": [
+              {
+                "id": "v1",
+                "text": "Likely imaginary/fabricated; do not forward as real news; check trusted sources."
+              },
+              {
+                "id": "v2",
+                "text": "Definitely a real news photo because it has a caption."
+              }
+            ],
+            "expectedVerdictId": "v1",
+            "explanation": "Impossible wings + anonymous source are strong clues not to treat this as real news."
+          },
+          {
+            "id": "hand",
+            "title": "Six-Fingered Science Fair Poster",
+            "fictionalTag": "Fictional Classroom Example",
+            "sceneKind": "six-finger-poster",
+            "caption": "Look at this photo from yesterday's museum visit.",
+            "sourceInfo": "Unlabeled social graphic — no museum name or date",
+            "clues": [
+              {
+                "id": "h1",
+                "label": "Hand shows 6 fingers and odd shadow; clue to investigate",
+                "isGenuineClue": true
+              },
+              {
+                "id": "h2",
+                "label": "Missing museum name, date, and original creator",
+                "isGenuineClue": true
+              },
+              {
+                "id": "h3",
+                "label": "Uses warm yellow colours",
+                "isGenuineClue": false
+              }
+            ],
+            "verdictOptions": [
+              {
+                "id": "v1",
+                "text": "Treat odd fingers as a clue (not final proof) and verify the original source before sharing."
+              },
+              {
+                "id": "v2",
+                "text": "Share it immediately because it looks bright."
+              }
+            ],
+            "expectedVerdictId": "v1",
+            "explanation": "Odd hands and missing provenance are clues to pause and check the real source."
+          }
+        ]
+      },
+      "hint": "Flag the impossible wings / 6 fingers / missing source clues, and pick the verification conclusion for both cards."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "sort-pattern",
+      "prompt": "Independent challenge: separate 'Visual Clue Only (Not Final Proof)' from 'Real Source Verification Step'.",
+      "config": {
+        "mode": "sort",
+        "attributeName": "clue vs verification",
+        "categories": [
+          {
+            "id": "clue",
+            "label": "Visual Clue Only (Not Final Proof)"
+          },
+          {
+            "id": "verify",
+            "label": "Real Source Verification Step"
+          }
+        ],
+        "items": [
+          {
+            "id": "s1",
+            "label": "Counting 5 vs 6 fingers in a drawing",
+            "attributes": {
+              "k": "clue"
+            },
+            "allowedCategories": [
+              "clue"
+            ]
+          },
+          {
+            "id": "s2",
+            "label": "Thinking 'the lighting looks normal to me'",
+            "attributes": {
+              "k": "clue"
+            },
+            "allowedCategories": [
+              "clue"
+            ]
+          },
+          {
+            "id": "s3",
+            "label": "Checking who originally published it",
+            "attributes": {
+              "k": "verify"
+            },
+            "allowedCategories": [
+              "verify"
+            ]
+          },
+          {
+            "id": "s4",
+            "label": "Asking a teacher or checking a trusted encyclopedia",
+            "attributes": {
+              "k": "verify"
+            },
+            "allowedCategories": [
+              "verify"
+            ]
+          }
+        ]
+      },
+      "hint": "Looking at fingers or 'looks normal' are just visual guesses; checking original publisher or trusted reference is verification."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Why is 'the image looks normal' NOT enough to prove a claim online is true?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Edited and AI-generated images can look completely normal, so we must check who made it and verify with a trusted source.",
+        "Visual oddities are clues to slow down, not a complete proof test."
+      ],
+      "rubric": [
+        "Explains that normal-looking media can still be edited/synthetic",
+        "Recommends checking the source"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Create your Clue-vs-Proof Detective Card (3–4 steps).",
+      "artifactKind": "detective-poster",
+      "minSteps": 3,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "cp-1",
+          "label": "Spot odd visual details as a CLUE to pause",
+          "icon": "check"
+        },
+        {
+          "id": "cp-2",
+          "label": "Remember: 'Looks normal' is NOT proof",
+          "icon": "sun"
+        },
+        {
+          "id": "cp-3",
+          "label": "Check original creator, date, and trusted source",
+          "icon": "check"
+        },
+        {
+          "id": "cp-4",
+          "label": "Do not forward surprising claims before checking",
+          "icon": "step"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Can Computers Make Things Up?",
+    "explanation": "Modern software can generate convincing pictures of things that never happened; like elephants with butterfly wings. Even weirder, sometimes synthetic images have odd clues, while other times they look completely normal.",
+    "everydayExample": "Nila found two silly fictional classroom images; a flying elephant and a six-fingered poster hand. Help flag visual clues AND learn why clues are NOT final proof.",
+    "keyRule": "Correct. Odd fingers are a helpful CLUE to investigate, never a magical proof test."
+  },
+  "workedExample": {
+    "title": "Worked Example: Can Computers Make Things Up?",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Inspect fictional edited/AI-style images, distinguish visual clues from definitive proof, and recognise that 'looks normal' does not prove an image is real.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Odd fingers are a helpful CLUE to investigate, never a magical proof test.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Remember: visual oddities are clues, never a 100% test.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

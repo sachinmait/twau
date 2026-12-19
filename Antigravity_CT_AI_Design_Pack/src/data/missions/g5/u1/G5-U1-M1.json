@@ -1,0 +1,309 @@
+{
+  "missionId": "G5-U1-M1",
+  "lessonVersion": 1,
+  "title": "Coordinates and Events",
+  "scenario": "Kiko is modelling a local pond-and-meadow ecosystem on a Cartesian (X, Y) coordinate plane. Place each organism accurately and trace the scientific direction of energy flow.",
+  "objective": "Position ecosystem actors using labelled (X, Y) coordinates and verify food-chain energy-flow arrows from Producer to Top Consumer.",
+  "companion": "Kiko",
+  "connect": {
+    "story": "In Grade 5 science simulations, every moving object has an X (horizontal) and Y (vertical) coordinate, and events trigger when one organism interacts with another.",
+    "priorLink": "Science / Math: ecosystems, food chains, and Cartesian X/Y coordinate grids.",
+    "predictionQuestion": "In a scientific food-chain diagram showing Grass, Grasshopper, Frog, and Hawk, which way do the arrows point?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "From food source to eater (Grass → Grasshopper → Frog → Hawk), showing energy flow."
+      },
+      {
+        "id": "p2",
+        "text": "From eater to food (Hawk → Frog → Grasshopper → Grass)."
+      },
+      {
+        "id": "p3",
+        "text": "In random directions because arrows do not have a fixed meaning."
+      }
+    ],
+    "predictionNote": "Correct. Food-chain arrows always show the flow of energy from the organism eaten to the organism that receives energy."
+  },
+  "offline": {
+    "summary": "Draw a 5×5 (X=0.4, Y=0.4) coordinate grid on squared paper, sketch a 4-stage local food chain at specific coordinates, and verify arrow direction with a partner.",
+    "safetyNote": "Observe local plants and insects safely without touching or disturbing habitats.",
+    "checklist": [
+      "Label horizontal axis X (0 to 4) and vertical axis Y (0 to 4) with origin (0,0) at bottom-left.",
+      "Place 4 organisms at distinct (X, Y) coordinates and write each coordinate pair.",
+      "Draw arrows pointing FROM food source TO consumer to represent energy transfer."
+    ],
+    "recordingPrompt": "Write the 4 coordinates and energy chain you drew on paper:",
+    "observationChips": [
+      "Grass (0,0) → Grasshopper (1,1) → Frog (3,2) → Hawk (4,4).",
+      "Moving right increases X; moving up increases Y.",
+      "Double-checked that arrows point from food source toward the consumer."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Squared graph paper (5×5)",
+      "Coloured pencils",
+      "Ruler"
+    ],
+    "offlineInstructions": [
+      "Clarify the difference between Cartesian Y-up coordinates used in math/Scratch and screen Y-down grids; this lab uses standard math Cartesian coordinates with (0,0) at bottom-left.",
+      "Check the common science misconception of reversing food-chain arrows."
+    ],
+    "expectedSolutions": [
+      "q1: '(X=3, Y=2) means 3 units right and 2 units up from (0,0)'.",
+      "q2 (Meadow food chain): Grass (0,0), Grasshopper (1,2), Frog (3,2), Hawk (4,4); Energy chain: grass → hopper → frog → hawk.",
+      "q3 (Pond food chain challenge): Algae (0,1), Tadpole (1,1), Small Fish (2,3), Kingfisher (4,4); Energy chain: algae → tadpole → fish → kingfisher."
+    ],
+    "misconceptions": [
+      "Swapping X and Y order (plotting (2,3) as X=3, Y=2).",
+      "Drawing food-chain arrows from predator to prey instead of energy-flow direction."
+    ],
+    "differentiation": [
+      "Support: Read 'Along the corridor (X), then up the stairs (Y)' before setting each dropdown.",
+      "Extension: Design a 5-organism food web with two primary consumers sharing one producer."
+    ],
+    "review": "Objective check verifies all X/Y coordinate pairs and scientific energy-flow order.",
+    "noDeviceOption": "Complete the coordinate trace table and food-chain diagram on graph paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Starting from origin (0, 0) at bottom-left, where is coordinate (3, 2) on a Cartesian grid?",
+      "options": [
+        {
+          "id": "a",
+          "text": "3 units right along X, then 2 units up along Y."
+        },
+        {
+          "id": "b",
+          "text": "2 units right along X, then 3 units up along Y."
+        },
+        {
+          "id": "c",
+          "text": "3 units left and 2 units down."
+        }
+      ],
+      "answerId": "a",
+      "hint": "The first number in (X, Y) is always horizontal (X); the second is vertical (Y).",
+      "hintLadder": {
+        "recall": "In (X, Y), X comes first (left-right) and Y comes second (bottom-top).",
+        "highlight": "For (3, 2), move to x=3 across, then up to y=2.",
+        "workedExample": "Correct answer: '3 units right along X, then 2 units up along Y.'",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Coordinates and Events\" should you check first?"
+      },
+      "feedback": {
+        "correct": "Accurate. (3, 2) means x = 3 (horizontal) and y = 2 (vertical).",
+        "incorrect": "Check the order: the first number is always X (horizontal) and the second is Y (vertical)."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "ecosystem",
+      "prompt": "Place all four meadow organisms at their target (X, Y) coordinates, then trace the energy-flow food chain.",
+      "config": {
+        "gridSize": 5,
+        "coordinateNote": "Cartesian plane: origin (0,0) is bottom-left. X increases right (0→4), Y increases up (0→4).",
+        "actors": [
+          {
+            "id": "grass",
+            "name": "Grass",
+            "role": "producer",
+            "targetX": 0,
+            "targetY": 0
+          },
+          {
+            "id": "hopper",
+            "name": "Grasshopper",
+            "role": "primary",
+            "targetX": 1,
+            "targetY": 2
+          },
+          {
+            "id": "frog",
+            "name": "Frog",
+            "role": "secondary",
+            "targetX": 3,
+            "targetY": 2
+          },
+          {
+            "id": "hawk",
+            "name": "Hawk",
+            "role": "top",
+            "targetX": 4,
+            "targetY": 4
+          }
+        ],
+        "expectedEnergyChain": [
+          "grass",
+          "hopper",
+          "frog",
+          "hawk"
+        ],
+        "feedback": {
+          "correct": "Meadow coordinates and energy flow verified: Grass (0,0) → Grasshopper (1,2) → Frog (3,2) → Hawk (4,4)."
+        }
+      },
+      "hint": "Set each organism's X and Y dropdown to match its Goal label, then tap Grass → Grasshopper → Frog → Hawk.",
+      "hintLadder": {
+        "recall": "Match every target (X, Y) pair and start the food chain with the plant producer.",
+        "highlight": "Grass (0,0), Grasshopper (1,2), Frog (3,2), Hawk (4,4); energy flows Grass → Grasshopper → Frog → Hawk.",
+        "workedExample": "Set X/Y to each target listed next to the organism, then tap Grass, Grasshopper, Frog, Hawk in that order.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Coordinates and Events\" should you check first?"
+      }
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "ecosystem",
+      "prompt": "Independent challenge: Map this pond ecosystem onto the 5×5 coordinate plane and verify the pond energy chain.",
+      "config": {
+        "gridSize": 5,
+        "coordinateNote": "Plot each pond species at its field-survey coordinate, then order energy transfer from Producer to Top Consumer.",
+        "actors": [
+          {
+            "id": "algae",
+            "name": "Pond Algae",
+            "role": "producer",
+            "targetX": 0,
+            "targetY": 1
+          },
+          {
+            "id": "tadpole",
+            "name": "Tadpole",
+            "role": "primary",
+            "targetX": 1,
+            "targetY": 1
+          },
+          {
+            "id": "fish",
+            "name": "Small Fish",
+            "role": "secondary",
+            "targetX": 2,
+            "targetY": 3
+          },
+          {
+            "id": "kingfisher",
+            "name": "Kingfisher",
+            "role": "top",
+            "targetX": 4,
+            "targetY": 4
+          }
+        ],
+        "expectedEnergyChain": [
+          "algae",
+          "tadpole",
+          "fish",
+          "kingfisher"
+        ],
+        "feedback": {
+          "correct": "Pond ecosystem model verified. Energy flows from Pond Algae → Tadpole → Small Fish → Kingfisher."
+        }
+      },
+      "hint": "Start the energy chain with Pond Algae (the producer) and end with Kingfisher (the top consumer)."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "How do X/Y coordinates and events help scientists animate or simulate an ecosystem?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Coordinates track each organism's exact position so an event can trigger when two organisms meet.",
+        "Food-chain arrows show energy moving from producers to consumers, not the reverse."
+      ],
+      "rubric": [
+        "Explains role of (X, Y) position variables",
+        "Correctly describes energy-flow arrow direction"
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your Coordinate Trace & Food-Chain Diagram Card (4 steps).",
+      "artifactKind": "simulation-report",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "eco-1",
+          "label": "Producer: Grass at (0,0) captures sunlight",
+          "icon": "sun"
+        },
+        {
+          "id": "eco-2",
+          "label": "Primary Consumer: Grasshopper at (1,2) eats Grass",
+          "icon": "sprout"
+        },
+        {
+          "id": "eco-3",
+          "label": "Secondary Consumer: Frog at (3,2) eats Grasshopper",
+          "icon": "water"
+        },
+        {
+          "id": "eco-4",
+          "label": "Top Consumer: Hawk at (4,4) completes energy chain",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": false
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Coordinates and Events",
+    "explanation": "In Grade 5 science simulations, every moving object has an X (horizontal) and Y (vertical) coordinate, and events trigger when one organism interacts with another.",
+    "everydayExample": "Kiko is modelling a local pond-and-meadow ecosystem on a Cartesian (X, Y) coordinate plane. Place each organism accurately and trace the scientific direction of energy flow.",
+    "keyRule": "Correct. Food-chain arrows always show the flow of energy from the organism eaten to the organism that receives energy."
+  },
+  "workedExample": {
+    "title": "Worked Example: Coordinates and Events",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Position ecosystem actors using labelled (X, Y) coordinates and verify food-chain energy-flow arrows from Producer to Top Consumer.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Food-chain arrows always show the flow of energy from the organism eaten to the organism that receives energy.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "The first number in (X, Y) is always horizontal (X); the second is vertical (Y).",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

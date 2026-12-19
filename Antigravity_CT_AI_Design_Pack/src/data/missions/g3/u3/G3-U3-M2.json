@@ -1,0 +1,330 @@
+{
+  "missionId": "G3-U3-M2",
+  "lessonVersion": 1,
+  "title": "Sensor Safari",
+  "scenario": "Tara is going on a Sensor Safari. Help match cameras, microphones, and touchscreens to the human senses they resemble; without claiming machines 'see' or 'feel' like us.",
+  "objective": "Map electronic sensors (camera, microphone, touchscreen, temperature/moisture sensor) to their input type and human sense analogy.",
+  "companion": "Tara",
+  "connect": {
+    "story": "Humans use eyes, ears, and skin to sense the world. Electronic devices use sensors; like cameras for light, microphones for sound, and touchscreens for pressure/touch.",
+    "priorLink": "TWAU / Science: human sense organs (eyes, ears, skin) vs. electronic sensors.",
+    "predictionQuestion": "Which electronic sensor picks up light patterns in a way that is somewhat like human eyes?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "A camera sensor"
+      },
+      {
+        "id": "p2",
+        "text": "A loudspeaker"
+      },
+      {
+        "id": "p3",
+        "text": "A battery"
+      }
+    ],
+    "predictionNote": "Correct. A camera captures light as numbers, though it still does not understand pictures the way a human brain does."
+  },
+  "offline": {
+    "summary": "Go on a safe 'Sensor Safari' looking at pictured or teacher-held devices (tablet, thermometer, torch) without recording anyone's face or voice.",
+    "safetyNote": "Never take photos or audio recordings of classmates during Sensor Safari.",
+    "checklist": [
+      "Point to where a camera, microphone, or touch surface sits on a sample diagram.",
+      "Match each sensor to the sense organ analogy (eyes, ears, skin).",
+      "Name one thing human senses can do (like feeling warmth or kindness) that sensors cannot."
+    ],
+    "recordingPrompt": "Note one sensor-to-sense match from your Sensor Safari:",
+    "observationChips": [
+      "Microphone captures sound waves, similar to human ears.",
+      "Touchscreen senses finger contact, similar to human skin.",
+      "A speaker is an OUTPUT device, not a sensor."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Printed device diagrams (tablet, digital thermometer, smart speaker)",
+      "Sense organ icon cards"
+    ],
+    "offlineInstructions": [
+      "Clarify the difference between INPUT sensors (camera, mic, touch) and OUTPUT parts (screen, speaker, motor).",
+      "Remind learners never to record people without consent."
+    ],
+    "expectedSolutions": [
+      "q1 (Match): Camera ↔ Eyes (light/image), Microphone ↔ Ears (sound), Touchscreen ↔ Skin (touch/tap), Speaker ↔ Output (not a sensor!).",
+      "q2 (IPO): Camera (Light pattern → Check barcode → Show price), Microphone (Spoken keyword → Match command → Play chime), Touchscreen (Finger tap → Open selected button → Show next screen).",
+      "q3 (Sort): Input Sensors = Camera, Microphone, Soil moisture probe; Outputs = Speaker, Screen display, Water pump."
+    ],
+    "misconceptions": [
+      "Confusing output devices (speakers, screens) with input sensors."
+    ],
+    "differentiation": [
+      "Support: Pair Camera/Eyes and Mic/Ears first.",
+      "Extension: Add a soil moisture probe for Grade 5 preview."
+    ],
+    "review": "Check learner separates input sensors from output parts cleanly.",
+    "noDeviceOption": "Complete the sensor-to-sense matching chart and IPO diagram on paper."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "match",
+      "prompt": "Match each electronic part to its human sense analogy (or spot which one is an Output!).",
+      "pairs": [
+        {
+          "id": "cam",
+          "left": "Camera sensor",
+          "right": "Like Eyes — captures light & images"
+        },
+        {
+          "id": "mic",
+          "left": "Microphone",
+          "right": "Like Ears — captures sound waves"
+        },
+        {
+          "id": "touch",
+          "left": "Touchscreen sensor",
+          "right": "Like Skin — senses finger taps"
+        },
+        {
+          "id": "spk",
+          "left": "Loudspeaker",
+          "right": "Not a sensor — it is an OUTPUT that plays sound"
+        }
+      ],
+      "hint": "Remember: sensors take information IN; speakers send sound OUT."
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "ipo",
+      "prompt": "Complete the Sensor → Process → Output table for three familiar devices.",
+      "config": {
+        "rows": [
+          {
+            "id": "scanner",
+            "deviceName": "Library Barcode Scanner",
+            "deviceCategory": "sensor-smart-machine",
+            "expectedInput": "Camera reads barcode lines",
+            "expectedProcess": "Look up book ID in list",
+            "expectedOutput": "Show book title on screen"
+          },
+          {
+            "id": "tablet",
+            "deviceName": "Classroom Tablet Button",
+            "deviceCategory": "sensor-smart-machine",
+            "expectedInput": "Touchscreen senses finger tap",
+            "expectedProcess": "Run button click action",
+            "expectedOutput": "Turn to next storybook page"
+          },
+          {
+            "id": "timer",
+            "deviceName": "Voice Kitchen Timer",
+            "deviceCategory": "sensor-smart-machine",
+            "expectedInput": "Microphone captures '5 minutes'",
+            "expectedProcess": "Start 5-minute countdown",
+            "expectedOutput": "Ring bell when time hits zero"
+          }
+        ],
+        "inputOptions": [
+          "Camera reads barcode lines",
+          "Touchscreen senses finger tap",
+          "Microphone captures '5 minutes'"
+        ],
+        "processOptions": [
+          "Look up book ID in list",
+          "Run button click action",
+          "Start 5-minute countdown"
+        ],
+        "outputOptions": [
+          "Show book title on screen",
+          "Turn to next storybook page",
+          "Ring bell when time hits zero"
+        ]
+      },
+      "hint": "Pair Camera with barcode, Touchscreen with finger tap, and Microphone with spoken minutes."
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "sort-pattern",
+      "prompt": "Independent challenge: separate these 6 parts into Input Sensors vs. Output Parts.",
+      "config": {
+        "mode": "sort",
+        "attributeName": "input vs output role",
+        "categories": [
+          {
+            "id": "input",
+            "label": "Input Sensor (Senses In)"
+          },
+          {
+            "id": "output",
+            "label": "Output Part (Acts Out)"
+          }
+        ],
+        "items": [
+          {
+            "id": "cam",
+            "label": "Camera lens",
+            "attributes": {
+              "io": "input"
+            },
+            "allowedCategories": [
+              "input"
+            ]
+          },
+          {
+            "id": "mic",
+            "label": "Microphone",
+            "attributes": {
+              "io": "input"
+            },
+            "allowedCategories": [
+              "input"
+            ]
+          },
+          {
+            "id": "moist",
+            "label": "Soil moisture probe",
+            "attributes": {
+              "io": "input"
+            },
+            "allowedCategories": [
+              "input"
+            ]
+          },
+          {
+            "id": "spk",
+            "label": "Speaker",
+            "attributes": {
+              "io": "output"
+            },
+            "allowedCategories": [
+              "output"
+            ]
+          },
+          {
+            "id": "led",
+            "label": "Warning LED light",
+            "attributes": {
+              "io": "output"
+            },
+            "allowedCategories": [
+              "output"
+            ]
+          },
+          {
+            "id": "pump",
+            "label": "Mini water dripper",
+            "attributes": {
+              "io": "output"
+            },
+            "allowedCategories": [
+              "output"
+            ]
+          }
+        ]
+      },
+      "hint": "Sensors measure the world (light, sound, moisture); outputs light up, make sound, or move water."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Why is a speaker an Output while a microphone is an Input sensor?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "A microphone takes sound IN to the machine, while a speaker sends sound OUT to our ears.",
+        "Sensors gather inputs; outputs show or play the result."
+      ],
+      "rubric": [
+        "Correctly distinguishes microphone (input) and speaker (output)"
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Compose your Sensor-Input-Output Diagram Card (3–5 steps).",
+      "artifactKind": "smart-device-card",
+      "minSteps": 3,
+      "maxSteps": 5,
+      "suggestedSteps": [
+        {
+          "id": "s-in",
+          "label": "Sensor senses light, sound, or touch",
+          "icon": "sun"
+        },
+        {
+          "id": "s-sig",
+          "label": "Convert reading to digital input",
+          "icon": "step"
+        },
+        {
+          "id": "s-rule",
+          "label": "Program checks the matching rule",
+          "icon": "check"
+        },
+        {
+          "id": "s-out",
+          "label": "Output plays sound or updates screen",
+          "icon": "flower"
+        }
+      ],
+      "reviewRequired": true
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Sensor Safari",
+    "explanation": "Humans use eyes, ears, and skin to sense the world. Electronic devices use sensors; like cameras for light, microphones for sound, and touchscreens for pressure/touch.",
+    "everydayExample": "Tara is going on a Sensor Safari. Help match cameras, microphones, and touchscreens to the human senses they resemble; without claiming machines 'see' or 'feel' like us.",
+    "keyRule": "Correct. A camera captures light as numbers, though it still does not understand pictures the way a human brain does."
+  },
+  "workedExample": {
+    "title": "Worked Example: Sensor Safari",
+    "summary": "Follow Binni step by step to see how to check this idea before trying it yourself.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Map electronic sensors (camera, microphone, touchscreen, temperature/moisture sensor) to their input type and human sense analogy.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. A camera captures light as numbers, though it still does not understand pictures the way a human brain does.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Remember: sensors take information IN; speakers send sound OUT.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

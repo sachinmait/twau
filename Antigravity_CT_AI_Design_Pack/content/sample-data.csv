@@ -1,0 +1,12 @@
+day,area,fan_minutes,temperature_c,waste_kg
+1,Classroom A,120,29,2.4
+2,Classroom A,135,30,2.2
+3,Classroom A,,31,2.5
+4,Classroom A,145,500,2.1
+5,Classroom A,180,33,3.0
+5,Classroom A,180,33,3.0
+6,Classroom A,230,35,3.8
+7,Classroom A,110,28,1.9
+8,Classroom A,125,29,2.0
+9,Classroom A,150,32,2.7
+10,Classroom A,140,31,2.3

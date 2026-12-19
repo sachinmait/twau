@@ -1,0 +1,11 @@
+{
+  "name": "CT Quest — Grades 3–6 CT & AI Companion",
+  "short_name": "CT Quest",
+  "description": "Self-paced browser-local Computational Thinking and Artificial Intelligence companion for Grades 3 to 6.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7f0",
+  "theme_color": "#176b4d",
+  "icons": []
+}

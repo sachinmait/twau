@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <!-- Grade 6: Responsible AI Innovators — rooftop observatory, neural vote layers, magnifying prism, balance scale compass -->
+  <rect width="400" height="300" fill="#E1F4F3"/>
+  <path d="M0 0 H400 V192 H0 Z" fill="#F7F5EE"/>
+
+  <!-- Neural network layers diagram -->
+  <g transform="translate(34 44)">
+    <rect x="0" y="0" width="182" height="122" rx="16" fill="#FFFFFF" stroke="#006A70" stroke-width="3"/>
+    <!-- Connections -->
+    <g stroke="#84C8C4" stroke-width="2.5">
+      <line x1="36" y1="30" x2="92" y2="42"/>
+      <line x1="36" y1="30" x2="92" y2="82"/>
+      <line x1="36" y1="62" x2="92" y2="42"/>
+      <line x1="36" y1="62" x2="92" y2="82"/>
+      <line x1="36" y1="94" x2="92" y2="42"/>
+      <line x1="36" y1="94" x2="92" y2="82"/>
+      <line x1="92" y1="42" x2="148" y2="62"/>
+      <line x1="92" y1="82" x2="148" y2="62"/>
+    </g>
+    <!-- Input nodes -->
+    <circle cx="36" cy="30" r="10" fill="#E7F0FF" stroke="#174EA6" stroke-width="2.5"/>
+    <circle cx="36" cy="62" r="10" fill="#E7F0FF" stroke="#174EA6" stroke-width="2.5"/>
+    <circle cx="36" cy="94" r="10" fill="#E7F0FF" stroke="#174EA6" stroke-width="2.5"/>
+    <!-- Hidden nodes -->
+    <circle cx="92" cy="42" r="12" fill="#006A70" stroke="#17253A" stroke-width="2.5"/>
+    <circle cx="92" cy="82" r="12" fill="#006A70" stroke="#17253A" stroke-width="2.5"/>
+    <!-- Output node -->
+    <circle cx="148" cy="62" r="14" fill="#F59E0B" stroke="#17253A" stroke-width="2.5"/>
+  </g>
+
+  <!-- Ethical balance scale & compass rose -->
+  <g transform="translate(248 44)">
+    <circle cx="62" cy="62" r="54" fill="#E1F4F3" stroke="#006A70" stroke-width="3"/>
+    <!-- Balance beam -->
+    <line x1="62" y1="28" x2="62" y2="96" stroke="#17253A" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="42" y1="96" x2="82" y2="96" stroke="#17253A" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="28" y1="46" x2="96" y2="46" stroke="#006A70" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Left pan -->
+    <path d="M28 46 L18 70 H38 Z" fill="#FFFFFF" stroke="#17253A" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M16 70 Q28 80 40 70 Z" fill="#F59E0B" stroke="#17253A" stroke-width="2"/>
+    <!-- Right pan -->
+    <path d="M96 46 L86 70 H106 Z" fill="#FFFFFF" stroke="#17253A" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M84 70 Q96 80 108 70 Z" fill="#176B4D" stroke="#17253A" stroke-width="2"/>
+    <circle cx="62" cy="46" r="5" fill="#FCD34D" stroke="#17253A" stroke-width="2"/>
+  </g>
+
+  <!-- Observatory floor & community capstone cards -->
+  <rect x="0" y="192" width="400" height="108" fill="#BDE7E4"/>
+  <rect x="0" y="192" width="400" height="10" fill="#84C8C4"/>
+
+  <!-- Magnifying lens inspecting pixel tile -->
+  <g transform="translate(48 214)">
+    <rect x="0" y="4" width="56" height="56" rx="10" fill="#FFFFFF" stroke="#006A70" stroke-width="2.5"/>
+    <rect x="10" y="14" width="16" height="16" fill="#006A70"/>
+    <rect x="30" y="14" width="16" height="16" fill="#84C8C4"/>
+    <rect x="10" y="34" width="16" height="16" fill="#84C8C4"/>
+    <rect x="30" y="34" width="16" height="16" fill="#17253A"/>
+    <circle cx="52" cy="30" r="16" fill="#FFFFFF" fill-opacity="0.7" stroke="#17253A" stroke-width="3"/>
+    <line x1="63" y1="41" x2="78" y2="56" stroke="#17253A" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Community shield & checklist icon -->
+  <g transform="translate(226 216)">
+    <rect x="0" y="0" width="134" height="58" rx="12" fill="#FFFFFF" stroke="#006A70" stroke-width="2.5"/>
+    <circle cx="28" cy="29" r="14" fill="#E5F4E9" stroke="#11623B" stroke-width="2.5"/>
+    <path d="M22 29 L26 33 L35 24" stroke="#11623B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="52" y="18" width="66" height="8" rx="4" fill="#006A70"/>
+    <rect x="52" y="33" width="46" height="8" rx="4" fill="#84C8C4"/>
+  </g>
+</svg>

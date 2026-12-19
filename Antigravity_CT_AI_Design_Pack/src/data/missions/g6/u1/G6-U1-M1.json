@@ -1,0 +1,330 @@
+{
+  "missionId": "G6-U1-M1",
+  "lessonVersion": 1,
+  "title": "Pixel Matrices and Edges",
+  "scenario": "How does computer vision spot an edge inside an image without human eyes? Slide a real 3×3 mathematical edge kernel across a 5×5 numeric pixel grid and inspect every multiply-and-add output.",
+  "objective": "Modify pixel brightness matrices, apply 3×3 edge-detection convolution filters, and interpret numeric edge responses on uniform vs. boundary regions.",
+  "companion": "Binni",
+  "connect": {
+    "story": "To a computer, a photograph is just a grid (matrix) of brightness numbers. Early vision layers slide small 3×3 weight grids called filters (kernels) across pixels; uniform areas cancel to 0, while sharp borders light up with large positive or negative sums.",
+    "priorLink": "Science / Math: human eye contrast detection, integer arithmetic (positive/negative multiplication), and matrices.",
+    "predictionQuestion": "If you apply a vertical edge filter `[-1, 0, +1]` across a 3×3 patch where EVERY pixel has the exact same brightness (all 5s), what is the filtered output number?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "0; because the negative left weights (−15) and positive right weights (+15) cancel out completely."
+      },
+      {
+        "id": "p2",
+        "text": "45 — because all pixels add up positively."
+      },
+      {
+        "id": "p3",
+        "text": "99 — because uniform gray is the sharpest edge."
+      }
+    ],
+    "predictionNote": "Correct. Flat, uniform regions cancel out to 0 so edge filters isolate only brightness changes."
+  },
+  "offline": {
+    "summary": "Work in pairs with 5×5 squared digit grids (e.g., a vertical bar or L-shape in 0s and 9s); slide a cut-out 3×3 paper window across the grid and compute two output cells by hand.",
+    "safetyNote": "Classroom paper and math activity only; no camera needed.",
+    "checklist": [
+      "Draw a 5×5 grid where columns 1–2 are 0 (dark) and columns 3–5 are 9 (bright).",
+      "Compute the centre 3×3 patch using Vertical Edge weights [-1,0,+1; -1,0,+1; -1,0,+1].",
+      "Verify that a flat all-9 region produces 0 while the dark-to-bright vertical border produces +27."
+    ],
+    "recordingPrompt": "Record one edge response you calculated on paper:",
+    "observationChips": [
+      "On a 0-to-9 vertical boundary, the Vertical Edge Filter produced +27 (3×9 − 3×0).",
+      "On a uniform all-9 or all-0 patch, the edge filter output dropped to 0.",
+      "Switching to Horizontal Edge Filter gave 0 on a vertical stripe; filters are direction-specific."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "5×5 squared grid sheets",
+      "Cut-out 3×3 paper filter windows"
+    ],
+    "offlineInstructions": [
+      "Connect signed integer arithmetic directly to computer vision feature extraction; this demystifies 'AI vision' into concrete Grade 6 arithmetic."
+    ],
+    "expectedSolutions": [
+      "q1: 'A flat uniform region gives 0 because negative and positive filter weights cancel out'.",
+      "q2 (5×5 Vertical Stripe Matrix): Vertical Edge Filter gives +27 along the left column of the 3×3 output (dark 0 on left, bright 9 on right) and 0 on the uniform right region; tapping a pixel updates outputs live; Option A.",
+      "q3 (Horizontal vs Vertical Filter Challenge): On a horizontal dark-to-bright boundary, switching to Horizontal Edge Filter yields +27 while Vertical gives 0."
+    ],
+    "misconceptions": [
+      "Assuming computer vision 'sees objects' directly rather than computing numeric pixel differences layer by layer."
+    ],
+    "differentiation": [
+      "Support: Click any cell in the 3×3 Edge Response grid to see the live multiply-and-add formula directly underneath.",
+      "Extension: Try the Centre-Surround Outline filter on a single bright 9 surrounded by 0s (response = +36!)."
+    ],
+    "review": "Objective check verifies exact 3×3 convolution math and interactive pixel-filter experimentation.",
+    "noDeviceOption": "Slide a paper 3×3 kernel template across a 5×5 grid and write the 3×3 output matrix by hand."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "choice",
+      "prompt": "Why does a Vertical Edge Filter use `-1` on the left column and `+1` on the right column?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Subtracting left pixels from right pixels cancels flat areas to 0 and produces a large number only where brightness jumps horizontally across a vertical edge."
+        },
+        {
+          "id": "b",
+          "text": "To delete every pixel in the photo."
+        },
+        {
+          "id": "c",
+          "text": "Because computers cannot add positive numbers."
+        }
+      ],
+      "answerId": "a",
+      "hint": "Look at what happens when Left = 0 and Right = 9 versus when Left = 9 and Right = 9.",
+      "feedback": {
+        "correct": "Correct. Subtraction isolates contrast changes while ignoring flat backgrounds.",
+        "incorrect": "Negative on the left and positive on the right measures the difference across a vertical boundary."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "play",
+      "type": "pixels-edges",
+      "prompt": "Inspect this 5×5 vertical dark-to-bright stripe with the Vertical Edge Filter, click cells in the 3×3 output to read the live formula, and tap at least one input pixel to see how the edge map changes.",
+      "config": {
+        "initialGrid": [
+          [
+            0,
+            0,
+            9,
+            9,
+            9
+          ],
+          [
+            0,
+            0,
+            9,
+            9,
+            9
+          ],
+          [
+            0,
+            0,
+            9,
+            9,
+            9
+          ],
+          [
+            0,
+            0,
+            9,
+            9,
+            9
+          ],
+          [
+            0,
+            0,
+            9,
+            9,
+            9
+          ]
+        ],
+        "defaultKernel": "vertical",
+        "requiredKernel": "vertical",
+        "requireEdit": true,
+        "questionPrompt": "Before editing, columns 1–2 were 0 and columns 3–5 were 9. Why did the right-most column of the 3×3 Vertical Edge output read `0`?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "Because its 3×3 input patch contained ALL 9s (uniform brightness), so (−27) + (+27) canceled out to 0."
+          },
+          {
+            "id": "b",
+            "text": "Because the filter broke on column 3."
+          },
+          {
+            "id": "c",
+            "text": "Because 9 times 1 equals 0."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Tap any cell in the 5×5 input matrix to edit a pixel, keep Vertical Edge Filter active, and choose Option A.",
+      "hintLadder": {
+        "recall": "Remember: uniform patches have zero difference between left and right columns.",
+        "highlight": "Tap any input pixel once so your experiment registers, verify Vertical Edge Filter is selected, and select Option A.",
+        "workedExample": "Click cell (1,1) in Input Pixels, ensure Vertical Edge Filter is active, then choose Option A.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Pixel Matrices and Edges\" should you check first?"
+      }
+    },
+    {
+      "id": "q3",
+      "step": "challenge",
+      "type": "pixels-edges",
+      "prompt": "Independent Challenge: Here is a HORIZONTAL boundary (top rows 0, bottom rows 9). Switch to the Horizontal Edge Filter to detect it, inspect the exact +27 response, and verify.",
+      "config": {
+        "initialGrid": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          [
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          [
+            9,
+            9,
+            9,
+            9,
+            9
+          ]
+        ],
+        "defaultKernel": "vertical",
+        "requiredKernel": "horizontal",
+        "requireEdit": false,
+        "questionPrompt": "Notice how the Vertical Edge Filter produced ALL ZEROS on this horizontal border; what happened when you switched to Horizontal Edge Filter?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "Top row (−1) and bottom row (+1) detected the horizontal boundary strongly (+27 across the edge rows), proving different filters detect different features."
+          },
+          {
+            "id": "b",
+            "text": "Horizontal Edge Filter also produced all zeros."
+          },
+          {
+            "id": "c",
+            "text": "Every filter always gives identical output numbers."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Click the 'Horizontal Edge Filter' button above the grids and inspect the new 3×3 Edge Response numbers."
+    },
+    {
+      "id": "q4",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "Explain in your own words how sliding a numeric 3×3 kernel across pixels helps a computer vision model find shapes without 'seeing' like a human.",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "Each 3×3 filter multiplies nearby pixel numbers and adds them up; giving 0 on flat areas and strong numbers on edges.",
+        "By combining vertical, horizontal, and outline filters across layers, a vision model turns raw pixel grids into edge features."
+      ],
+      "rubric": [
+        "Describes multiply-and-add pixel filtering accurately",
+        "Avoids claiming the computer 'sees' consciously like a human"
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "q5",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Assemble your Input/Output Edge Matrix Explanation Card (4 steps).",
+      "artifactKind": "neural-feature-report",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "pe-1",
+          "label": "Images start as 2D grids of brightness numbers (0–9)",
+          "icon": "step"
+        },
+        {
+          "id": "pe-2",
+          "label": "3×3 filter slides across patches using multiply-and-add",
+          "icon": "sun"
+        },
+        {
+          "id": "pe-3",
+          "label": "Uniform patches cancel to 0; dark-to-bright borders score ±27",
+          "icon": "check"
+        },
+        {
+          "id": "pe-4",
+          "label": "Different kernels detect vertical, horizontal, and outline edges",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": false
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2",
+      "q3"
+    ],
+    "guidedTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "challengeTaskIds": [
+      "q3"
+    ],
+    "requiredArtifactIds": [
+      "q4",
+      "q5"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Pixel Matrices and Edges",
+    "explanation": "To a computer, a photograph is just a grid (matrix) of brightness numbers. Early vision layers slide small 3×3 weight grids called filters (kernels) across pixels; uniform areas cancel to 0, while sharp borders light up with large positive or negative sums.",
+    "everydayExample": "How does computer vision spot an edge inside an image without human eyes? Slide a real 3×3 mathematical edge kernel across a 5×5 numeric pixel grid and inspect every multiply-and-add output.",
+    "keyRule": "Correct. Flat, uniform regions cancel out to 0 so edge filters isolate only brightness changes."
+  },
+  "workedExample": {
+    "title": "Worked Example: Pixel Matrices and Edges",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Modify pixel brightness matrices, apply 3×3 edge-detection convolution filters, and interpret numeric edge responses on uniform vs. boundary regions.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Correct. Flat, uniform regions cancel out to 0 so edge filters isolate only brightness changes.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Look at what happens when Left = 0 and Right = 9 versus when Left = 9 and Right = 9.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

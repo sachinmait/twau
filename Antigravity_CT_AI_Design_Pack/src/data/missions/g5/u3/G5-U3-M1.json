@@ -1,0 +1,259 @@
+{
+  "missionId": "G5-U3-M1",
+  "lessonVersion": 1,
+  "title": "Anatomy of ML",
+  "scenario": "Step inside the real 4-stage Machine Learning pipeline: Dataset → Training → Model → Prediction. Run our real browser-local k-Nearest Neighbours (kNN) classifier on the controlled `sample-classifier.json` fixture and inspect every neighbour vote.",
+  "objective": "Trace the Dataset → Training → Model → Prediction pipeline, verify strict train/test separation, and interpret real kNN neighbour votes and measured accuracy.",
+  "companion": "Binni",
+  "connect": {
+    "story": "An AI classifier does NOT read minds or 'understand' paper and plastic; it measures numeric features (like brightness and edge density), stores training examples, and predicts new test items by comparing distances to its nearest neighbours.",
+    "priorLink": "Science: material properties (matte paper vs glossy plastic) and coordinate distance.",
+    "predictionQuestion": "Why MUST the test examples be kept completely separate (disjoint) from the training examples?",
+    "predictionOptions": [
+      {
+        "id": "p1",
+        "text": "Testing on already-seen training items only measures memorization; disjoint test items measure real generalisation."
+      },
+      {
+        "id": "p2",
+        "text": "Because computers cannot hold more than 5 examples."
+      },
+      {
+        "id": "p3",
+        "text": "It makes no difference whether training and test items overlap."
+      }
+    ],
+    "predictionNote": "Key ML scientific rule. Keeping train and test strictly disjoint prevents 'memorization cheating' and reveals true model performance."
+  },
+  "offline": {
+    "summary": "Act out the 4 ML roles in small groups using labelled index cards: 1) Dataset Curator splits cards into separate Train & Test envelopes; 2) Trainer plots 6 train points on a 2D chart; 3) Model measures nearest 3 neighbours; 4) Tester checks accuracy honestly.",
+    "safetyNote": "Use classroom objects or paper cards only; no photos of students or personal devices.",
+    "checklist": [
+      "Split labelled cards into two strictly separate envelopes: Train (6) and Test (4).",
+      "Plot training examples using 2 numbers: brightness (luminance) and edge density.",
+      "For each unseen test card, find the 3 closest training cards and take a majority vote."
+    ],
+    "recordingPrompt": "Record what happened when you acted out kNN with paper cards:",
+    "observationChips": [
+      "The model predicted by measuring distance to the 3 nearest training points (k=3).",
+      "On sample-classifier.json, 2 of 4 test items matched (50%), proving models can make mistakes.",
+      "Vote score (e.g., 2/3 = 67%) shows neighbour agreement, NOT guaranteed certainty."
+    ]
+  },
+  "teacher": {
+    "materials": [
+      "Index cards for Dataset/Trainer/Model/Tester roleplay",
+      "2D graph sheet"
+    ],
+    "offlineInstructions": [
+      "Clarify that content/sample-classifier.json is a controlled 10-item teaching fixture designed to show both hits (t1, t3) and misses (t2, t4) transparently.",
+      "Emphasise that voteScorePercent (2/3 = 67% or 3/3 = 100%) is a neighbour vote count, NOT a calibrated probability and NOT 'machine understanding'."
+    ],
+    "expectedSolutions": [
+      "q1: 'Dataset → Split (Disjoint Train/Test) → Fit Model on Train → Evaluate on Held-out Test'.",
+      "q2 (sample-classifier.json k=3 live lab): Predictions ['paper', 'plastic', 'plastic', 'paper'] vs actual ['paper', 'paper', 'plastic', 'plastic'] -> 2/4 (50%). Option: 't1 and t3 matched while t2 and t4 missed because their features sat closer to opposite-class training neighbours'.",
+      "q3: 'Vote score (e.g., 2/3 = 67%) means 2 of the 3 nearest training neighbours voted for that class; NOT a calibrated guarantee of truth'."
+    ],
+    "misconceptions": [
+      "Assuming a high vote score (3/3 = 100%) guarantees the prediction is right; even a 3/3 vote can be wrong if training data is sparse or shifted.",
+      "Testing on training items and mistaking 100% memorization for real accuracy."
+    ],
+    "differentiation": [
+      "Support: Look at the 'Nearest Train IDs' column in the live prediction table to trace exactly why t2 predicted plastic.",
+      "Extension: Change k from 3 to 1 and observe how nearest-neighbour boundaries shift."
+    ],
+    "review": "Objective check verifies real browser kNN execution on content/sample-classifier.json and pipeline/split understanding.",
+    "noDeviceOption": "Plot the 6 training and 4 test points from content/sample-classifier.json on 2D graph paper and measure distances with a ruler."
+  },
+  "worksheet": [
+    {
+      "id": "q1",
+      "step": "play",
+      "type": "reorder",
+      "prompt": "Put the 4 core Machine Learning pipeline stages in the correct scientific order.",
+      "cards": [
+        {
+          "id": "c1",
+          "label": "Collect & label examples, then split into disjoint Train & Test sets"
+        },
+        {
+          "id": "c2",
+          "label": "Train local model using ONLY the Training split"
+        },
+        {
+          "id": "c3",
+          "label": "Generate predictions on the unseen Test split (labels hidden from model)"
+        },
+        {
+          "id": "c4",
+          "label": "Compare predictions against actual labels in a Confusion Matrix"
+        }
+      ],
+      "expectedOrder": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "initialOrder": [
+        "c3",
+        "c1",
+        "c4",
+        "c2"
+      ],
+      "workedOrder": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "hint": "Start with splitting the dataset, train ONLY on Train, predict on unseen Test, then score in a Confusion Matrix.",
+      "feedback": {
+        "correct": "Exact ML pipeline. Keeping test labels hidden until scoring ensures an honest accuracy measurement.",
+        "incorrect": "Remember: split first, train on Train only, predict on unseen Test, then evaluate."
+      }
+    },
+    {
+      "id": "q2",
+      "step": "challenge",
+      "type": "classifier-lab",
+      "prompt": "Run our real browser-local kNN classifier on the controlled `sample-classifier.json` fixture (6 train, 4 disjoint test, k=3). Inspect the Confusion Matrix and nearest neighbours.",
+      "config": {
+        "datasetKind": "sample-fixture",
+        "mode": "anatomy",
+        "defaultK": 3,
+        "defaultTrainIds": [
+          "p1",
+          "p2",
+          "p3",
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "minTrainPerClass": 2,
+        "disclaimer": "Controlled Teaching Fixture (content/sample-classifier.json): Real Euclidean kNN computed live in your browser (zero cloud calls). Notice how this small 6-point fixture intentionally includes boundary cases (t2, t4) to show honest model errors; authentic pixel-object training comes next in Mission 5.3.2.",
+        "questionPrompt": "With all 6 training items and k = 3, what did the live kNN model measure on the 4 disjoint test items (t1–t4)?",
+        "questionOptions": [
+          {
+            "id": "a",
+            "text": "2/4 (50%): t1 and t3 matched, while t2 and t4 missed because their numeric features lay closer to opposite-class neighbours."
+          },
+          {
+            "id": "b",
+            "text": "4/4 (100%): kNN never makes mistakes on unseen test items."
+          },
+          {
+            "id": "c",
+            "text": "0/4 (0%): none of the predictions matched."
+          }
+        ],
+        "expectedOptionId": "a"
+      },
+      "hint": "Click 'Train Local kNN Model', then 'Run Independent Holdout Test (4 items)', and read the Holdout Accuracy tile (2/4 = 50%).",
+      "hintLadder": {
+        "recall": "Keep all 6 training items selected with k = 3 and click both Train and Test.",
+        "highlight": "Read the Individual Holdout Predictions table: t1 (Match), t2 (Miss), t3 (Match), t4 (Miss) -> 2/4 (50%).",
+        "workedExample": "Keep all 6 items checked, k = 3, click Train + Run Holdout Test, then choose Option A.",
+        "guidingQuestion": "Before changing your answer, what rule or clue in \"Anatomy of ML\" should you check first?"
+      }
+    },
+    {
+      "id": "q3",
+      "step": "reflect",
+      "type": "reflection",
+      "prompt": "In your own words, what is the difference between a kNN 'vote score' (like 2/3 = 67%) and human certainty?",
+      "allowedResponse": [
+        "chooseCardsAndReason",
+        "shortText",
+        "teacherObserved"
+      ],
+      "starterStems": [
+        "A vote score of 2/3 just counts how many of the 3 closest training examples agreed; it does not guarantee the prediction is right.",
+        "Because kNN only compares stored numbers, it does not truly understand what paper or plastic is."
+      ],
+      "rubric": [
+        "Distinguishes neighbour vote fraction from guaranteed truth",
+        "Notes model is math, not human understanding"
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "q4",
+      "step": "artifact",
+      "type": "artifact",
+      "prompt": "Build your ML Data Pipeline & Split Inventory Card (4 steps).",
+      "artifactKind": "ml-test-report",
+      "minSteps": 4,
+      "maxSteps": 4,
+      "suggestedSteps": [
+        {
+          "id": "ml1-1",
+          "label": "Disjoint split: 6 Train items vs 4 unseen Test items",
+          "icon": "check"
+        },
+        {
+          "id": "ml1-2",
+          "label": "Features measured: luminance & edgeDensity",
+          "icon": "sun"
+        },
+        {
+          "id": "ml1-3",
+          "label": "Local kNN (k=3) computed nearest neighbour votes",
+          "icon": "step"
+        },
+        {
+          "id": "ml1-4",
+          "label": "Honest score recorded: 2/4 (50%) on fixture boundary cases",
+          "icon": "check"
+        }
+      ],
+      "reviewRequired": false
+    }
+  ],
+  "completion": {
+    "objectiveTaskIds": [
+      "q1",
+      "q2"
+    ],
+    "guidedTaskIds": [
+      "q1"
+    ],
+    "challengeTaskIds": [
+      "q2"
+    ],
+    "requiredArtifactIds": [
+      "q3",
+      "q4"
+    ],
+    "humanReviewRequired": false,
+    "assistanceRecorded": true,
+    "noTimeScore": true
+  },
+  "understand": {
+    "conceptTitle": "Core Concept: Anatomy of ML",
+    "explanation": "An AI classifier does NOT read minds or 'understand' paper and plastic; it measures numeric features (like brightness and edge density), stores training examples, and predicts new test items by comparing distances to its nearest neighbours.",
+    "everydayExample": "Step inside the real 4-stage Machine Learning pipeline: Dataset → Training → Model → Prediction. Run our real browser-local k-Nearest Neighbours (kNN) classifier on the controlled `sample-classifier.json` fixture and inspect every neighbour vote.",
+    "keyRule": "Key ML scientific rule. Keeping train and test strictly disjoint prevents 'memorization cheating' and reveals true model performance."
+  },
+  "workedExample": {
+    "title": "Worked Example: Anatomy of ML",
+    "summary": "Review each step of this parallel walkthrough to see how the method is verified before running your own test.",
+    "steps": [
+      {
+        "label": "1. Identify the goal",
+        "detail": "Trace the Dataset → Training → Model → Prediction pipeline, verify strict train/test separation, and interpret real kNN neighbour votes and measured accuracy.",
+        "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
+      },
+      {
+        "label": "2. Connect the key principle",
+        "detail": "Key ML scientific rule. Keeping train and test strictly disjoint prevents 'memorization cheating' and reveals true model performance.",
+        "whyItWorks": "Checking the core principle prevents common mistakes."
+      },
+      {
+        "label": "3. Apply one step and inspect the evidence",
+        "detail": "Start with splitting the dataset, train ONLY on Train, predict on unseen Test, then score in a Confusion Matrix.",
+        "whyItWorks": "Observing what changes after each action confirms whether your reasoning holds."
+      }
+    ]
+  }
+}

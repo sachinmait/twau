@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CT Quest curriculum manifest",
+  "$defs": {
+    "weeks": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "mission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "weeks",
+        "title",
+        "engine",
+        "digitalActivity",
+        "offlineTask",
+        "interactiveWorksheet",
+        "evidence",
+        "objective",
+        "teacherReviewRequired",
+        "completionMode",
+        "pluggedMinutes",
+        "unpluggedMinutes",
+        "totalMinutes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^G[3-6]-U[1-4]-M[1-5]$"
+        },
+        "weeks": {
+          "$ref": "#/$defs/weeks"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engine": {
+          "enum": [
+            "sequence",
+            "grid",
+            "sort-pattern",
+            "tree",
+            "ipo",
+            "blocks",
+            "privacy",
+            "traffic",
+            "binary",
+            "chart",
+            "rule-vs-example",
+            "classifier",
+            "media-check",
+            "ecosystem",
+            "irrigation",
+            "data-clean",
+            "fairness",
+            "pixels-edges",
+            "neural",
+            "text-predict",
+            "fact-check",
+            "prompt-ethics",
+            "ethics",
+            "project"
+          ]
+        },
+        "digitalActivity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "offlineTask": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interactiveWorksheet": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1
+        },
+        "teacherReviewRequired": {
+          "type": "boolean"
+        },
+        "completionMode": {
+          "const": "objective-check-plus-artifact"
+        },
+        "pluggedMinutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unpluggedMinutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "totalMinutes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "term",
+        "hours",
+        "weeks",
+        "pluggedMinutes",
+        "unpluggedMinutes",
+        "title",
+        "integration",
+        "objective",
+        "artifact",
+        "missions"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[3-6]\\.[1-4]$"
+        },
+        "term": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "hours": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "weeks": {
+          "$ref": "#/$defs/weeks"
+        },
+        "pluggedMinutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unpluggedMinutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "integration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "missions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/mission"
+          }
+        }
+      }
+    },
+    "grade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "grade",
+        "annualHours",
+        "weeks",
+        "pluggedRatio",
+        "world",
+        "units"
+      ],
+      "properties": {
+        "grade": {
+          "enum": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "annualHours": {
+          "enum": [
+            50,
+            75
+          ]
+        },
+        "weeks": {
+          "const": 32
+        },
+        "pluggedRatio": {
+          "enum": [
+            0.2,
+            0.5
+          ]
+        },
+        "world": {
+          "type": "string",
+          "minLength": 1
+        },
+        "units": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/unit"
+          }
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "curriculumVersion",
+    "source",
+    "notes",
+    "grades"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "curriculumVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1
+    },
+    "grades": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/grade"
+      }
+    }
+  }
+}
