@@ -34,12 +34,23 @@ describe('Local storage adapter', () => {
   });
 
   it('falls back to guest mode when localStorage throws', () => {
-    vi.spyOn(window.localStorage, 'getItem').mockImplementation(() => {
-      throw new Error('SecurityError: storage blocked');
+    const localStorageDescriptor = Object.getOwnPropertyDescriptor(window, 'localStorage');
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      get() {
+        throw new DOMException('Storage is blocked', 'SecurityError');
+      },
     });
-    const loaded = loadLocalEnvelope();
-    expect(loaded.status).toBe('unavailable');
-    expect(loaded.envelope.guestMode).toBe(true);
+
+    try {
+      const loaded = loadLocalEnvelope();
+      expect(loaded.status).toBe('unavailable');
+      expect(loaded.envelope.guestMode).toBe(true);
+    } finally {
+      if (localStorageDescriptor) {
+        Object.defineProperty(window, 'localStorage', localStorageDescriptor);
+      }
+    }
   });
 
   it('does not write to localStorage when guestMode is enabled', () => {
