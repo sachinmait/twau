@@ -103,7 +103,7 @@ export function EcosystemTask({
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
         <span className="pill pill-world">
           <Compass size={14} aria-hidden="true" />
-          <span>Ecosystem Coordinate & Energy Lab ({task.id.toUpperCase()})</span>
+          <span>Ecosystem map</span>
         </span>
         {checkRecord && (
           <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>

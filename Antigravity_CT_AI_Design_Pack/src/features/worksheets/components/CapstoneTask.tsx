@@ -3,6 +3,7 @@ import {
   ClipboardCheck,
   Database,
   Plus,
+  Play,
   Printer,
   RotateCcw,
   Trash2,
@@ -16,6 +17,10 @@ import {
   parseSafeObservationCsv,
   type CapstoneAnswer,
 } from '@/features/engines/capstone/capstoneEngine';
+import {
+  runCapstonePrototype,
+  type PrototypeTemplateId,
+} from '@/features/engines/capstone/capstonePrototype';
 import type { TaskCheckRecord, WorksheetMode } from '@/features/progress/storage';
 import type { CapstoneTaskConfig } from '@/features/worksheets/types';
 import { HintLadderBox } from './HintLadderBox';
@@ -50,6 +55,12 @@ export function CapstoneTask({
   const value: CapstoneAnswer = {
     ...DEFAULT_CAPSTONE_ANSWER,
     ...(savedValue ?? {}),
+    prototypeTargetMaterial:
+      savedValue?.prototypeTargetMaterial ?? DEFAULT_CAPSTONE_ANSWER.prototypeTargetMaterial,
+    prototypeRequireCleanMaterial:
+      savedValue?.prototypeRequireCleanMaterial ??
+      DEFAULT_CAPSTONE_ANSWER.prototypeRequireCleanMaterial,
+    prototypeRun: savedValue?.prototypeRun ?? null,
   };
 
   const syntheticPracticeRows = useMemo(() => generateSyntheticPracticeDataset(), []);
@@ -141,6 +152,36 @@ export function CapstoneTask({
 
   const minObs = task.config.minRealObservations ?? 50;
   const minRisks = task.config.minRisks ?? 3;
+  const isClassifierPrototype = value.prototypeTemplateId === 'local-knn';
+  const prototypeParameter = isClassifierPrototype
+    ? Math.max(1, Math.min(9, value.ruleOrThresholdValue))
+    : Math.max(1, Math.min(100, value.ruleOrThresholdValue));
+  const expectedPrototypeRun = task.config.phase === 'prototype'
+    ? runCapstonePrototype(
+        value.prototypeTemplateId as PrototypeTemplateId,
+        prototypeParameter,
+        value.prototypeTargetMaterial,
+        value.prototypeRequireCleanMaterial,
+      )
+    : null;
+  const prototypeRunIsCurrent =
+    Boolean(value.prototypeRun) &&
+    JSON.stringify(value.prototypeRun) === JSON.stringify(expectedPrototypeRun);
+
+  const handleRunPrototype = () => {
+    if (task.config.phase !== 'prototype') return;
+    const result = runCapstonePrototype(
+      value.prototypeTemplateId as PrototypeTemplateId,
+      prototypeParameter,
+      value.prototypeTargetMaterial,
+      value.prototypeRequireCleanMaterial,
+    );
+    onChange({
+      ...value,
+      ruleOrThresholdValue: result.parameter,
+      prototypeRun: result,
+    });
+  };
 
   return (
     <div className="card stack-md" aria-labelledby={`task-title-${task.id}`}>
@@ -148,8 +189,7 @@ export function CapstoneTask({
         <span className="pill pill-world">
           <ClipboardCheck size={14} aria-hidden="true" />
           <span>
-            Community Capstone Workbench · Phase {task.config.phase.toUpperCase()} (
-            {task.id.toUpperCase()})
+            Community project
           </span>
         </span>
         {checkRecord && (
@@ -459,7 +499,7 @@ export function CapstoneTask({
       {task.config.phase === 'prototype' && (
         <div className="stack-md">
           <fieldset className="stack-sm" style={{ border: 'none', padding: 0, margin: 0 }}>
-            <legend className="form-label">1. Select Your Inline Local Prototype Template</legend>
+            <legend className="form-label">1. Choose how your prototype will make decisions</legend>
             <div className="stack-sm">
               {(task.config.prototypeTemplates ?? []).map((tpl) => {
                 const selected = value.prototypeTemplateId === tpl.id;
@@ -472,7 +512,14 @@ export function CapstoneTask({
                       type="radio"
                       name={`cap-tpl-${task.id}`}
                       checked={selected}
-                      onChange={() => onChange({ ...value, prototypeTemplateId: tpl.id })}
+                      onChange={() =>
+                        onChange({
+                          ...value,
+                          prototypeTemplateId: tpl.id,
+                          ruleOrThresholdValue: tpl.id === 'local-knn' ? 3 : 30,
+                          prototypeRun: null,
+                        })
+                      }
                     />
                     <span>
                       <strong>{tpl.title}:</strong> {tpl.summary}
@@ -483,33 +530,140 @@ export function CapstoneTask({
             </div>
           </fieldset>
 
+          {value.prototypeTemplateId === 'decision-tree' ? (
+            <fieldset className="sim-control-card stack-sm">
+              <legend className="form-label">2. Set the sorting rule</legend>
+              <label htmlFor={`cap-target-${task.id}`} className="form-label">
+                Which material should this tree sort?
+              </label>
+              <select
+                id={`cap-target-${task.id}`}
+                className="text-input"
+                value={value.prototypeTargetMaterial}
+                onChange={(e) =>
+                  onChange({
+                    ...value,
+                    prototypeTargetMaterial: e.target.value as 'paper' | 'plastic',
+                    prototypeRun: null,
+                  })
+                }
+              >
+                <option value="paper">Paper</option>
+                <option value="plastic">Plastic</option>
+              </select>
+              <label className="checkbox-row">
+                <input
+                  type="checkbox"
+                  checked={value.prototypeRequireCleanMaterial}
+                  onChange={(e) =>
+                    onChange({
+                      ...value,
+                      prototypeRequireCleanMaterial: e.target.checked,
+                      prototypeRun: null,
+                    })
+                  }
+                />
+                <span>Only sort items that are clean</span>
+              </label>
+            </fieldset>
+          ) : (
+            <div className="sim-control-card stack-sm">
+              <label htmlFor={`cap-param-${task.id}`} className="form-label">
+                2. {isClassifierPrototype ? 'How many similar examples should vote?' : 'Set the alert threshold'}:{' '}
+                <strong>{prototypeParameter}</strong>
+              </label>
+              <input
+                id={`cap-param-${task.id}`}
+                type="range"
+                min={1}
+                max={isClassifierPrototype ? 9 : 100}
+                value={prototypeParameter}
+                onChange={(e) =>
+                  onChange({
+                    ...value,
+                    ruleOrThresholdValue: Number(e.target.value),
+                    prototypeRun: null,
+                  })
+                }
+              />
+              <p style={{ marginBottom: 0, color: 'var(--ink-secondary)' }}>
+                {isClassifierPrototype
+                  ? 'The model compares each test object with this many practice examples.'
+                  : 'The simulator sends an alert when the daily count reaches this value.'}
+              </p>
+            </div>
+          )}
+
           <div className="sim-control-card stack-sm">
-            <label htmlFor={`cap-param-${task.id}`} className="form-label">
-              2. Tune Rule Threshold / Neighbour k Parameter:{' '}
-              <strong>{value.ruleOrThresholdValue}</strong>
-            </label>
-            <input
-              id={`cap-param-${task.id}`}
-              type="range"
-              min={1}
-              max={100}
-              value={value.ruleOrThresholdValue}
-              onChange={(e) =>
-                onChange({ ...value, ruleOrThresholdValue: Number(e.target.value) })
-              }
-            />
+            <div className="meta-row" style={{ justifyContent: 'space-between' }}>
+              <div>
+                <strong>3. Test the prototype</strong>
+                <p style={{ marginBottom: 0, color: 'var(--ink-secondary)' }}>
+                  Run four cases and inspect the outputs before recording your own prediction.
+                </p>
+              </div>
+              <button type="button" className="btn btn-primary" onClick={handleRunPrototype}>
+                <Play size={16} aria-hidden="true" />
+                <span>Run test cases</span>
+              </button>
+            </div>
+            {prototypeRunIsCurrent && value.prototypeRun && (
+              <div className="table-scroll" role="region" aria-label="Prototype test results" tabIndex={0}>
+                <table className="data-table">
+                  <caption>
+                    {isClassifierPrototype
+                      ? `Voting results using ${value.prototypeRun.parameter} examples`
+                      : value.prototypeTemplateId === 'threshold-sim'
+                        ? `Threshold results at ${value.prototypeRun.parameter}`
+                        : `Decision tree results for ${value.prototypeTargetMaterial}`}
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Test case</th>
+                      <th scope="col">Input</th>
+                      <th scope="col">Computed result</th>
+                      {isClassifierPrototype && <th scope="col">Actual group</th>}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {value.prototypeRun.cases.map((testCase) => (
+                      <tr key={testCase.id}>
+                        <th scope="row">{testCase.label}</th>
+                        <td>{testCase.input}</td>
+                        <td>
+                          {testCase.output}
+                          {isClassifierPrototype && (
+                            <span>
+                              {' '}
+                              ({testCase.correct ? 'match' : 'different'})
+                            </span>
+                          )}
+                        </td>
+                        {isClassifierPrototype && <td>{testCase.expectedLabel}</td>}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {isClassifierPrototype && (
+                  <p role="status" style={{ marginBottom: 0 }}>
+                    This local teaching dataset is a small example, not a measure of real-world
+                    classification accuracy.
+                  </p>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label htmlFor={`cap-exp-${task.id}`} className="form-label">
-              3. Expected Prototype Outcome (min 10 chars)
+              4. What did you expect to happen? (at least 10 characters)
             </label>
             <textarea
               id={`cap-exp-${task.id}`}
               className="text-area"
               rows={2}
               maxLength={240}
-              placeholder="Example: Alert triggers when bin fullness or fan minutes exceed threshold 30..."
+              placeholder="Describe the result you expect before testing."
               value={value.expectedOutcome}
               onChange={(e) => onChange({ ...value, expectedOutcome: e.target.value })}
             />
@@ -517,14 +671,14 @@ export function CapstoneTask({
 
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label htmlFor={`cap-act-${task.id}`} className="form-label">
-              4. Actual Observed Test Outcome (min 10 chars)
+              5. What did the test show? (at least 10 characters)
             </label>
             <textarea
               id={`cap-act-${task.id}`}
               className="text-area"
               rows={2}
               maxLength={240}
-              placeholder="Example: Worked cleanly on 8/10 classroom test cases; missed 2 dim-light edge cases..."
+              placeholder="Use the results above to describe what happened."
               value={value.actualObservedOutcome}
               onChange={(e) => onChange({ ...value, actualObservedOutcome: e.target.value })}
             />
@@ -688,7 +842,7 @@ export function CapstoneTask({
       <div className="meta-row no-print">
         <button type="button" className="btn btn-primary" onClick={handleCheck}>
           <CheckCircle2 size={18} aria-hidden="true" />
-          <span>Validate &amp; Save Capstone Phase</span>
+          <span>Check my work</span>
         </button>
         {task.config.phase === 'demo' && (
           <button type="button" className="btn btn-secondary" onClick={() => window.print()}>
@@ -698,7 +852,7 @@ export function CapstoneTask({
         )}
         <button type="button" className="btn btn-secondary" onClick={handleReset}>
           <RotateCcw size={18} aria-hidden="true" />
-          <span>Reset Phase</span>
+          <span>Start this section again</span>
         </button>
       </div>
 

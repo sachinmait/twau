@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test';
 
 const ALLOWED_ORIGIN = 'http://127.0.0.1:4173';
 
-test.describe('Phase 1 Foundation Verification', () => {
-  test('zero external network requests, hash routing, reload, accessibility, and screenshots', async ({
+test.describe('Learner Experience Foundation Verification', () => {
+  test('learner-first home, family resources, hash routing, accessibility, and local-only requests', async ({
     page,
   }, testInfo) => {
     const externalRequests: string[] = [];
@@ -25,14 +25,14 @@ test.describe('Phase 1 Foundation Verification', () => {
       consoleErrors.push(err.message);
     });
 
-    // 1. Home Quest Trail
+    // Home learning worlds and family/teacher access
     await page.goto('/#/');
-    await expect(page.getByRole('heading', { name: /CT Quest Field Notebook/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Your next big idea starts here/i })).toBeVisible();
     await expect(page.getByRole('article', { name: /Nature & Logic Explorers/i })).toBeVisible();
-
-    // Switch companion and confirm persistence across reload
-    await page.getByRole('button', { name: /Nila/i }).click();
-    await expect(page.getByRole('button', { name: /Nila/i })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('article', { name: /Code & Pattern Builders/i })).toBeVisible();
+    await expect(page.getByRole('article', { name: /Data & AI Investigators/i })).toBeVisible();
+    await expect(page.getByRole('article', { name: /Responsible AI Innovators/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /For teachers and parents/i })).toBeVisible();
 
     // Run axe WCAG 2.2 AA check on Home
     const homeAxe = await new AxeBuilder({ page })
@@ -46,8 +46,8 @@ test.describe('Phase 1 Foundation Verification', () => {
       fullPage: true,
     });
 
-    // 2. Grade 3 Hub + reload check
-    await page.getByRole('link', { name: /Explore Grade 3/i }).click();
+    // Grade 3 hub + reload check
+    await page.goto('/#/grade/3');
     await expect(page).toHaveURL(/#\/grade\/3$/);
     await expect(page.getByRole('heading', { name: 'Nature & Logic Explorers' })).toBeVisible();
     await page.reload();
@@ -63,28 +63,7 @@ test.describe('Phase 1 Foundation Verification', () => {
       fullPage: true,
     });
 
-    // 3. Unit 3.1 -> Mission G3-U1-M1 skeleton
-    await page.getByRole('link', { name: /Explore Unit 3.1/i }).click();
-    await expect(page).toHaveURL(/#\/grade\/3\/unit\/3\.1$/);
-    await expect(page.getByRole('heading', { name: /Decomposition & Everyday Algorithms/i })).toBeVisible();
-
-    await page.getByRole('link', { name: /Play Mission G3-U1-M1/i }).click();
-    await expect(page).toHaveURL(/#\/mission\/G3-U1-M1$/);
-    await expect(
-      page.getByRole('heading', { name: 'Everyday Algorithms', level: 1, exact: true }),
-    ).toBeVisible();
-
-    const missionAxe = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
-      .analyze();
-    expect(missionAxe.violations).toEqual([]);
-
-    await page.screenshot({
-      path: `test-results/phase1-${projectSlug}-mission.png`,
-      fullPage: true,
-    });
-
-    // 4. Teacher, Portfolio, Settings, and Invalid Route
+    // Teacher, Passport, Settings, and Invalid Route
     await page.goto('/#/teacher');
     await expect(
       page.getByRole('heading', { name: /Teacher & Parent Facilitation Guide/i, level: 1 }),

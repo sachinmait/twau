@@ -133,8 +133,7 @@ export function FairnessLabTask({
           <span>
             {task.config.mode === 'debias-challenge'
               ? 'Dataset Debiasing & Holdout Lab'
-              : 'Data Bias & Subgroup Error Lab'}{' '}
-            ({task.id.toUpperCase()})
+              : 'Check for unfair results'}
           </span>
         </span>
         {checkRecord && (

@@ -109,17 +109,14 @@ export function ClassifierLabTask({
         <span className="pill pill-world">
           <BrainCircuit size={14} aria-hidden="true" />
           <span>
-            {ds.isControlledFixture
-              ? 'Local kNN Fixture Lab (sample-classifier.json)'
-              : 'Real Browser-Local Pixel Classifier (kNN)'}{' '}
-            ({task.id.toUpperCase()})
+            Try the classifier
           </span>
         </span>
         <div className="meta-row">
           <span className={`pill ${report.disjointValid ? 'pill-ok' : 'pill-warn'}`}>
             {report.disjointValid
-              ? 'Disjoint Train/Test Verified (0 overlap)'
-              : 'Split Overlap Detected!'}
+              ? 'Practice and test examples are separate'
+              : 'Some examples appear in both groups'}
           </span>
           {checkRecord && (
             <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>
@@ -141,11 +138,10 @@ export function ClassifierLabTask({
         <span>{task.config.disclaimer}</span>
       </div>
 
-      {/* Step 1: Training Pool Selection */}
-      <section className="stack-sm" aria-label="Training dataset selection">
+      <section className="stack-sm" aria-label="Choose practice examples">
         <div className="meta-row" style={{ justifyContent: 'space-between' }}>
           <h4 style={{ marginBottom: 0 }}>
-            1. Select Training Examples ({value.selectedTrainIds.length} / {ds.trainPool.length}{' '}
+            1. Choose practice examples ({value.selectedTrainIds.length} / {ds.trainPool.length}{' '}
             selected)
           </h4>
           <div className="meta-row">
@@ -163,7 +159,7 @@ export function ClassifierLabTask({
         </div>
 
         <div className="specimen-grid">
-          {ds.trainPool.map((item) => {
+          {ds.trainPool.map((item, index) => {
             const checked = value.selectedTrainIds.includes(item.id);
             const spec = ds.specimensById[item.id];
             return (
@@ -178,13 +174,13 @@ export function ClassifierLabTask({
                 />
                 {spec && <SpecimenThumb specimen={spec} size={48} />}
                 <div className="specimen-meta">
-                  <strong>{spec ? spec.title : `${item.id.toUpperCase()} (${item.label})`}</strong>
+                  <strong>{spec ? spec.title : `Example ${index + 1}`}</strong>
                   <span className="pill" style={{ width: 'fit-content' }}>
-                    Label: {item.label}
+                    Group: {item.label}
                     {spec ? ` · ${spec.condition}` : ''}
                   </span>
                   <span style={{ fontSize: 'var(--text-xs)', color: 'var(--ink-secondary)' }}>
-                    {ds.featureLabels.map((f, idx) => `${f.slice(0, 4)}:${item.x[idx]}`).join(' · ')}
+                    {ds.featureLabels.map((label, idx) => `${label}: ${item.x[idx]}`).join(' · ')}
                   </span>
                 </div>
               </label>
@@ -196,10 +192,10 @@ export function ClassifierLabTask({
       {/* Step 2: Model Hyperparameter k + Local Fit & Test Actions */}
       <div className="ml-action-bar">
         <label className="eco-select-label">
-          <span>Neighbors (k):</span>
+          <span>How many examples should vote?</span>
           <select
             className="select-input"
-            aria-label="Number of nearest neighbors k"
+            aria-label="Number of examples in each vote"
             value={value.k}
             onChange={(e) =>
               onChange({
@@ -210,20 +206,20 @@ export function ClassifierLabTask({
               })
             }
           >
-            <option value={1}>k = 1</option>
-            <option value={3}>k = 3 (Default)</option>
-            <option value={5}>k = 5</option>
+            <option value={1}>1 example</option>
+            <option value={3}>3 examples</option>
+            <option value={5}>5 examples</option>
           </select>
         </label>
 
         <button type="button" className="btn btn-secondary" onClick={handleTrain}>
           <FlaskConical size={18} aria-hidden="true" />
-          <span>{value.hasTrained ? 'Model Trained Locally ✓' : 'Train Local kNN Model'}</span>
+          <span>{value.hasTrained ? 'Model ready ✓' : 'Train the model'}</span>
         </button>
 
         <button type="button" className="btn btn-primary" onClick={handleTest}>
           <Play size={18} aria-hidden="true" />
-          <span>Run Independent Holdout Test ({ds.testSet.length} items)</span>
+          <span>Test new examples ({ds.testSet.length})</span>
         </button>
       </div>
 
@@ -231,24 +227,24 @@ export function ClassifierLabTask({
       {value.hasTrained && (
         <div className="metric-strip">
           <div className="metric-tile">
-            <span className="metric-label">Training Examples</span>
+            <span className="metric-label">Practice examples</span>
             <strong className="metric-value">{model.train.length} items</strong>
           </div>
           <div className="metric-tile">
-            <span className="metric-label">Effective k</span>
-            <strong className="metric-value">k = {model.k}</strong>
+            <span className="metric-label">Examples in each vote</span>
+            <strong className="metric-value">{model.k}</strong>
           </div>
           <div className="metric-tile">
-            <span className="metric-label">Holdout Accuracy</span>
+            <span className="metric-label">Correct on new examples</span>
             <strong className="metric-value">
               {value.hasTested
                 ? `${report.correct}/${report.total} (${report.accuracyPercent}%)`
-                : 'Click Run Holdout Test'}
+                : 'Test to see'}
             </strong>
           </div>
           <div className="metric-tile">
-            <span className="metric-label">Model Scope</span>
-            <strong className="metric-value">100% Browser Local</strong>
+            <span className="metric-label">Privacy</span>
+            <strong className="metric-value">Stays on this device</strong>
           </div>
         </div>
       )}
@@ -264,11 +260,11 @@ export function ClassifierLabTask({
               tabIndex={0}
             >
               <table className="data-table">
-                <caption>Accuracy Breakdown by Condition / Group</caption>
+                <caption>How results compare across groups</caption>
                 <thead>
                   <tr>
                     <th>Condition / Group</th>
-                    <th>Test Count (N)</th>
+                    <th>New examples</th>
                     <th>Correct</th>
                     <th>Accuracy</th>
                     <th>Error Rate</th>
@@ -291,20 +287,19 @@ export function ClassifierLabTask({
             </div>
           )}
 
-          {/* Confusion Matrix */}
           <div
             className="table-scroll"
             role="region"
-            aria-label="Confusion matrix table"
+            aria-label="Prediction count table"
             tabIndex={0}
           >
             <table className="data-table">
-              <caption>Confusion Matrix (Rows = Actual Label, Columns = Predicted Label)</caption>
+              <caption>Prediction counts: the real group compared with the model's guess</caption>
               <thead>
                 <tr>
-                  <th>Actual \ Predicted</th>
+                  <th>Real group / Model guess</th>
                   {classes.map((cls) => (
-                    <th key={cls}>Predicted: {cls}</th>
+                    <th key={cls}>{cls}</th>
                   ))}
                 </tr>
               </thead>
@@ -312,7 +307,7 @@ export function ClassifierLabTask({
                 {classes.map((actual) => (
                   <tr key={actual}>
                     <td>
-                      <strong>Actual: {actual}</strong>
+                      <strong>{actual}</strong>
                     </td>
                     {classes.map((pred) => (
                       <td
@@ -332,34 +327,36 @@ export function ClassifierLabTask({
           <div
             className="table-scroll"
             role="region"
-            aria-label="Independent holdout predictions table"
+            aria-label="New example predictions table"
             tabIndex={0}
           >
             <table className="data-table">
               <caption>
-                Independent Holdout Predictions (Vote Score = neighbour agreement, NOT calibrated
-                probability)
+                Predictions for new examples
               </caption>
               <thead>
                 <tr>
-                  <th>Test Item</th>
+                  <th>Example</th>
                   <th>Condition</th>
                   <th>Actual</th>
                   <th>Predicted</th>
-                  <th>Vote Score (not probability)</th>
-                  <th>Nearest Train IDs</th>
+                  <th>Nearby example agreement</th>
+                  <th>Nearby examples</th>
                   <th>Result</th>
                 </tr>
               </thead>
               <tbody>
-                {report.predictions.map((p) => {
+                {report.predictions.map((p, index) => {
                   const spec = ds.specimensById[p.id];
+                  const nearbyTitles = p.nearestIds
+                    .map((id) => ds.specimensById[id]?.title)
+                    .filter(Boolean);
                   return (
                     <tr key={p.id} className={p.correct ? '' : 'audit-row-highlight'}>
                       <td>
                         <div className="meta-row" style={{ gap: 8 }}>
                           {spec && <SpecimenThumb specimen={spec} size={36} />}
-                          <span>{spec ? spec.title : p.id.toUpperCase()}</span>
+                          <span>{spec ? spec.title : `Example ${index + 1}`}</span>
                         </div>
                       </td>
                       <td>{p.condition ?? 'test'}</td>
@@ -368,11 +365,9 @@ export function ClassifierLabTask({
                         <strong>{p.predictedLabel}</strong>
                       </td>
                       <td>
-                        {p.voteCount}/{p.totalVotes} ({p.voteScorePercent}%)
+                        {p.voteCount} of {p.totalVotes} examples
                       </td>
-                      <td>
-                        <code>{p.nearestIds.join(', ') || '—'}</code>
-                      </td>
+                      <td>{nearbyTitles.join(', ') || 'Practice examples'}</td>
                       <td>
                         <span className={`pill ${p.correct ? 'pill-ok' : 'pill-warn'}`}>
                           {p.correct ? 'Match' : 'Miss'}

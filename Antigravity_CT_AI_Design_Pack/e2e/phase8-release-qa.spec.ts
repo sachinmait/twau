@@ -81,13 +81,13 @@ test.describe('Phase 8 Independent Release QA Suite', () => {
     await page.getByRole('radio').first().click();
     await expect(page.getByRole('heading', { name: /What makes a clear algorithm/i })).toBeVisible();
 
-    await page.getByRole('button', { name: '3. Play', exact: true }).click();
-    await expect(page.getByText(/Watch and Learn/i)).toBeVisible();
+    await page.getByRole('button', { name: 'Practise', exact: true }).click();
+    await expect(page.getByText(/Worked example/i).first()).toBeVisible();
 
     // Deliberate wrong answer #1 and #2 (test repeated mistakes & adaptive escalation!)
     await page.getByRole('radio', { name: /Any colourful picture/i }).click();
     await page.getByRole('button', { name: /Check Answer/i }).first().click();
-    await expect(page.getByText(/Kiko · The Problem-Solving Mentor/i)).toBeVisible();
+    await expect(page.getByRole('img', { name: /Kiko, the Problem-Solving Mentor/i })).toBeVisible();
     await page.getByRole('radio', { name: /A machine that has feelings/i }).click();
     await page.getByRole('button', { name: /Check Answer/i }).first().click();
 
@@ -118,22 +118,22 @@ test.describe('Phase 8 Independent Release QA Suite', () => {
     await page.goto('/#/mission/G4-U2-M1');
     await expect(page.getByRole('heading', { name: 'Binary Basics', level: 1 })).toBeVisible();
     await page.getByRole('radio').first().click();
-    await page.getByRole('button', { name: '3. Play', exact: true }).click();
-    await expect(page.getByText(/Watch and Learn/i)).toBeVisible();
+    await page.getByRole('button', { name: 'Practise', exact: true }).click();
+    await expect(page.getByText(/Worked example/i).first()).toBeVisible();
 
     // Grade 5 first-time learner: Hands-On Training local ML lab (Discover -> Understand -> Play)
     await page.goto('/#/mission/G5-U3-M2');
     await expect(page.getByRole('heading', { name: 'Hands-On Training', level: 1 })).toBeVisible();
     await page.getByRole('radio').first().click();
-    await page.getByRole('button', { name: '3. Play', exact: true }).click();
-    await expect(page.getByText(/Watch and Learn/i)).toBeVisible();
+    await page.getByRole('button', { name: 'Practise', exact: true }).click();
+    await expect(page.getByText(/Worked example/i).first()).toBeVisible();
 
     // Grade 6 first-time learner: Sentiment & Text Classification (Discover -> Understand -> Play)
     await page.goto('/#/mission/G6-U1-M3');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.getByRole('radio').first().click();
-    await page.getByRole('button', { name: '3. Play', exact: true }).click();
-    await expect(page.getByText(/Watch and Learn/i)).toBeVisible();
+    await page.getByRole('button', { name: 'Practise', exact: true }).click();
+    await expect(page.getByText(/Worked example/i).first()).toBeVisible();
 
     expect(consoleErrors).toEqual([]);
   });
@@ -166,8 +166,8 @@ test.describe('Phase 8 Independent Release QA Suite', () => {
       await expect(h1, `Mission ${m.id} failed to render H1`).toBeVisible();
       const text = (await h1.textContent()) || '';
       expect(text.toLowerCase(), `Mission ${m.id} rendered error state`).not.toContain('not found');
-      await page.getByRole('button', { name: '3. Play', exact: true }).click();
-      await expect(page.getByText(/Watch and Learn/i), `Mission ${m.id} missing Watch & Learn`).toBeVisible();
+      await page.getByRole('button', { name: 'Practise', exact: true }).click();
+      await expect(page.getByText(/Worked example/i).first(), `Mission ${m.id} missing worked example`).toBeVisible();
     }
 
     expect(consoleErrors).toEqual([]);
@@ -191,7 +191,7 @@ test.describe('Phase 8 Independent Release QA Suite', () => {
     for (const vp of viewports) {
       await page.setViewportSize(vp);
       await page.goto('/#/');
-      await expect(page.getByRole('heading', { name: /CT Quest Field Notebook/i })).toBeVisible();
+      await expect(page.getByRole('heading', { name: /Your next big idea starts here/i })).toBeVisible();
 
       const homeOverflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -199,7 +199,7 @@ test.describe('Phase 8 Independent Release QA Suite', () => {
       expect(homeOverflow, `Home overflow at ${vp.width}px`).toBeLessThanOrEqual(4);
 
       // Check primary CTA touch target height >= 44px
-      const ctaBox = await page.getByRole('link', { name: /Explore Grade 3/i }).boundingBox();
+      const ctaBox = await page.getByRole('link', { name: 'Explore', exact: true }).first().boundingBox();
       expect(ctaBox?.height ?? 0, `Touch target height at ${vp.width}px`).toBeGreaterThanOrEqual(44);
 
       await page.screenshot({

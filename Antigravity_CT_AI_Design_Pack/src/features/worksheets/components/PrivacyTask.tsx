@@ -43,7 +43,7 @@ export function PrivacyTask({
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
         <span className="pill pill-world">
           <ShieldCheck size={14} aria-hidden="true" />
-          <span>Digital Safety &amp; Wellbeing Lab ({task.id.toUpperCase()})</span>
+          <span>Digital safety and wellbeing</span>
         </span>
         {checkRecord && (
           <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>

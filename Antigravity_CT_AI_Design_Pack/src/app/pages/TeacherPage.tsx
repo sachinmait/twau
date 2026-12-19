@@ -60,7 +60,6 @@ export function TeacherPage() {
             <BookOpen size={15} aria-hidden="true" />
             <span>Teacher &amp; Parent Support Guide</span>
           </span>
-          <span className="pill pill-ok">All 59 / 59 Facilitation Cards Complete</span>
         </div>
 
         <h1 id="teacher-heading">Teacher &amp; Parent Facilitation Guide</h1>

@@ -1,24 +1,48 @@
-import { ArrowLeft, ArrowRight, Calendar, CheckCircle2, Clock, Star, Wrench } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
+import { KidIcon, type KidIconName } from '@/components/KidIcon';
 import { getMissionLessonConfig } from '@/data/missions/registry';
 import {
-  ENGINE_LABELS,
-  formatMinutes,
   getGrade,
   getUnit,
   parseGradeParam,
 } from '@/features/curriculum/curriculum';
-import type { MissionStatus } from '@/features/curriculum/types';
+import type { EngineId, MissionStatus } from '@/features/curriculum/types';
 import { useProgress } from '@/features/progress/ProgressContext';
 import { NotFoundPage } from './NotFoundPage';
 
-const STATUS_LABELS: Record<MissionStatus, string> = {
-  'not-started': 'Not started',
-  'in-progress': 'In progress',
-  'digital-complete': 'Digital complete',
-  'artifact-pending': 'Artifact pending review',
-  reviewed: 'Reviewed',
+const ENGINE_ICONS: Record<EngineId, KidIconName> = {
+  sequence: 'reader',
+  grid: 'compass',
+  'sort-pattern': 'seedling',
+  tree: 'puzzle',
+  ipo: 'lightbulb',
+  blocks: 'puzzle',
+  privacy: 'scale',
+  traffic: 'compass',
+  binary: 'puzzle',
+  chart: 'flask',
+  'rule-vs-example': 'lightbulb',
+  classifier: 'flask',
+  'media-check': 'reader',
+  ecosystem: 'seedling',
+  irrigation: 'seedling',
+  'data-clean': 'flask',
+  fairness: 'scale',
+  'pixels-edges': 'puzzle',
+  neural: 'flask',
+  'text-predict': 'reader',
+  'fact-check': 'reader',
+  'prompt-ethics': 'lightbulb',
+  ethics: 'scale',
+  project: 'award',
 };
+
+function getLearnerStatus(status: MissionStatus): string {
+  if (status === 'not-started') return 'Ready to begin';
+  if (status === 'in-progress') return 'In progress';
+  return 'Completed';
+}
 
 export function UnitHubPage() {
   const { grade: gradeParam, unitId } = useParams();
@@ -27,7 +51,7 @@ export function UnitHubPage() {
   const { envelope } = useProgress();
 
   if (!gradeNum || !unit) {
-    return <NotFoundPage title="Unit not found" />;
+    return <NotFoundPage title="Learning journey not found" />;
   }
 
   const gradeSpec = getGrade(gradeNum);
@@ -35,150 +59,80 @@ export function UnitHubPage() {
   return (
     <div className="stack-lg">
       <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <Link to="/">Quest Trail</Link>
+        <Link to="/">Explore</Link>
         <span aria-hidden="true">/</span>
         <Link to={`/grade/${gradeSpec.grade}`}>Grade {gradeSpec.grade}</Link>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">Unit {unit.id}</span>
+        <span aria-current="page">{unit.title}</span>
       </nav>
 
-      <section className="card stack-sm" aria-labelledby="unit-hub-heading">
-        <div className="meta-row">
-          <span className="pill pill-world">
-            Grade {gradeSpec.grade} · Unit {unit.id}
-          </span>
-          <span className="pill">Term {unit.term}</span>
-          <span className="pill">
-            <Calendar size={14} aria-hidden="true" />
-            <span>
-              Weeks {unit.weeks[0]}–{unit.weeks[1]}
-            </span>
-          </span>
-          <span className="pill">
-            <Clock size={14} aria-hidden="true" />
-            <span>
-              {unit.hours}h total ({formatMinutes(unit.unpluggedMinutes)} offline ·{' '}
-              {formatMinutes(unit.pluggedMinutes)} digital)
-            </span>
-          </span>
-        </div>
-
+      <section className="hero-panel" aria-labelledby="unit-hub-heading">
         <h1 id="unit-hub-heading">{unit.title}</h1>
         <p style={{ marginBottom: 0 }}>{unit.objective}</p>
-
-        <div className="banner" style={{ marginTop: 8 }}>
-          <div>
-            <strong>Subject integration:</strong> {unit.integration}
-            <br />
-            <strong>Unit assessment artifact:</strong> {unit.artifact}
-          </div>
-        </div>
+        <Link to="/teacher" className="btn btn-secondary">
+          Teaching and family guide
+        </Link>
       </section>
 
-      <section aria-labelledby="missions-heading" className="stack-md">
+      <section aria-labelledby="activities-heading" className="stack-md">
         <div className="section-header">
           <div>
-            <h2 id="missions-heading" style={{ marginBottom: 4 }}>
-              Chronological mission blocks ({unit.missions.length})
+            <h2 id="activities-heading" style={{ marginBottom: 4 }}>
+              Choose an activity
             </h2>
             <p style={{ marginBottom: 0, color: 'var(--ink-secondary)' }}>
-              Each mission combines hands-on offline exploration with a focused browser activity and
-              in-app interactive worksheet.
+              Try each activity in order, or revisit one you have already explored.
             </p>
           </div>
           <Link to={`/grade/${gradeSpec.grade}`} className="btn btn-secondary">
             <ArrowLeft size={18} aria-hidden="true" />
-            <span>All Grade {gradeSpec.grade} Units</span>
+            <span>All Grade {gradeSpec.grade} topics</span>
           </Link>
         </div>
 
         <div className="missions-list">
           {unit.missions.map((mission) => {
             const isPlayable = Boolean(getMissionLessonConfig(mission.id));
-            const prog = envelope.progress[mission.id];
-            const status: MissionStatus = prog?.status ?? 'not-started';
-            const stars = prog?.stars ?? 0;
+            const status: MissionStatus = envelope.progress[mission.id]?.status ?? 'not-started';
+            const complete = status === 'digital-complete' || status === 'artifact-pending' || status === 'reviewed';
+            const lesson = getMissionLessonConfig(mission.id);
 
             return (
               <article
                 key={mission.id}
-                className="card card-interactive stack-sm"
+                className="activity-card"
                 aria-labelledby={`mission-${mission.id}`}
               >
-                <div className="meta-row">
-                  <span className="pill pill-world">{mission.id}</span>
-                  <span className="pill">
-                    Weeks {mission.weeks[0]}
-                    {mission.weeks[1] !== mission.weeks[0] ? `–${mission.weeks[1]}` : ''}
-                  </span>
-                  <span className="pill">
-                    <Wrench size={14} aria-hidden="true" />
-                    <span>{ENGINE_LABELS[mission.engine]}</span>
-                  </span>
-                  <span className="pill">
-                    <Clock size={14} aria-hidden="true" />
-                    <span>
-                      {formatMinutes(mission.pluggedMinutes)} digital ·{' '}
-                      {formatMinutes(mission.unpluggedMinutes)} offline
-                    </span>
-                  </span>
-                  {isPlayable ? (
-                    <span
-                      className={`pill ${
-                        status === 'reviewed' ||
-                        status === 'artifact-pending' ||
-                        status === 'digital-complete'
-                          ? 'pill-ok'
-                          : 'pill-world'
-                      }`}
-                    >
-                      <Star size={14} aria-hidden="true" />
-                      <span>
-                        {STATUS_LABELS[status]} ({stars}/3 ★)
-                      </span>
-                    </span>
-                  ) : (
-                    <span className="pill">Blueprint (Coming Soon)</span>
-                  )}
-                  {mission.teacherReviewRequired && (
-                    <span className="pill pill-warn">
-                      <CheckCircle2 size={14} aria-hidden="true" />
-                      <span>Teacher review required</span>
-                    </span>
-                  )}
+                <div className="activity-card-icon" aria-hidden="true">
+                  <KidIcon name={ENGINE_ICONS[mission.engine]} size={28} />
                 </div>
-
-                <h3 id={`mission-${mission.id}`} style={{ marginBottom: 0 }}>
-                  {mission.title}
-                </h3>
-
-                <div
-                  className="stack-sm"
-                  style={{ fontSize: 'var(--text-sm)', color: 'var(--ink-secondary)' }}
-                >
-                  <p style={{ marginBottom: 0 }}>
-                    <strong>Browser activity:</strong> {mission.digitalActivity}
-                  </p>
-                  <p style={{ marginBottom: 0 }}>
-                    <strong>Offline hands-on task:</strong> {mission.offlineTask}
-                  </p>
-                  <p style={{ marginBottom: 0 }}>
-                    <strong>In-app worksheet &amp; evidence:</strong> {mission.interactiveWorksheet}
-                  </p>
-                </div>
-
-                <div className="meta-row" style={{ paddingTop: 6 }}>
+                <div className="activity-card-content">
+                  <div className="meta-row">
+                    <span className="pill pill-world">
+                      {complete ? <CheckCircle2 size={14} aria-hidden="true" /> : null}
+                      {getLearnerStatus(status)}
+                    </span>
+                  </div>
+                  <h3 id={`mission-${mission.id}`} style={{ marginBottom: 0 }}>
+                    {mission.title}
+                  </h3>
+                  {lesson?.scenario && (
+                    <p style={{ marginBottom: 0, color: 'var(--ink-secondary)' }}>
+                      {lesson.scenario}
+                    </p>
+                  )}
                   <Link to={`/mission/${mission.id}`} className="btn btn-primary">
                     <span>
-                      {isPlayable
-                        ? status === 'not-started'
-                          ? `Play Mission ${mission.id}`
-                          : `Resume Mission ${mission.id}`
-                        : `Open Mission ${mission.id}`}
+                      {!isPlayable
+                        ? 'Open activity'
+                        : complete
+                          ? 'Replay'
+                          : status === 'in-progress'
+                            ? 'Continue'
+                            : 'Start'}
                     </span>
                     <ArrowRight size={18} aria-hidden="true" />
                   </Link>
-                  {isPlayable && <span className="pill pill-ok">Interactive Worksheet Ready</span>}
                 </div>
               </article>
             );

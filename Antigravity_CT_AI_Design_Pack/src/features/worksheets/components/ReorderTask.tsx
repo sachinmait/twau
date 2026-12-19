@@ -128,7 +128,7 @@ export function ReorderTask({
           <span className="pill pill-world">
             {replayActive && task.replayVariant
               ? task.replayVariant.label
-              : `Sequence Lab (${task.id.toUpperCase()})`}
+              : 'Order the steps'}
           </span>
           {activeConfig.requiresBefore && (
             <span className="pill">Multiple valid orders accepted</span>

@@ -88,8 +88,7 @@ export function BinaryTask({
         <span className="pill pill-world">
           <Binary size={14} aria-hidden="true" />
           <span>
-            {activeCfg.mode === 'bits5' ? '5-Bit Binary Cards' : '8×8 Pixel Studio'} (
-            {task.id.toUpperCase()})
+            {activeCfg.mode === 'bits5' ? 'Binary number cards' : 'Pixel studio'}
           </span>
         </span>
         {checkRecord && (

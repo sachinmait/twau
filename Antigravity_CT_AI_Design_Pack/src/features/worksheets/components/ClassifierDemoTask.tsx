@@ -70,8 +70,7 @@ export function ClassifierDemoTask({
           <span>
             {task.config.mode === 'quality-sim'
               ? 'Controlled Image-Quality Simulation'
-              : 'Training Dataset Builder'}{' '}
-            ({task.id.toUpperCase()})
+              : 'Training Dataset Builder'}
           </span>
         </span>
         {checkRecord && (

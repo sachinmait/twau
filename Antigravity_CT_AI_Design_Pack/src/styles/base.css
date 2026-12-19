@@ -192,6 +192,82 @@ textarea:focus-visible,
   color: var(--world-dark);
 }
 
+.mission-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+  box-shadow: 0 8px 24px rgba(23, 37, 58, 0.06);
+}
+
+.activity-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  padding: clamp(16px, 2.5vw, 24px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+  box-shadow: 0 8px 24px rgba(23, 37, 58, 0.06);
+}
+
+.activity-card-icon {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border-radius: 18px;
+  color: var(--world-dark);
+  background: var(--world-pale);
+}
+
+.activity-card-content {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.learning-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--world-dark);
+  font-weight: 700;
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: clamp(24px, 5vw, 48px);
+  border-radius: var(--radius-card);
+  background: var(--bg-notebook);
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .activity-card {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .activity-card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+  }
+}
+
 @media (min-width: 960px) and (max-width: 1140px) {
   .header-inner {
     flex-wrap: nowrap;

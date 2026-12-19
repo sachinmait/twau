@@ -104,7 +104,7 @@ export function TextClassifierTask({
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
         <span className="pill pill-world">
           <MessageSquareCode size={14} aria-hidden="true" />
-          <span>Browser-Local Toy Text Classifier ({task.id.toUpperCase()})</span>
+          <span>Text classifier</span>
         </span>
         {checkRecord && (
           <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>

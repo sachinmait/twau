@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test';
 
 const ALLOWED_ORIGIN = 'http://127.0.0.1:4173';
 
-test.describe('Phase 7 Onboarding, Export/Import Safeguards, Teacher Mode, Offline PWA & 320px/Zoom Accessibility', () => {
-  test('verifies character-led onboarding tour, malicious import blocking, valid backup restore, Teacher Guide 59/59, and WCAG 2.2 AA', async ({
+test.describe('Phase 7 Preferences, Progress Backup, Teacher Support, Offline Learning & Accessibility', () => {
+  test('verifies learner welcome, mentor preferences, safe progress restore, Teacher Guide and WCAG 2.2 AA', async ({
     page,
   }, testInfo) => {
     const externalRequests: string[] = [];
@@ -23,31 +23,25 @@ test.describe('Phase 7 Onboarding, Export/Import Safeguards, Teacher Mode, Offli
 
     const slug = testInfo.project.name;
 
-    // 1. Optional Character-Led Onboarding Tour on Home
+    // 1. Learner welcome and grade worlds; mentor selection lives in preferences.
     await page.goto('/#/');
-    await page.getByRole('button', { name: /First time here\? Take a quick tour/i }).click();
-    const dialog = page.getByRole('dialog');
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByText(/Tara · The Concept Mentor/i)).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Your next big idea starts here/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Choose a learning world/i })).toBeVisible();
 
     await page.screenshot({
-      path: `test-results/phase7-${slug}-onboarding.png`,
+      path: `test-results/phase7-${slug}-home.png`,
       fullPage: true,
     });
 
-    await dialog.getByRole('button', { name: /Next \(2\/4\)/i }).click();
-    await expect(dialog.getByText(/Binni · The Activity Mentor/i)).toBeVisible();
-    await dialog.getByRole('button', { name: /Next \(3\/4\)/i }).click();
-    await expect(dialog.getByText(/Kiko · The Problem-Solving Mentor/i)).toBeVisible();
-    await dialog.getByRole('button', { name: /Next \(4\/4\)/i }).click();
-    await expect(dialog.getByText(/Nila · The Reflection Mentor/i)).toBeVisible();
-    await dialog.getByRole('button', { name: /Start Learning/i }).click();
-    await expect(dialog).toBeHidden();
-
-    // 2. Settings: Reject malicious script import, then preview & restore valid backup JSON
+    // 2. Preferences: choose a mentor, reject unsafe data, then restore a valid progress file.
     await page.goto('/#/settings');
+    const mentorChoice = page.getByRole('group', { name: 'Preferred mentor choice' });
+    const kikoButton = mentorChoice.getByRole('button', { name: /Kiko/i });
+    await kikoButton.click();
+    await expect(kikoButton).toHaveAttribute('aria-pressed', 'true');
+
     await page.locator('#import-json-text').fill('{"alias":"<script>alert(1)</script>"}');
-    await page.getByRole('button', { name: /Validate & Preview Backup/i }).click();
+    await page.getByRole('button', { name: /Check saved progress/i }).click();
     await expect(page.getByRole('alert')).toContainText(/Unsafe script/i);
 
     const validBackup = JSON.stringify({
@@ -81,10 +75,10 @@ test.describe('Phase 7 Onboarding, Export/Import Safeguards, Teacher Mode, Offli
       },
     });
     await page.locator('#import-json-text').fill(validBackup);
-    await page.getByRole('button', { name: /Validate & Preview Backup/i }).click();
-    await expect(page.getByText(/Valid backup ready to restore/i)).toBeVisible();
-    await page.getByRole('button', { name: /Confirm & Restore Backup/i }).click();
-    await expect(page.locator('.banner-ok', { hasText: /Validated backup restored/i })).toBeVisible();
+    await page.getByRole('button', { name: /Check saved progress/i }).click();
+    await expect(page.getByText(/Saved progress is ready:/i)).toBeVisible();
+    await page.getByRole('button', { name: /^Restore progress$/i }).click();
+    await expect(page.locator('.banner-ok', { hasText: /Your saved progress has been restored/i })).toBeVisible();
     await page.reload();
     await expect(page.locator('#alias-input')).toHaveValue('Explorer 7');
 
@@ -98,9 +92,9 @@ test.describe('Phase 7 Onboarding, Export/Import Safeguards, Teacher Mode, Offli
       fullPage: true,
     });
 
-    // 3. Teacher & Parent Facilitation Guide (59/59 cards + Local Progress Summary)
+    // 3. Teacher & Parent Facilitation Guide and Local Progress Summary
     await page.goto('/#/teacher');
-    await expect(page.getByText(/All 59 \/ 59 Facilitation Cards Complete/i)).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Teacher & Parent Facilitation Guide/i })).toBeVisible();
     await expect(page.getByText(/Local Progress on This Browser \(Explorer 7\)/i)).toBeVisible();
 
     const teacherAxe = await new AxeBuilder({ page })
@@ -122,11 +116,9 @@ test.describe('Phase 7 Onboarding, Export/Import Safeguards, Teacher Mode, Offli
     context,
   }) => {
     await page.goto('/#/settings');
-    await page.getByRole('button', { name: /Prepare Offline Mode/i }).click();
-    await expect(page.getByText(/Offline status: ready/i)).toBeVisible({ timeout: 15000 });
-    await expect(
-      page.locator('.banner-ok', { hasText: /same-origin app files cached locally/i }),
-    ).toBeVisible();
+    await page.getByRole('button', { name: /Prepare lessons/i }).click();
+    await expect(page.getByText(/Offline copy ready/i)).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('.banner-ok', { hasText: /Offline lessons are ready/i })).toBeVisible();
 
     // Go completely offline!
     const offlineErrors: string[] = [];
@@ -155,7 +147,7 @@ test.describe('Phase 7 Onboarding, Export/Import Safeguards, Teacher Mode, Offli
     // 1. 200% zoom check (640x400 logical CSS viewport equivalent to 200% browser zoom on 1280x800)
     await page.setViewportSize({ width: 640, height: 400 });
     await page.goto('/#/');
-    await expect(page.getByRole('heading', { name: /CT Quest Field Notebook/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Your next big idea starts here/i })).toBeVisible();
     const zoomOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
@@ -166,7 +158,7 @@ test.describe('Phase 7 Onboarding, Export/Import Safeguards, Teacher Mode, Offli
     await page.emulateMedia({ reducedMotion: 'reduce' });
 
     await page.goto('/#/');
-    await expect(page.getByRole('heading', { name: /CT Quest Field Notebook/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Your next big idea starts here/i })).toBeVisible();
     const homeOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );

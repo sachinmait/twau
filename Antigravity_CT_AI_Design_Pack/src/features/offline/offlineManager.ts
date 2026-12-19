@@ -21,8 +21,7 @@ export async function inspectOfflineStatus(): Promise<OfflineStatusSummary> {
     return {
       state: 'unsupported',
       cachedCount: 0,
-      message:
-        'Offline caching is unavailable in this browser or context (requires HTTPS or localhost). Core app remains playable when served locally.',
+      message: "Offline lessons aren't available in this browser right now. You can still learn while connected.",
     };
   }
   try {
@@ -32,19 +31,19 @@ export async function inspectOfflineStatus(): Promise<OfflineStatusSummary> {
       return {
         state: 'ready',
         cachedCount: keys.length,
-        message: `Offline mode prepared: ${keys.length} same-origin files cached locally. Your saved worksheet progress stays protected in localStorage.`,
+        message: 'Offline lessons are ready on this device.',
       };
     }
     return {
       state: 'not-prepared',
       cachedCount: 0,
-      message: 'Offline mode is opt-in and not prepared yet. Click Prepare Offline Mode while connected to cache all app files on this browser.',
+      message: 'Connect to the internet and choose Prepare lessons to use them without Wi-Fi.',
     };
   } catch {
     return {
       state: 'unsupported',
       cachedCount: 0,
-      message: 'Browser cache storage is blocked or unavailable in this session.',
+      message: "Your browser couldn't check offline lessons. You can still learn while connected.",
     };
   }
 }
@@ -66,7 +65,7 @@ export async function prepareOfflineMode(): Promise<OfflineStatusSummary> {
     return {
       state: 'unsupported',
       cachedCount: 0,
-      message: 'Offline caching requires Service Workers and Cache Storage (HTTPS or localhost).',
+      message: "Offline lessons aren't available in this browser right now. You can still learn while connected.",
     };
   }
   try {
@@ -77,7 +76,7 @@ export async function prepareOfflineMode(): Promise<OfflineStatusSummary> {
       return {
         state: 'error',
         cachedCount: 0,
-        message: 'Service worker registered, but did not become active yet. Try again in a moment.',
+        message: 'Offline lessons could not be prepared yet. Try again in a moment.',
       };
     }
     const resp = await sendSwMessage<{ ok: boolean; cachedCount?: number; error?: string }>(
@@ -88,19 +87,19 @@ export async function prepareOfflineMode(): Promise<OfflineStatusSummary> {
       return {
         state: 'error',
         cachedCount: 0,
-        message: resp.error ?? 'Could not cache all files for offline use.',
+        message: "Offline lessons couldn't be prepared. Please try again.",
       };
     }
     return {
       state: 'ready',
       cachedCount: resp.cachedCount ?? 0,
-      message: `Offline mode ready: ${resp.cachedCount ?? 0} same-origin app files cached locally. Local learner progress is preserved.`,
+      message: 'Offline lessons are ready. You can now use them without an internet connection.',
     };
-  } catch (err) {
+  } catch {
     return {
       state: 'error',
       cachedCount: 0,
-      message: `Offline preparation failed safely: ${err instanceof Error ? err.message : String(err)}`,
+      message: "Offline lessons couldn't be prepared. Please try again while connected.",
     };
   }
 }
@@ -110,7 +109,7 @@ export async function clearOfflineCache(): Promise<OfflineStatusSummary> {
     return {
       state: 'unsupported',
       cachedCount: 0,
-      message: 'Offline cache storage is unavailable.',
+      message: "Offline lessons aren't available in this browser right now.",
     };
   }
   try {
@@ -123,13 +122,13 @@ export async function clearOfflineCache(): Promise<OfflineStatusSummary> {
     return {
       state: 'not-prepared',
       cachedCount: 0,
-      message: 'Offline cache cleared. Your saved worksheet progress in localStorage was NOT deleted.',
+      message: 'Offline lessons have been removed. Your saved progress is still here.',
     };
   } catch {
     return {
       state: 'error',
       cachedCount: 0,
-      message: 'Could not clear browser cache storage.',
+      message: "Offline lessons couldn't be removed. Please try again.",
     };
   }
 }

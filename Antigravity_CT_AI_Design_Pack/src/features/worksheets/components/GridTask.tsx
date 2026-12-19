@@ -140,7 +140,7 @@ export function GridTask({
           <span className="pill pill-world">
             {replayActive && task.replayVariant
               ? task.replayVariant.label
-              : `Garden Grid Lab (${task.id.toUpperCase()})`}
+              : 'Garden grid'}
           </span>
           <span className="pill">
             Steps: {engineState.commands.length} / {activeGrid.maxSteps}

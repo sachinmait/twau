@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { curriculum, getAllMissions } from '@/features/curriculum/curriculum';
 import {
+  getAllImplementedConfigs,
   getImplementedMissionIds,
   getMissionLessonConfig,
 } from '@/data/missions/registry';
@@ -19,6 +20,7 @@ import {
 import { buildBigramTable } from '@/features/engines/textPredict/textPredictEngine';
 import { computeWeightedVote } from '@/features/engines/neural/neuralEngine';
 import { evaluateSequence } from '@/features/engines/sequence/sequenceEngine';
+import { resolveWorkedExample } from '@/features/missions/WatchAndLearnCard';
 
 function toVector(s: ComputedSpecimen): LabeledVector {
   return {
@@ -60,6 +62,50 @@ describe('Phase 8 Independent QA — All 59 Missions & Simulation/ML Integrity',
           ('hintLadder' in task! && Boolean(task.hintLadder));
         expect(hasHelp).toBe(true);
       }
+    }
+  });
+
+  it('uses the mission activity rather than generic template copy in worked examples', () => {
+    for (const config of getAllImplementedConfigs()) {
+      const grade = Number(config.missionId[1]) as 3 | 4 | 5 | 6;
+      const worked = resolveWorkedExample(config, grade);
+      const firstActivity = config.worksheet.find((task) => task.step === 'play') ?? config.worksheet[0]!;
+      const copy = worked.steps.map((step) => `${step.label} ${step.detail} ${step.whyItWorks}`).join(' ');
+      const hadGenericTemplate = config.workedExample?.steps.some((step) =>
+        /Identify the goal|Knowing the exact target helps you choose|Checking the core principle|Observing what changes after each action/i.test(
+          `${step.label} ${step.whyItWorks}`,
+        ),
+      );
+
+      expect(worked.steps.length, config.missionId).toBeGreaterThanOrEqual(2);
+      expect(worked.steps.every((step) => step.detail.trim() && step.whyItWorks.trim()), config.missionId).toBe(true);
+      expect(copy, config.missionId).not.toMatch(
+        /Identify the goal|Knowing the exact target helps you choose|Checking the core principle|Observing what changes after each action/i,
+      );
+      if (hadGenericTemplate) expect(copy, config.missionId).toContain(firstActivity.prompt);
+    }
+  });
+
+  it('checks that every reusable sequence task has visible card labels and a solvable assessment', () => {
+    const sequenceTasks = getAllImplementedConfigs().flatMap((config) =>
+      config.worksheet.filter((task) => task.type === 'reorder'),
+    );
+    expect(sequenceTasks.length).toBeGreaterThan(0);
+
+    for (const task of sequenceTasks) {
+      expect(task.cards.length, `${task.id} has no cards`).toBeGreaterThan(0);
+      for (const card of task.cards) {
+        expect(card.text.trim(), `${task.id}/${card.id} has no visible text`).not.toBe('');
+      }
+
+      const solvedOrder = task.expectedOrder ?? task.workedOrder;
+      expect(
+        evaluateSequence(
+          { order: solvedOrder, selectedIndex: null, history: [] },
+          task,
+        ).passed,
+        `${task.id} solution should pass its evaluator`,
+      ).toBe(true);
     }
   });
 

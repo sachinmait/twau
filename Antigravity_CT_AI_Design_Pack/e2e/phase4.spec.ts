@@ -25,7 +25,7 @@ test.describe('Phase 4 Grade 5 Data, Simulations & Real Local ML E2E', () => {
 
     // 1. G5-U1-M2 Irrigation strict threshold boundary (29 ON vs 30 OFF at threshold 30)
     await page.goto('/#/mission/G5-U1-M2');
-    await page.getByRole('button', { name: '3. Play', exact: true }).click();
+    await page.getByRole('button', { name: 'Practise', exact: true }).click();
     await page.getByRole('button', { name: /Test 29%/i }).click();
     await expect(page.getByText(/29 < 30 → PUMP ON/i)).toBeVisible();
     await page.getByRole('button', { name: /Test 30%/i }).click();
@@ -46,7 +46,7 @@ test.describe('Phase 4 Grade 5 Data, Simulations & Real Local ML E2E', () => {
 
     // 2. G5-U2-M2 Data Cleaning Lab (content/sample-data.csv)
     await page.goto('/#/mission/G5-U2-M2');
-    await page.getByRole('button', { name: '4. Challenge', exact: true }).click();
+    await page.getByRole('button', { name: 'Challenge', exact: true }).click();
     await page.locator('#clean-row-q2-3').selectOption('flag-missing');
     await page.locator('#clean-row-q2-4').selectOption('flag-impossible');
     await page.locator('#clean-row-q2-6').selectOption('remove-duplicate');
@@ -61,15 +61,17 @@ test.describe('Phase 4 Grade 5 Data, Simulations & Real Local ML E2E', () => {
 
     // 3. G5-U3-M2 Real Browser-Local Pixel Classifier (Paper vs Plastic)
     await page.goto('/#/mission/G5-U3-M2');
-    await page.getByRole('button', { name: '4. Challenge', exact: true }).click();
-    await expect(page.getByText(/Disjoint Train\/Test Verified/i)).toBeVisible();
-    await page.getByRole('button', { name: /Train Local kNN Model/i }).click();
-    await page.getByRole('button', { name: /Run Independent Holdout Test/i }).click();
-    await expect(page.locator('caption', { hasText: /Confusion Matrix/i })).toBeVisible();
-    await expect(page.getByText(/Vote Score \(not probability\)/i)).toBeVisible();
+    await page.getByRole('button', { name: 'Challenge', exact: true }).click();
+    await expect(page.getByText(/Practice and test examples are separate/i)).toBeVisible();
+    await page.getByRole('button', { name: /Train the model/i }).click();
+    await page.getByRole('button', { name: /Test new examples/i }).click();
+    await expect(page.locator('caption', { hasText: /Prediction counts/i })).toBeVisible();
+    await expect(page.getByText(/Nearby example agreement/i)).toBeVisible();
     await page.getByRole('radio', { name: /strictly disjoint/i }).click();
     await page.getByRole('button', { name: /Verify Local Model & Findings/i }).click();
-    await expect(page.locator('.banner', { hasText: /Local kNN \(k=3\) trained/i })).toBeVisible();
+    await expect(
+      page.locator('.banner', { hasText: /Local kNN \(k=3\) trained on \d+ examples and tested on 6 disjoint items/i }),
+    ).toBeVisible();
 
     const mlAxe = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
@@ -83,7 +85,7 @@ test.describe('Phase 4 Grade 5 Data, Simulations & Real Local ML E2E', () => {
 
     // 4. G5-U4-M3 Debiasing Challenge (Skewed -> Balanced >85% + Fresh Unseen Holdout)
     await page.goto('/#/mission/G5-U4-M3');
-    await page.getByRole('button', { name: '4. Challenge', exact: true }).click();
+    await page.getByRole('button', { name: 'Challenge', exact: true }).click();
     // Evaluate skewed baseline first
     await page.getByRole('button', { name: /Train & Evaluate on Locked Benchmark/i }).click();
     await expect(page.getByText(/green-mango/i).first()).toBeVisible();
@@ -110,7 +112,7 @@ test.describe('Phase 4 Grade 5 Data, Simulations & Real Local ML E2E', () => {
     // 5. Quick render check on remaining Grade 5 routes (ecosystem, sample-classifier fixture, ethics, audit fair capstone)
     for (const missionId of ['G5-U1-M1', 'G5-U3-M1', 'G5-U4-M2', 'G5-U4-M4']) {
       await page.goto(`/#/mission/${missionId}`);
-      await page.getByRole('button', { name: '3. Play', exact: true }).click();
+      await page.getByRole('button', { name: 'Practise', exact: true }).click();
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     }
 

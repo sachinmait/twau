@@ -71,8 +71,7 @@ export function RuleVsExampleTask({
         <span className="pill pill-world">
           <Scale size={14} aria-hidden="true" />
           <span>
-            {task.config.mode === 'rule-test' ? 'Rigid Rule Tester' : 'Example Learner Lab'} (
-            {task.id.toUpperCase()})
+            {task.config.mode === 'rule-test' ? 'Rule Tester' : 'Example Learner Lab'}
           </span>
         </span>
         {checkRecord && (

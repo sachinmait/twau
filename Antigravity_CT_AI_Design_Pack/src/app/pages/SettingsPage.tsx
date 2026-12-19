@@ -50,7 +50,7 @@ export function SettingsPage() {
   const [offlineStatus, setOfflineStatus] = useState<OfflineStatusSummary>({
     state: 'not-prepared',
     cachedCount: 0,
-    message: 'Checking local offline cache status...',
+    message: 'Checking whether offline lessons are ready...',
   });
 
   useEffect(() => {
@@ -60,17 +60,17 @@ export function SettingsPage() {
   const handleAliasSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setAlias(aliasInput);
-    setStatusMessage('Local explorer alias updated on this browser.');
+    setStatusMessage('Your nickname has been saved.');
   };
 
   const handleExportJson = () => {
     const json = exportEnvelopeToJson(envelope);
     triggerTextDownload(
-      `ct-quest-backup-${envelope.profileId}.json`,
+      `ct-quest-progress-${envelope.profileId}.json`,
       json,
       'application/json;charset=utf-8',
     );
-    setStatusMessage('Versioned JSON backup downloaded (anonymous local data only).');
+    setStatusMessage('Your progress file has been saved. Keep it somewhere safe.');
   };
 
   const handleExportCsv = () => {
@@ -80,7 +80,7 @@ export function SettingsPage() {
       csv,
       'text/csv;charset=utf-8',
     );
-    setStatusMessage('Safe CSV progress summary exported.');
+    setStatusMessage('A progress summary has been downloaded for your teacher.');
   };
 
   const handleImportFile = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -112,14 +112,14 @@ export function SettingsPage() {
     setAliasInput(importValidation.envelope.alias);
     setImportText('');
     setImportValidation(null);
-    setStatusMessage('Validated backup restored to this browser.');
+    setStatusMessage('Your saved progress has been restored.');
   };
 
   const handlePrepareOffline = async () => {
     setOfflineStatus({
       state: 'preparing',
       cachedCount: 0,
-      message: 'Caching same-origin app files for offline use...',
+      message: 'Preparing offline lessons...',
     });
     const res = await prepareOfflineMode();
     setOfflineStatus(res);
@@ -136,7 +136,7 @@ export function SettingsPage() {
     clearAllLocalData();
     setAliasInput('Explorer 1');
     setConfirmClear(false);
-    setStatusMessage('All local CT Quest preferences and saved records have been cleared.');
+    setStatusMessage('Your saved progress and preferences have been removed from this device.');
   };
 
   return (
@@ -147,9 +147,10 @@ export function SettingsPage() {
 
       <section className="card stack-md" aria-labelledby="settings-heading">
         <div className="meta-row">
-          <span className="pill pill-world">Settings, Accessibility &amp; Local Data</span>
           <span className={`pill ${storageStatus === 'ready' ? 'pill-ok' : 'pill-warn'}`}>
-            Storage: {storageStatus}
+            {storageStatus === 'ready'
+              ? 'Progress saves on this device'
+              : 'Progress may not be saved'}
           </span>
         </div>
 
@@ -164,11 +165,10 @@ export function SettingsPage() {
 
         {/* Explorer Alias & Guest Mode */}
         <form onSubmit={handleAliasSubmit} className="stack-sm">
-          <h2 style={{ fontSize: '1.2rem' }}>Local Explorer Alias (No Personal Details)</h2>
+          <h2 style={{ fontSize: '1.2rem' }}>My nickname</h2>
           <div className="form-field">
             <label htmlFor="alias-input" className="form-label">
-              Anonymous nickname for this browser (never enter your real full name, roll number,
-              email or address)
+              Choose a nickname. Do not use your real name or other private details.
             </label>
             <input
               id="alias-input"
@@ -182,7 +182,7 @@ export function SettingsPage() {
           </div>
           <div className="meta-row">
             <button type="submit" className="btn btn-primary" disabled={envelope.guestMode}>
-              Save Alias Locally
+              Save nickname
             </button>
             <button
               type="button"
@@ -193,12 +193,12 @@ export function SettingsPage() {
                 setGuestMode(next);
                 setStatusMessage(
                   next
-                    ? 'Guest mode enabled: changes stay in memory only.'
-                    : 'Local browser saving enabled.',
+                    ? 'Progress will not be kept after this visit.'
+                    : 'Progress will be saved on this device.',
                 );
               }}
             >
-              {envelope.guestMode ? 'Guest Mode: ON (Click to Save Locally)' : 'Switch to Guest Mode'}
+              {envelope.guestMode ? 'Turn on saving' : 'Do not save on this device'}
             </button>
           </div>
         </form>
@@ -310,32 +310,31 @@ export function SettingsPage() {
       {/* Local Backup Export & Safe Validated Import */}
       <section className="card stack-md" aria-labelledby="backup-heading">
         <h2 id="backup-heading" style={{ fontSize: '1.2rem', marginBottom: 0 }}>
-          Local Backup Export &amp; Import (JSON / CSV)
+          Save or restore my progress
         </h2>
         <p style={{ marginBottom: 0, color: 'var(--ink-secondary)' }}>
-          Progress is saved only on this browser and is never synced automatically. Export a
-          versioned JSON backup to move progress to another device, or export a safe CSV progress
-          summary for teacher review.
+          Progress stays in this browser on this device. Save a copy before moving to another
+          device. Anyone with the file can see what it contains.
         </p>
 
         <div className="meta-row">
           <button type="button" className="btn btn-primary" onClick={handleExportJson}>
             <Download size={18} aria-hidden="true" />
-            <span>Export JSON Backup (v1)</span>
+            <span>Save My Progress</span>
           </button>
           <button type="button" className="btn btn-secondary" onClick={handleExportCsv}>
             <FileSpreadsheet size={18} aria-hidden="true" />
-            <span>Export Safe CSV Summary</span>
+            <span>Download a teacher summary</span>
           </button>
         </div>
 
         <div className="sim-control-card stack-sm">
           <h3 style={{ fontSize: '1rem', marginBottom: 0 }}>
-            Import Validated JSON Backup (Preview Before Applying)
+            Restore My Progress
           </h3>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label htmlFor="import-json-file" className="form-label">
-              Choose a CT Quest JSON backup file (max 512 KiB)
+              Choose a saved progress file
             </label>
             <input
               id="import-json-file"
@@ -346,7 +345,7 @@ export function SettingsPage() {
           </div>
           <div className="form-field" style={{ marginBottom: 0 }}>
             <label htmlFor="import-json-text" className="form-label">
-              Or paste backup JSON to validate
+              Or paste saved progress to check it
             </label>
             <textarea
               id="import-json-text"
@@ -368,7 +367,7 @@ export function SettingsPage() {
               onClick={handlePreviewImport}
             >
               <Upload size={16} aria-hidden="true" />
-              <span>Validate &amp; Preview Backup</span>
+              <span>Check saved progress</span>
             </button>
           </div>
 
@@ -381,7 +380,7 @@ export function SettingsPage() {
 
           {importValidation?.ok && importValidation.preview && (
             <div className="banner banner-info stack-sm" role="status">
-              <strong>Valid backup ready to restore:</strong>
+              <strong>Saved progress is ready:</strong>
               <span>
                 Alias: <strong>{importValidation.preview.alias}</strong> · Schema v
                 {importValidation.preview.schemaVersion} ·{' '}
@@ -391,7 +390,7 @@ export function SettingsPage() {
               </span>
               <div className="meta-row">
                 <button type="button" className="btn btn-primary" onClick={handleConfirmImport}>
-                  Confirm &amp; Restore Backup
+                  Restore progress
                 </button>
                 <button
                   type="button"
@@ -410,7 +409,7 @@ export function SettingsPage() {
       <section className="card stack-md" aria-labelledby="offline-heading">
         <div className="meta-row" style={{ justifyContent: 'space-between' }}>
           <h2 id="offline-heading" style={{ fontSize: '1.2rem', marginBottom: 0 }}>
-            Opt-In Offline Mode (Same-Origin Cache)
+            Learn offline
           </h2>
           <span
             className={`pill ${
@@ -421,7 +420,11 @@ export function SettingsPage() {
                   : ''
             }`}
           >
-            Offline status: {offlineStatus.state}
+            {offlineStatus.state === 'ready'
+              ? 'Offline copy ready'
+              : offlineStatus.state === 'preparing'
+                ? 'Preparing offline copy'
+                : 'Offline copy not ready'}
           </span>
         </div>
 
@@ -437,8 +440,8 @@ export function SettingsPage() {
             <HardDriveDownload size={18} aria-hidden="true" />
             <span>
               {offlineStatus.state === 'ready'
-                ? 'Refresh Offline Cache'
-                : 'Prepare Offline Mode'}
+                ? 'Update offline lessons'
+                : 'Prepare lessons'}
             </span>
           </button>
 
@@ -448,7 +451,7 @@ export function SettingsPage() {
               className="btn btn-secondary"
               onClick={() => void handleClearOffline()}
             >
-              Clear Offline Cache (Keep Progress)
+              Remove offline lessons (keep progress)
             </button>
           )}
         </div>
@@ -465,11 +468,10 @@ export function SettingsPage() {
           What this browser stores
         </h2>
         <p style={{ marginBottom: 0 }}>
-          CT Quest runs entirely inside your browser from static files. It stores only your
-          anonymous alias, mentor preference, display settings and worksheet progress in{' '}
-          <code>localStorage</code>. Nothing is uploaded or synchronised automatically. On shared
-          school devices, use Guest Mode or clear local data when finished. No camera, microphone,
-          analytics or external AI APIs are used.
+          Your nickname, preferences and learning progress stay in this browser on this device.
+          They are not sent to CT Quest or synced to another device. On a shared device, choose not
+          to save or remove your progress when you finish. Save a copy first if you may want it
+          later.
         </p>
 
         <div style={{ paddingTop: 12, borderTop: '2px solid var(--border-subtle)' }}>

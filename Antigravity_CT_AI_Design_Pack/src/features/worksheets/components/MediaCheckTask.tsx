@@ -98,7 +98,7 @@ export function MediaCheckTask({
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
         <span className="pill pill-world">
           <SearchCheck size={14} aria-hidden="true" />
-          <span>Stop–Look–Ask Media Lab ({task.id.toUpperCase()})</span>
+          <span>Stop, look and ask</span>
         </span>
         {checkRecord && (
           <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>

@@ -137,7 +137,7 @@ export function FlowchartArtifactTask({
         <div className="meta-row">
           <span className="pill pill-world">
             <Sparkles size={14} aria-hidden="true" />
-            <span>Interactive Flowchart Composer ({task.id.toUpperCase()})</span>
+            <span>Build a flowchart</span>
           </span>
           <span className={`pill ${meetsCount ? 'pill-ok' : 'pill-warn'}`}>
             {value.steps.length} / {task.maxSteps} steps (min {task.minSteps})

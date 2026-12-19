@@ -2,8 +2,8 @@
   "missionId": "G6-U4-M3",
   "lessonVersion": 1,
   "title": "Prototype Build",
-  "scenario": "Turn your Capstone data into a working local prototype. Choose the right computational approach (Decision Tree, Threshold Simulation, or Local kNN Classifier), configure its parameters inline, and compare expected vs. actual test outcomes.",
-  "objective": "Select and configure an appropriate local algorithmic/ML prototype template, test it on held-out cases, and compare expected vs. actual behaviour.",
+  "scenario": "Turn your project idea into a small working prototype. Choose a sorting rule, number cut-off or voting approach, then see how it handles examples.",
+  "objective": "Choose a prototype for your project, adjust its rule, run test examples and compare your prediction with the result.",
   "companion": "Kiko",
   "connect": {
     "story": "Smart innovators choose the SIMPLEST transparent tool that solves the problem. Sometimes a 3-rule Decision Tree or Moisture Threshold works better and is easier to explain than a complex ML model.",
@@ -92,43 +92,43 @@
       "id": "q2",
       "step": "challenge",
       "type": "capstone",
-      "prompt": "Capstone Phase 3 (Prototype Build): Choose your inline local prototype template, configure your parameter/threshold, and log Expected vs. Actual test results.",
+      "prompt": "Choose an approach to try. Set its rule, run the examples and compare your prediction with what happened.",
       "config": {
         "phase": "prototype",
-        "disclaimer": "100% Local Browser Prototype: No cloud servers or external accounts required. Teacher review evaluates prototype fit and honest expected-vs-actual testing.",
+        "disclaimer": "These test cases are examples to explore. Think about when your approach might make a mistake, and ask a teacher to check whether it suits your project.",
         "prototypeTemplates": [
           {
             "id": "decision-tree",
-            "title": "Transparent Decision Tree",
-            "summary": "Best for clear Yes/No community sorting rules (e.g., waste bin or library triage)."
+            "title": "Yes-or-no sorting rule",
+            "summary": "Sort items by clear properties, such as material and whether it is clean."
           },
           {
             "id": "threshold-sim",
-            "title": "Threshold & Variable Simulation",
-            "summary": "Best for numeric cutoffs & water/energy saving alerts (e.g., moisture < 30 or idle fan > 15 min)."
+            "title": "Number cut-off",
+            "summary": "Send an alert when a number reaches your chosen level, such as soil moisture."
           },
           {
             "id": "local-knn",
-            "title": "Browser-Local kNN Classifier",
-            "summary": "Best for multi-feature object/pattern classification trained on balanced local observations."
+            "title": "Neighbour voting classifier",
+            "summary": "Compare an item with examples that have similar measurements."
           }
         ]
       },
-      "hint": "Select one of the 3 prototype templates, tune the parameter slider, and write ≥10 characters each for Expected Outcome and Actual Observed Outcome."
+      "hint": "Choose an approach, adjust its rule or number, run the tests and compare what you expected with the results."
     },
     {
       "id": "q3",
       "step": "reflect",
       "type": "reflection",
-      "prompt": "Why did your team choose this specific prototype template (Decision Tree, Simulation, or Local Classifier), and what did testing reveal?",
+      "prompt": "Why did your team choose this approach, and what did its tests show?",
       "allowedResponse": [
         "chooseCardsAndReason",
         "shortText",
         "teacherObserved"
       ],
       "starterStems": [
-        "We chose a Threshold Simulation / Decision Tree because teachers and classmates can inspect every rule transparently.",
-        "Testing expected vs. actual outcomes showed one edge case we need to guard against in Phase 4."
+        "We chose a number cut-off or sorting rule because everyone can inspect how it works.",
+        "Testing showed one tricky example that we need to handle better."
       ],
       "rubric": [
         "Justifies prototype choice clearly",
@@ -140,14 +140,14 @@
       "id": "q4",
       "step": "artifact",
       "type": "artifact",
-      "prompt": "Save your Capstone Phase 3 Local Prototype & Test Comparison Card (4 steps).",
+      "prompt": "Save your prototype and its test results.",
       "artifactKind": "capstone-pitch-board",
       "minSteps": 4,
       "maxSteps": 4,
       "suggestedSteps": [
         {
           "id": "c3-1",
-          "label": "Template selected: transparent local rule/simulation/kNN fit to problem",
+          "label": "Approach chosen to suit the problem",
           "icon": "step"
         },
         {
@@ -191,7 +191,7 @@
   "understand": {
     "conceptTitle": "Core Concept: Prototype Build",
     "explanation": "Smart innovators choose the SIMPLEST transparent tool that solves the problem. Sometimes a 3-rule Decision Tree or Moisture Threshold works better and is easier to explain than a complex ML model.",
-    "everydayExample": "Turn your Capstone data into a working local prototype. Choose the right computational approach (Decision Tree, Threshold Simulation, or Local kNN Classifier), configure its parameters inline, and compare expected vs. actual test outcomes.",
+    "everydayExample": "A school project can use a clear sorting rule, a number cut-off or a vote between similar examples. Try one approach and compare your prediction with its test result.",
     "keyRule": "Correct. Pick the clearest, most reliable tool for the job; don't overcomplicate with AI where a clean rule shines."
   },
   "workedExample": {
@@ -200,7 +200,7 @@
     "steps": [
       {
         "label": "1. Identify the goal",
-        "detail": "Select and configure an appropriate local algorithmic/ML prototype template, test it on held-out cases, and compare expected vs. actual behaviour.",
+        "detail": "Choose a prototype, test it with new examples, and compare your prediction with the result.",
         "whyItWorks": "Knowing the exact target helps you choose the right rule or measurement."
       },
       {

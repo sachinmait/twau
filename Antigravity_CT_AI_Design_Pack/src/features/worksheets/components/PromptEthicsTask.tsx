@@ -72,7 +72,7 @@ export function PromptEthicsTask({
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
         <span className="pill pill-world">
           <FilePenLine size={14} aria-hidden="true" />
-          <span>Prompt Craft &amp; Academic Honesty Lab ({task.id.toUpperCase()})</span>
+          <span>Prompt Craft &amp; Academic Honesty</span>
         </span>
         {checkRecord && (
           <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>

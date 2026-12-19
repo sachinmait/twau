@@ -86,7 +86,7 @@ export function DataCleanTask({
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
         <span className="pill pill-world">
           <FileSpreadsheet size={14} aria-hidden="true" />
-          <span>Data Cleaning & Audit Lab ({task.id.toUpperCase()})</span>
+          <span>Data Cleaning &amp; Audit</span>
         </span>
         {checkRecord && (
           <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>

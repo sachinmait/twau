@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { ReadAloudButton } from '@/features/audio/localSpeech';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
 import { COMPANIONS } from '@/features/companions/companions';
+import { decimalToBits5 } from '@/features/engines/binary/binaryEngine';
+import { runGridProgram } from '@/features/engines/grid/gridEngine';
 import type { MissionLessonConfig, WorkedExampleSection } from '@/features/worksheets/types';
 
 interface WatchAndLearnCardProps {
@@ -20,43 +22,150 @@ export function resolveWorkedExample(
   config: MissionLessonConfig,
   grade: 3 | 4 | 5 | 6,
 ): WorkedExampleSection {
-  if (config.workedExample && config.workedExample.steps.length > 0) {
+  const hasGenericTemplate = config.workedExample?.steps.some((step) =>
+    /Identify the goal|Knowing the exact target|Checking the core principle|Observing what changes after each action/i.test(
+      `${step.label} ${step.whyItWorks}`,
+    ),
+  );
+  if (config.workedExample && config.workedExample.steps.length > 0 && !hasGenericTemplate) {
     return config.workedExample;
   }
 
-  const firstTask = config.worksheet.find((t) => t.step === 'play') ?? config.worksheet[0];
-  const hintSummary =
-    firstTask && 'hint' in firstTask && firstTask.hint
-      ? firstTask.hint
-      : config.connect.predictionNote;
+  const task = config.worksheet.find((item) => item.step === 'play') ?? config.worksheet[0];
+  if (!task) {
+    return config.workedExample!;
+  }
+  const hint = 'hint' in task ? task.hint : config.connect.predictionNote;
+  const firstStep = {
+    label: grade <= 4 ? 'Look closely' : 'Set up the example',
+    detail: task.prompt,
+    whyItWorks: hint,
+  };
+
+  if (task.type === 'choice') {
+    const answer = task.options.find((option) => option.id === task.answerId);
+    if (answer) {
+      return {
+        title: `A worked example: ${config.title}`,
+        summary: 'Follow this example, then try the activity with your own answer.',
+        steps: [
+          firstStep,
+          {
+            label: 'Choose the answer that fits',
+            detail: answer.text,
+            whyItWorks: task.feedback?.correct ?? hint,
+          },
+          {
+            label: 'Check the idea',
+            detail: config.understand?.keyRule ?? config.objective,
+            whyItWorks: task.feedback?.correct ?? hint,
+          },
+        ],
+      };
+    }
+  }
+
+  if (task.type === 'reorder') {
+    const cardText = new Map(task.cards.map((card) => [card.id, card.text]));
+    const ordered = task.workedOrder.map((id) => cardText.get(id)).filter(Boolean);
+    if (ordered.length === task.cards.length) {
+      return {
+        title: `A worked example: ${config.title}`,
+        summary: 'Watch the steps move into a valid order before you try another sequence.',
+        steps: [
+          firstStep,
+          {
+            label: 'Put the steps in order',
+            detail: ordered.map((text, index) => `${index + 1}. ${text}`).join(' → '),
+            whyItWorks: task.feedback?.correct ?? hint,
+          },
+          {
+            label: 'Check the sequence',
+            detail: ordered.join(' → '),
+            whyItWorks: config.understand?.keyRule ?? config.objective,
+          },
+        ],
+      };
+    }
+  }
+
+  if (task.type === 'match') {
+    return {
+      title: `A worked example: ${config.title}`,
+      summary: 'Connect each pair and read what the match tells you.',
+      steps: [
+        firstStep,
+        {
+          label: 'Match the examples',
+          detail: task.pairs.map((pair) => `${pair.left} → ${pair.right}`).join('; '),
+          whyItWorks: task.feedback?.correct ?? hint,
+        },
+        {
+          label: 'Connect it to the idea',
+          detail: config.understand?.keyRule ?? config.objective,
+          whyItWorks: task.feedback?.correct ?? hint,
+        },
+      ],
+    };
+  }
+
+  if (task.type === 'grid') {
+    const result = runGridProgram(task.workedCommands, task.grid);
+    return {
+      title: `A worked example: ${config.title}`,
+      summary: 'Trace each move and check where the robot finishes.',
+      steps: [
+        firstStep,
+        {
+          label: 'Run the route',
+          detail: `${task.workedCommands.join(' → ')}. The robot ${result.status === 'reached-goal' ? 'reaches the garden' : 'does not reach the goal'} in ${result.trace.length} steps.`,
+          whyItWorks: result.status === 'reached-goal' ? task.hint : config.objective,
+        },
+        {
+          label: 'Check the goal',
+          detail: `Start at (${task.grid.start.x}, ${task.grid.start.y}); target (${task.grid.goal.x}, ${task.grid.goal.y}).`,
+          whyItWorks: config.understand?.keyRule ?? config.objective,
+        },
+      ],
+    };
+  }
+
+  if (task.type === 'binary' && task.config.mode === 'bits5') {
+    const bits = decimalToBits5(task.config.targetDecimal);
+    const activeWeights = [16, 8, 4, 2, 1].filter((_, index) => bits[index] === 1);
+    return {
+      title: `A worked example: ${config.title}`,
+      summary: 'Turn on the place values that add up to the target.',
+      steps: [
+        firstStep,
+        {
+          label: 'Choose the bits',
+          detail: `${bits.join('')} = ${activeWeights.join(' + ') || '0'} = ${task.config.targetDecimal}.`,
+          whyItWorks: 'Each bit shows whether its place value is included.',
+        },
+        {
+          label: 'Check the total',
+          detail: `Add the active values: ${activeWeights.join(' + ') || '0'}.`,
+          whyItWorks: `The total is ${task.config.targetDecimal}, so the code matches the target.`,
+        },
+      ],
+    };
+  }
 
   return {
-    title: `Worked Example: ${config.title}`,
-    summary:
-      grade <= 4
-        ? 'Watch how Binni solves a similar example one step at a time before you try.'
-        : 'Follow this step-by-step demonstration to see how the method works before testing your own case.',
+    title: `A worked example: ${config.title}`,
+    summary: config.understand?.everydayExample ?? config.scenario,
     steps: [
+      firstStep,
       {
-        label: '1. Read the goal',
-        detail: config.objective,
-        whyItWorks: 'Knowing the exact goal stops guesswork before you touch any control.',
+        label: 'See the idea in context',
+        detail: config.understand?.everydayExample ?? hint,
+        whyItWorks: config.understand?.explanation ?? config.objective,
       },
       {
-        label: '2. Notice the rule or pattern',
-        detail: config.connect.predictionNote,
-        whyItWorks: 'Connecting the rule to an everyday example makes it easier to check.',
-      },
-      {
-        label: '3. Apply one careful step and test',
-        detail: hintSummary,
-        whyItWorks: 'Testing one change at a time shows clearly what caused the outcome.',
-      },
-      {
-        label: '4. Check the result and revise if needed',
-        detail:
-          'Compare your output against the rule. If something does not match, trace one step backwards instead of guessing.',
-        whyItWorks: 'Checking evidence is how programmers and scientists debug reliably.',
+        label: 'Check what the example shows',
+        detail: config.understand?.keyRule ?? config.objective,
+        whyItWorks: config.objective,
       },
     ],
   };
@@ -110,7 +219,7 @@ export function WatchAndLearnCard({
         <div className="meta-row">
           <CompanionAvatar companionId="binni" expression="demonstrating" size={56} />
           <div>
-            <span className="pill pill-world">Stage C · Watch and Learn</span>
+            <span className="pill pill-world">Worked example</span>
             <h2
               id={`watch-heading-${config.missionId}`}
               style={{ fontSize: '1.15rem', margin: '4px 0 0' }}
@@ -118,7 +227,7 @@ export function WatchAndLearnCard({
               {worked.title}
             </h2>
             <p style={{ marginBottom: 0, fontSize: 'var(--text-xs)', color: 'var(--ink-secondary)' }}>
-              {COMPANIONS.binni.name} ({COMPANIONS.binni.mentorTitle}): {worked.summary}
+              {COMPANIONS.binni.name}: {worked.summary}
             </p>
           </div>
         </div>

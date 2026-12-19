@@ -64,7 +64,7 @@ export function TrafficTask({
   return (
     <div className="card stack-md" aria-labelledby={`task-title-${task.id}`}>
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
-        <span className="pill pill-world">Traffic Crossing Simulator ({task.id.toUpperCase()})</span>
+        <span className="pill pill-world">Traffic crossing simulation</span>
         {checkRecord && (
           <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>
             {checkRecord.passed ? 'Safe Sequence Verified' : 'Safety Fix Needed'}

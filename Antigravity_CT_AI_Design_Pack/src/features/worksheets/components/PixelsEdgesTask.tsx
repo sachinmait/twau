@@ -94,7 +94,7 @@ export function PixelsEdgesTask({
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
         <span className="pill pill-world">
           <Grid3x3 size={14} aria-hidden="true" />
-          <span>Pixel Matrix & 3×3 Edge Filter Lab ({task.id.toUpperCase()})</span>
+          <span>Pixel and edge filter</span>
         </span>
         {checkRecord && (
           <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>

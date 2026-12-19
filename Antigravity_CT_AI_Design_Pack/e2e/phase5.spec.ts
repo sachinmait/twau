@@ -25,7 +25,7 @@ test.describe('Phase 5 Grade 6 AI Systems, Ethics & Capstone E2E (59/59 Coverage
 
     // 1. G6-U1-M1 Pixel Matrix & 3x3 Edge Kernel
     await page.goto('/#/mission/G6-U1-M1');
-    await page.getByRole('button', { name: '3. Play', exact: true }).click();
+    await page.getByRole('button', { name: 'Practise', exact: true }).click();
     await page.getByRole('button', { name: /Row 1 Column 1 brightness 0/i }).click();
     await page.getByRole('radio', { name: /contained ALL 9s/i }).click();
     await page.getByRole('button', { name: /Verify Matrix Filter & Answer/i }).click();
@@ -43,7 +43,7 @@ test.describe('Phase 5 Grade 6 AI Systems, Ethics & Capstone E2E (59/59 Coverage
 
     // 2. G6-U1-M2 Weighted Neural Vote Layer
     await page.goto('/#/mission/G6-U1-M2');
-    await page.getByRole('button', { name: '3. Play', exact: true }).click();
+    await page.getByRole('button', { name: 'Practise', exact: true }).click();
     await page.getByRole('slider', { name: /Weight for Top Closed Loop/i }).fill('2');
     await expect(page.getByText(/ACTIVATED: Loop-and-Stem Shape/i).first()).toBeVisible();
     await page.getByRole('radio', { name: /weighted sum rose from 2 to 3/i }).click();
@@ -57,7 +57,7 @@ test.describe('Phase 5 Grade 6 AI Systems, Ethics & Capstone E2E (59/59 Coverage
 
     // 3. G6-U2-M1 Next-Word 3:1 Frequency Predictor
     await page.goto('/#/mission/G6-U2-M1');
-    await page.getByRole('button', { name: '4. Challenge', exact: true }).click();
+    await page.getByRole('button', { name: 'Challenge', exact: true }).click();
     await expect(page.getByText('75%', { exact: true })).toBeVisible();
     await expect(page.getByText('25%', { exact: true })).toBeVisible();
     const sampleBtn = page.getByRole('button', { name: /Sample Next Word \(Seeded\)/i });
@@ -74,7 +74,7 @@ test.describe('Phase 5 Grade 6 AI Systems, Ethics & Capstone E2E (59/59 Coverage
 
     // 4. G6-U2-M2 AI Fact-Checker Lab (including Insufficient Evidence!)
     await page.goto('/#/mission/G6-U2-M2');
-    await page.getByRole('button', { name: '4. Challenge', exact: true }).click();
+    await page.getByRole('button', { name: 'Challenge', exact: true }).click();
     await page.locator('#fc-v-q2-c1').selectOption('supported');
     await page.locator('#fc-s-q2-c1').selectOption('s1');
     await page.locator('#fc-v-q2-c2').selectOption('contradicted');
@@ -98,14 +98,14 @@ test.describe('Phase 5 Grade 6 AI Systems, Ethics & Capstone E2E (59/59 Coverage
 
     // 5. G6-U4-M2 Community Capstone Data Gathering (Exact 49 vs 50 boundary + safe CSV)
     await page.goto('/#/mission/G6-U4-M2');
-    await page.getByRole('button', { name: '4. Challenge', exact: true }).click();
+    await page.getByRole('button', { name: 'Challenge', exact: true }).click();
     const csv49 = [
       'label,category,value',
       ...Array.from({ length: 49 }, (_, i) => `Bin-Obs-${i + 1},Morning,${10 + (i % 8)}`),
     ].join('\n');
     await page.locator('#cap-csv-q2').fill(csv49);
     await page.getByRole('button', { name: /Validate & Append CSV Rows/i }).click();
-    await page.getByRole('button', { name: /Validate & Save Capstone Phase/i }).click();
+    await page.getByRole('button', { name: /Check my work/i }).click();
     await expect(page.locator('.banner', { hasText: /49 \/ 50 real non-identifying/i })).toBeVisible();
 
     // Add 50th genuine observation + consent + provenance -> passes!
@@ -113,7 +113,7 @@ test.describe('Phase 5 Grade 6 AI Systems, Ethics & Capstone E2E (59/59 Coverage
     await page.getByRole('button', { name: /Add Row/i }).click();
     await page.getByLabel(/confirm every observation is de-identified/i).check();
     await page.locator('#cap-src-q2').fill('Counted school recycling bins over 2 weeks with teacher.');
-    await page.getByRole('button', { name: /Validate & Save Capstone Phase/i }).click();
+    await page.getByRole('button', { name: /Check my work/i }).click();
     await expect(page.locator('.banner', { hasText: /Capstone Data validated: 50/i })).toBeVisible();
 
     const capAxe = await new AxeBuilder({ page })
@@ -128,7 +128,7 @@ test.describe('Phase 5 Grade 6 AI Systems, Ethics & Capstone E2E (59/59 Coverage
 
     // 6. G6-U4-M4 Capstone Risk Register (Exact 2 vs 3 boundary)
     await page.goto('/#/mission/G6-U4-M4');
-    await page.getByRole('button', { name: '4. Challenge', exact: true }).click();
+    await page.getByRole('button', { name: 'Challenge', exact: true }).click();
     const addRisk = async (risk: string, grp: string, mit: string) => {
       await page.getByLabel(/Failure or fairness risk description/i).fill(risk);
       await page.getByLabel(/Affected group or situation/i).fill(grp);
@@ -137,11 +137,11 @@ test.describe('Phase 5 Grade 6 AI Systems, Ethics & Capstone E2E (59/59 Coverage
     };
     await addRisk('Dim hallway shade lowers luminance', 'Shaded bins', 'Weekly student visual check');
     await addRisk('Color-only cues exclude some readers', 'Color-blind students', 'Add text labels & icons');
-    await page.getByRole('button', { name: /Validate & Save Capstone Phase/i }).click();
+    await page.getByRole('button', { name: /Check my work/i }).click();
     await expect(page.locator('.banner', { hasText: /2 \/ 3 complete failure/i })).toBeVisible();
 
     await addRisk('Rainy day shifts waste weights', 'Outdoor courtyard', 'Teacher reviews daily spikes');
-    await page.getByRole('button', { name: /Validate & Save Capstone Phase/i }).click();
+    await page.getByRole('button', { name: /Check my work/i }).click();
     await expect(page.locator('.banner', { hasText: /3 distinct failure\/fairness risks/i })).toBeVisible();
 
     // 7. Render check across all remaining Grade 6 missions (ensuring 14/14 playable)
@@ -156,7 +156,7 @@ test.describe('Phase 5 Grade 6 AI Systems, Ethics & Capstone E2E (59/59 Coverage
       'G6-U4-M5',
     ]) {
       await page.goto(`/#/mission/${missionId}`);
-      await page.getByRole('button', { name: '3. Play', exact: true }).click();
+      await page.getByRole('button', { name: 'Practise', exact: true }).click();
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     }
 

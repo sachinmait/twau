@@ -64,7 +64,7 @@ export function TreeTask({
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
         <span className="pill pill-world">
           <GitBranch size={14} aria-hidden="true" />
-          <span>Yes/No Decision Tree Builder ({task.id.toUpperCase()})</span>
+          <span>Build a yes-or-no decision tree</span>
         </span>
         {checkRecord && (
           <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>

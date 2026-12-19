@@ -32,12 +32,12 @@ test.describe('Phase 2 Grade 3 Unit 3.1 Vertical Slice E2E', () => {
     await expect(page.locator('.banner', { hasText: /Some steps have strict prerequisites/i })).toBeVisible();
 
     // Offline step — record observation without pretending screen replaces offline hours
-    await page.getByRole('button', { name: '2. Offline', exact: true }).click();
+    await page.getByRole('button', { name: 'Try offline', exact: true }).click();
     await page.getByRole('button', { name: /Getting a clean glass had to come first/i }).click();
     await expect(page.locator('#offline-obs-input')).toHaveValue(/clean glass/i);
 
     // Play step: q1 choice + q2 reorder using keyboard ArrowUp/ArrowDown + tap-to-swap
-    await page.getByRole('button', { name: '3. Play', exact: true }).click();
+    await page.getByRole('button', { name: 'Practise', exact: true }).click();
     await page.getByRole('radio', { name: /A list of clear steps to do a task/i }).click();
     await page.getByRole('button', { name: /Check Answer/i }).click();
     await expect(page.locator('.banner', { hasText: /An algorithm is a list of clear steps/i })).toBeVisible();
@@ -85,13 +85,12 @@ test.describe('Phase 2 Grade 3 Unit 3.1 Vertical Slice E2E', () => {
 
     // Reload browser and confirm local draft & check state resumed!
     await page.reload();
-    await expect(page.getByText(/Saved on this browser/i)).toBeVisible();
     await expect(
       page.locator('.banner', { hasText: /Every prerequisite rule is satisfied/i }),
     ).toBeVisible();
 
     // Challenge step: q3 seed planting
-    await page.getByRole('button', { name: '4. Challenge', exact: true }).click();
+    await page.getByRole('button', { name: 'Challenge', exact: true }).click();
     const desiredSeed = [
       'Get a pot',
       'Add soil to the pot',
@@ -112,13 +111,13 @@ test.describe('Phase 2 Grade 3 Unit 3.1 Vertical Slice E2E', () => {
     await expect(page.locator('.banner', { hasText: /applied step-by-step algorithm thinking/i })).toBeVisible();
 
     // Reflect step: q4
-    await page.getByRole('button', { name: '5. Reflect', exact: true }).click();
+    await page.getByRole('button', { name: 'Reflect', exact: true }).click();
     await page.getByRole('button', { name: /Get a clean glass must come before Pour water/i }).click();
     await page.getByRole('button', { name: /Save Reflection/i }).click();
     await expect(page.getByText(/Reflection saved in your notebook/i)).toBeVisible();
 
     // Artifact step: q5 flowchart (test validation <3 then add 3 and save)
-    await page.getByRole('button', { name: '6. Artifact', exact: true }).click();
+    await page.getByRole('button', { name: 'Create', exact: true }).click();
     await page.getByRole('button', { name: /Save Flowchart Artifact/i }).click();
     await expect(page.getByText(/between 3 and 6 steps/i)).toBeVisible();
 
@@ -143,7 +142,7 @@ test.describe('Phase 2 Grade 3 Unit 3.1 Vertical Slice E2E', () => {
 
     // 2. Open G3-U1-M3 Grid Navigation: verify collision at (1,0), then win with Down -> Right -> Right
     await page.goto('/#/mission/G3-U1-M3');
-    await page.getByRole('button', { name: '3. Play', exact: true }).click();
+    await page.getByRole('button', { name: 'Practise', exact: true }).click();
 
     // Trigger obstacle collision first
     await page.getByRole('button', { name: 'Right', exact: true }).click();
@@ -175,7 +174,7 @@ test.describe('Phase 2 Grade 3 Unit 3.1 Vertical Slice E2E', () => {
 
     // 3. Open G3-U1-M4 Six-Step Nature Flowchart Artifact validation
     await page.goto('/#/mission/G3-U1-M4');
-    await page.getByRole('button', { name: '6. Artifact', exact: true }).click();
+    await page.getByRole('button', { name: 'Create', exact: true }).click();
     for (const label of [
       'Prepare clean garden pot with soil',
       'Plant bean seed at gentle depth',
@@ -191,14 +190,14 @@ test.describe('Phase 2 Grade 3 Unit 3.1 Vertical Slice E2E', () => {
 
     // Check Portfolio shows saved artifacts & Home shows "Continue where you left off"
     await page.goto('/#/portfolio');
-    await expect(page.getByRole('heading', { name: /Saved Mission Artifacts/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /My projects/i })).toBeVisible();
     await page.screenshot({
       path: `test-results/phase2-${slug}-portfolio.png`,
       fullPage: true,
     });
 
     await page.goto('/#/');
-    await expect(page.getByRole('link', { name: /Continue where you left off/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Continue learning/i })).toBeVisible();
 
     expect(externalRequests).toEqual([]);
     expect(consoleErrors).toEqual([]);
@@ -217,7 +216,7 @@ test.describe('Phase 2 Grade 3 Unit 3.1 Vertical Slice E2E', () => {
 
     await page.goto('/#/mission/G3-U1-M1');
     await expect(page.getByText(/Guest session active/i)).toBeVisible();
-    await page.getByRole('button', { name: '3. Play', exact: true }).click();
+    await page.getByRole('button', { name: 'Practise', exact: true }).click();
     await page.getByRole('radio', { name: /A list of clear steps to do a task/i }).click();
     await page.getByRole('button', { name: /Check Answer/i }).click();
     await expect(page.locator('.banner', { hasText: /An algorithm is a list of clear steps/i })).toBeVisible();

@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { BookOpen, Compass, FolderHeart, Settings } from 'lucide-react';
+import { Compass, FolderHeart, Settings } from 'lucide-react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import emblemSvg from '@/assets/brand/ct-quest-emblem.svg';
 import { CompanionAvatar } from '@/features/companions/CompanionAvatar';
@@ -52,7 +52,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <img src={emblemSvg} alt="" aria-hidden="true" width={46} height={46} />
             <span>
               <span className="brand-title">CT Quest</span>
-              <span className="brand-subtitle">Grades 3–6 CT &amp; AI Companion</span>
+              <span className="brand-subtitle">Learn, explore and create</span>
             </span>
           </Link>
 
@@ -61,25 +61,19 @@ export function AppShell({ children }: { children: ReactNode }) {
               <li>
                 <NavLink to="/" end className="nav-link">
                   <Compass size={18} aria-hidden="true" />
-                  <span>Quest Trail</span>
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/teacher" className="nav-link">
-                  <BookOpen size={18} aria-hidden="true" />
-                  <span>Teacher Guide</span>
+                  <span>Explore</span>
                 </NavLink>
               </li>
               <li>
                 <NavLink to="/portfolio" className="nav-link">
                   <FolderHeart size={18} aria-hidden="true" />
-                  <span>Portfolio</span>
+                  <span>My Passport</span>
                 </NavLink>
               </li>
               <li>
                 <NavLink to="/settings" className="nav-link">
                   <Settings size={18} aria-hidden="true" />
-                  <span>Settings</span>
+                  <span>Help</span>
                 </NavLink>
               </li>
             </ul>
@@ -118,12 +112,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       <footer className="site-footer">
         <div className="footer-inner">
           <span>
-            <strong>CT Quest</strong> · Static browser-only companion · Zero accounts, zero
-            tracking, zero cloud AI.
+            <strong>CT Quest</strong> · Your learning progress stays on this device.
           </span>
-          <span>
-            All preferences stay in this browser only. Unplugged classroom hours remain hands-on.
-          </span>
+          <Link to="/teacher">Teacher and parent resources</Link>
         </div>
       </footer>
     </div>

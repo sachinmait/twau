@@ -79,7 +79,7 @@ export function BlocksTask({
   return (
     <div className="card stack-md" aria-labelledby={`task-title-${task.id}`}>
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
-        <span className="pill pill-world">Visual Logic Blocks ({task.id.toUpperCase()})</span>
+        <span className="pill pill-world">Logic blocks</span>
         {checkRecord && (
           <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>
             {checkRecord.passed ? 'All Traces Passed' : 'Needs Debugging'}

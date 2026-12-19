@@ -62,7 +62,7 @@ export function FactCheckTask({
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
         <span className="pill pill-world">
           <BookOpenCheck size={14} aria-hidden="true" />
-          <span>AI Fact-Checker &amp; Source Audit Lab ({task.id.toUpperCase()})</span>
+          <span>Check facts and sources</span>
         </span>
         {checkRecord && (
           <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>

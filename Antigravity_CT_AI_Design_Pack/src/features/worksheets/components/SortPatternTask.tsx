@@ -54,8 +54,7 @@ export function SortPatternTask({
     <div className="card stack-md" aria-labelledby={`task-title-${task.id}`}>
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
         <span className="pill pill-world">
-          {activeCfg.mode === 'sort' ? 'Attribute Sort Studio' : 'Pattern Rule Studio'} (
-          {task.id.toUpperCase()})
+          {activeCfg.mode === 'sort' ? 'Attribute Sort Studio' : 'Pattern Rule Studio'}
         </span>
         {checkRecord && (
           <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>

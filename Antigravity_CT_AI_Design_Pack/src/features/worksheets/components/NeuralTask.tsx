@@ -101,7 +101,7 @@ export function NeuralTask({
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
         <span className="pill pill-world">
           <Cpu size={14} aria-hidden="true" />
-          <span>Weighted Neural Vote Layer Lab ({task.id.toUpperCase()})</span>
+          <span>Weighted Vote Layer</span>
         </span>
         {checkRecord && (
           <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>

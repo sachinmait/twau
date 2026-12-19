@@ -7,6 +7,7 @@ import {
   generateSyntheticPracticeDataset,
   parseSafeObservationCsv,
 } from '@/features/engines/capstone/capstoneEngine';
+import { runCapstonePrototype } from '@/features/engines/capstone/capstonePrototype';
 import { evaluateFactCheck } from '@/features/engines/factCheck/factCheckEngine';
 import { computeWeightedVote, evaluateNeural } from '@/features/engines/neural/neuralEngine';
 import {
@@ -202,6 +203,64 @@ describe('Phase 5: Numerical Vision Kernel, Weighted Neural Vote, Text ML & 3:1 
 });
 
 describe('Phase 5: Fact-Checker (Insufficient Evidence), Prompt Ethics & Capstone 49/50 + 2/3 Boundaries', () => {
+  it('runs configurable capstone prototypes and rejects unrun or stale test results', () => {
+    const thresholdAt30 = runCapstonePrototype('threshold-sim', 30, 'paper', true);
+    expect(thresholdAt30.cases.map((testCase) => testCase.output)).toEqual([
+      'No alert',
+      'No alert',
+      'Send an alert',
+      'Send an alert',
+    ]);
+
+    const thresholdAt42 = runCapstonePrototype('threshold-sim', 42, 'paper', true);
+    expect(thresholdAt42.cases[2]?.output).toBe('No alert');
+    expect(thresholdAt42.cases[3]?.output).toBe('Send an alert');
+
+    const strictTree = runCapstonePrototype('decision-tree', 30, 'paper', true);
+    const permissiveTree = runCapstonePrototype('decision-tree', 30, 'paper', false);
+    expect(strictTree.cases.find((testCase) => testCase.id === 'dirty-paper')?.output).toBe(
+      'Check another sorting route',
+    );
+    expect(permissiveTree.cases.find((testCase) => testCase.id === 'dirty-paper')?.output).toBe(
+      'Sort as paper',
+    );
+
+    const classifier = runCapstonePrototype('local-knn', 3, 'paper', true);
+    expect(classifier.cases).toHaveLength(6);
+    expect(classifier.cases.every((testCase) => testCase.output.length > 0)).toBe(true);
+
+    const config = {
+      phase: 'prototype' as const,
+      disclaimer: 'Local test',
+      prototypeTemplates: [
+        { id: 'decision-tree', title: 'Decision tree', summary: 'Rules' },
+        { id: 'threshold-sim', title: 'Threshold', summary: 'Cut-off' },
+        { id: 'local-knn', title: 'kNN', summary: 'Examples' },
+      ],
+    };
+    const answer = {
+      ...DEFAULT_CAPSTONE_ANSWER,
+      expectedOutcome: 'I expect paper items to be sorted.',
+      actualObservedOutcome: 'The clean paper case was sorted.',
+    };
+    expect(evaluateCapstone(answer, config).passed).toBe(false);
+
+    const run = runCapstonePrototype(
+      answer.prototypeTemplateId as 'decision-tree',
+      answer.ruleOrThresholdValue,
+      answer.prototypeTargetMaterial,
+      answer.prototypeRequireCleanMaterial,
+    );
+    const tested = { ...answer, prototypeRun: run };
+    expect(evaluateCapstone(tested, config).passed).toBe(true);
+    expect(
+      evaluateCapstone(
+        { ...tested, prototypeTargetMaterial: 'plastic' },
+        config,
+      ).passed,
+    ).toBe(false);
+  });
+
   it('accepts Insufficient Evidence verdict where source cards do not resolve claim', () => {
     const res = evaluateFactCheck(
       {

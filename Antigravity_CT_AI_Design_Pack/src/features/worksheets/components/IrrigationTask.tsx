@@ -132,8 +132,7 @@ export function IrrigationTask({
           <span>
             {task.config.mode === 'threshold-lab'
               ? 'Moisture Variable & Threshold Simulator'
-              : 'Water-Saving Simulation Lab'}{' '}
-            ({task.id.toUpperCase()})
+              : 'Water-Saving Simulation'}
           </span>
         </span>
         {checkRecord && (

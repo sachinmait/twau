@@ -2,8 +2,8 @@
   "missionId": "G5-U3-M1",
   "lessonVersion": 1,
   "title": "Anatomy of ML",
-  "scenario": "Step inside the real 4-stage Machine Learning pipeline: Dataset → Training → Model → Prediction. Run our real browser-local k-Nearest Neighbours (kNN) classifier on the controlled `sample-classifier.json` fixture and inspect every neighbour vote.",
-  "objective": "Trace the Dataset → Training → Model → Prediction pipeline, verify strict train/test separation, and interpret real kNN neighbour votes and measured accuracy.",
+  "scenario": "Explore how a computer learns from examples, makes a prediction and checks whether it got the answer right.",
+  "objective": "Follow examples from practice to prediction, keep new test examples separate, and check how often the classifier is correct.",
   "companion": "Binni",
   "connect": {
     "story": "An AI classifier does NOT read minds or 'understand' paper and plastic; it measures numeric features (like brightness and edge density), stores training examples, and predicts new test items by comparing distances to its nearest neighbours.",
@@ -74,19 +74,19 @@
       "cards": [
         {
           "id": "c1",
-          "label": "Collect & label examples, then split into disjoint Train & Test sets"
+          "text": "Collect & label examples, then split into disjoint Train & Test sets"
         },
         {
           "id": "c2",
-          "label": "Train local model using ONLY the Training split"
+          "text": "Train local model using ONLY the Training split"
         },
         {
           "id": "c3",
-          "label": "Generate predictions on the unseen Test split (labels hidden from model)"
+          "text": "Generate predictions on the unseen Test split (labels hidden from model)"
         },
         {
           "id": "c4",
-          "label": "Compare predictions against actual labels in a Confusion Matrix"
+          "text": "Compare predictions against actual labels in a Confusion Matrix"
         }
       ],
       "expectedOrder": [
@@ -117,7 +117,7 @@
       "id": "q2",
       "step": "challenge",
       "type": "classifier-lab",
-      "prompt": "Run our real browser-local kNN classifier on the controlled `sample-classifier.json` fixture (6 train, 4 disjoint test, k=3). Inspect the Confusion Matrix and nearest neighbours.",
+      "prompt": "Train the classifier with 6 practice examples, then test it with 4 new examples. See which predictions match.",
       "config": {
         "datasetKind": "sample-fixture",
         "mode": "anatomy",
@@ -131,8 +131,8 @@
           "s3"
         ],
         "minTrainPerClass": 2,
-        "disclaimer": "Controlled Teaching Fixture (content/sample-classifier.json): Real Euclidean kNN computed live in your browser (zero cloud calls). Notice how this small 6-point fixture intentionally includes boundary cases (t2, t4) to show honest model errors; authentic pixel-object training comes next in Mission 5.3.2.",
-        "questionPrompt": "With all 6 training items and k = 3, what did the live kNN model measure on the 4 disjoint test items (t1–t4)?",
+        "disclaimer": "This small practice set includes tricky examples, so the classifier may make mistakes. The model runs on this device.",
+        "questionPrompt": "How many of the 4 new examples did the classifier label correctly?",
         "questionOptions": [
           {
             "id": "a",
@@ -140,7 +140,7 @@
           },
           {
             "id": "b",
-            "text": "4/4 (100%): kNN never makes mistakes on unseen test items."
+            "text": "4 out of 4: it got every new example right."
           },
           {
             "id": "c",
@@ -232,7 +232,7 @@
   "understand": {
     "conceptTitle": "Core Concept: Anatomy of ML",
     "explanation": "An AI classifier does NOT read minds or 'understand' paper and plastic; it measures numeric features (like brightness and edge density), stores training examples, and predicts new test items by comparing distances to its nearest neighbours.",
-    "everydayExample": "Step inside the real 4-stage Machine Learning pipeline: Dataset → Training → Model → Prediction. Run our real browser-local k-Nearest Neighbours (kNN) classifier on the controlled `sample-classifier.json` fixture and inspect every neighbour vote.",
+    "everydayExample": "A computer studies labelled examples, learns a pattern, then uses that pattern to make a prediction about a new example.",
     "keyRule": "Key ML scientific rule. Keeping train and test strictly disjoint prevents 'memorization cheating' and reveals true model performance."
   },
   "workedExample": {

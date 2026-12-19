@@ -2,16 +2,13 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
-  Calendar,
   CheckCircle2,
   ClipboardList,
-  Clock,
   PauseCircle,
   Printer,
   RotateCcw,
   ShieldCheck,
   Sparkles,
-  Star,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -24,11 +21,10 @@ import {
   getGradeCompanionLine,
   getStageMentor,
 } from '@/features/companions/companions';
-import { ENGINE_LABELS, formatMinutes, getMissionById } from '@/features/curriculum/curriculum';
+import { getMissionById } from '@/features/curriculum/curriculum';
 import type { MissionContext } from '@/features/curriculum/types';
 import { useProgress } from '@/features/progress/ProgressContext';
 import {
-  computeMissionProgress,
   type MissionDraft,
 } from '@/features/progress/storage';
 import {
@@ -39,12 +35,12 @@ import type { MissionLessonConfig, MissionStepId } from '@/features/worksheets/t
 import { WatchAndLearnCard } from './WatchAndLearnCard';
 
 const STEPS: { id: MissionStepId; label: string; stageHint: string }[] = [
-  { id: 'connect', label: '1. Connect', stageHint: 'Discover & Understand' },
-  { id: 'offline', label: '2. Offline', stageHint: 'Hands-On Exploration' },
-  { id: 'play', label: '3. Play', stageHint: 'Watch & Guided Practice' },
-  { id: 'challenge', label: '4. Challenge', stageHint: 'Independent Challenge' },
-  { id: 'reflect', label: '5. Reflect', stageHint: 'Explain & Self-Check' },
-  { id: 'artifact', label: '6. Artifact', stageHint: 'Create & Progress' },
+  { id: 'connect', label: 'Learn', stageHint: 'Learn the idea' },
+  { id: 'offline', label: 'Try offline', stageHint: 'Try it away from the screen' },
+  { id: 'play', label: 'Practise', stageHint: 'Practise with the activity' },
+  { id: 'challenge', label: 'Challenge', stageHint: 'Try a new problem' },
+  { id: 'reflect', label: 'Reflect', stageHint: 'Think about what you learned' },
+  { id: 'artifact', label: 'Create', stageHint: 'Make something to keep' },
 ];
 
 function requiresAdultSupervision(config: MissionLessonConfig): boolean {
@@ -71,7 +67,6 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
   } = useProgress();
 
   const draft = getMissionDraft(config);
-  const progress = computeMissionProgress(draft, config);
   const mastery = computeMissionMastery(draft, config);
   const preferredCompanion = COMPANIONS[envelope.preferences.companionId];
   const needsAdult = requiresAdultSupervision(config);
@@ -135,9 +130,9 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
         <span aria-hidden="true">/</span>
         <Link to={`/grade/${grade.grade}`}>Grade {grade.grade}</Link>
         <span aria-hidden="true">/</span>
-        <Link to={`/grade/${grade.grade}/unit/${unit.id}`}>Unit {unit.id}</Link>
+        <Link to={`/grade/${grade.grade}/unit/${unit.id}`}>{unit.title}</Link>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">{mission.id}</span>
+        <span aria-current="page">{config.title}</span>
       </nav>
 
       {/* Welcome-Back Recap Banner when returning after a break */}
@@ -146,7 +141,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
           <CompanionAvatar companionId={tara.id} expression="explaining" size={54} />
           <div className="stack-sm" style={{ gap: 4, flex: 1 }}>
             <strong>
-              Welcome back — {tara.name} ({tara.mentorTitle})
+              Welcome back — {tara.name}
             </strong>
             <p style={{ marginBottom: 0, fontSize: 'var(--text-sm)' }}>
               Quick recap: In <strong>{config.title}</strong>, you are working on{' '}
@@ -168,51 +163,15 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                   setActiveStep('connect');
                 }}
               >
-                Revisit Discover &amp; Understand
+                Revisit the beginning
               </button>
             </div>
           </div>
         </section>
       )}
 
-      {/* Mission Header */}
-      <section className="card stack-sm" aria-labelledby="mission-heading">
-        <div className="meta-row" style={{ justifyContent: 'space-between' }}>
-          <div className="meta-row">
-            <span className="pill pill-world">{mission.id}</span>
-            <span className="pill">
-              <Calendar size={14} aria-hidden="true" />
-              <span>
-                Weeks {mission.weeks[0]}–{mission.weeks[1]}
-              </span>
-            </span>
-            <span className="pill">{ENGINE_LABELS[mission.engine]}</span>
-            <span className="pill">
-              <Clock size={14} aria-hidden="true" />
-              <span>
-                Suggested budget: {formatMinutes(mission.pluggedMinutes)} digital ·{' '}
-                {formatMinutes(mission.unpluggedMinutes)} offline
-              </span>
-            </span>
-          </div>
-
-          <div className="meta-row no-print">
-            <span
-              className="pill pill-world"
-              aria-label={`Evidence stars earned: ${progress.stars} of 3`}
-            >
-              <Star size={14} aria-hidden="true" />
-              <span>{progress.stars} / 3 stars</span>
-            </span>
-            <span className={`pill ${mastery.demonstratedMastery ? 'pill-ok' : ''}`}>
-              {mastery.masteryLabel}
-            </span>
-            {storageStatus === 'ready' && (
-              <span className="pill pill-ok">Saved on this browser</span>
-            )}
-          </div>
-        </div>
-
+      {/* Compact mission introduction */}
+      <section className="mission-intro" aria-labelledby="mission-heading">
         <h1 id="mission-heading" style={{ marginBottom: 4 }}>
           {config.title}
         </h1>
@@ -312,7 +271,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
               Resume Mission
             </button>
             <Link to={`/grade/${grade.grade}/unit/${unit.id}`} className="btn btn-secondary">
-              Return to Unit {unit.id}
+              Return to {unit.title}
             </Link>
           </div>
         </section>
@@ -333,7 +292,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
               <div className="stack-md">
                 <section className="card stack-md" aria-labelledby="connect-heading">
                   <div className="meta-row" style={{ justifyContent: 'space-between' }}>
-                    <span className="pill pill-world">Stage A · Discover</span>
+                    <span className="pill pill-world">Let’s think</span>
                     <ReadAloudButton
                       text={`${config.scenario} ${config.connect.predictionQuestion}`}
                       label="Listen"
@@ -349,7 +308,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                     />
                     <div>
                       <strong>
-                        {tara.name} · {tara.mentorTitle}
+                        {tara.name}
                       </strong>
                       <p style={{ marginBottom: 4 }}>{config.scenario}</p>
                       <p
@@ -360,10 +319,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                         }}
                       >
                         {preferredCompanion.id !== tara.id
-                          ? `${preferredCompanion.name}'s tip: ${getGradeCompanionLine(
-                              preferredCompanion.id,
-                              grade.grade,
-                            )}`
+                          ? `${preferredCompanion.name}'s tip: ${getGradeCompanionLine(preferredCompanion.id, grade.grade)}`
                           : getGradeCompanionLine(tara.id, grade.grade)}
                       </p>
                     </div>
@@ -420,7 +376,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                         className="btn btn-secondary"
                         onClick={() => setShowConceptEarly(true)}
                       >
-                        Show concept explanation (Stage B)
+                        Show an example
                       </button>
                     </div>
                   )}
@@ -437,13 +393,13 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                   )}
                 </section>
 
-                {/* Stage B: Understand (Concise Concept Card revealed after prediction or on request) */}
+                {/* Show a concise concept explanation after the learner predicts. */}
                 {(draft.connectPredictionId || showConceptEarly) && (
                   <section className="card stack-sm" aria-labelledby="understand-heading">
                     <div className="meta-row" style={{ justifyContent: 'space-between' }}>
                       <span className="pill pill-world">
                         <KidIcon name="lightbulb" size={14} />
-                        <span>Stage B · Understand</span>
+                        <span>Learn together</span>
                       </span>
                       <ReadAloudButton
                         text={`${understandConcept.conceptTitle}. ${understandConcept.explanation}. Key rule: ${understandConcept.keyRule}`}
@@ -469,9 +425,6 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                 <div className="meta-row" style={{ justifyContent: 'space-between' }}>
                   <div className="meta-row">
                     <span className="pill pill-world">Hands-On Away From Screen</span>
-                    <span className="pill">
-                      Suggested offline time: {formatMinutes(mission.unpluggedMinutes)}
-                    </span>
                     <span className={`pill ${needsAdult ? 'pill-warn' : 'pill-ok'}`}>
                       <ShieldCheck size={14} aria-hidden="true" />
                       <span>
@@ -491,7 +444,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                   <CompanionAvatar companionId={binni.id} expression="demonstrating" size={56} />
                   <div>
                     <strong>
-                      {binni.name} · {binni.mentorTitle}
+                      {binni.name}
                     </strong>
                     <p style={{ marginBottom: 0 }}>{config.offline.summary}</p>
                   </div>
@@ -627,7 +580,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                   />
                   <div>
                     <strong>
-                      {kiko.name} · {kiko.mentorTitle} (Stage E · Independent Challenge)
+                      {kiko.name}
                     </strong>
                     <p style={{ marginBottom: 0, fontSize: 'var(--text-sm)' }}>
                       Apply what you practised to this new problem on your own. Solutions stay hidden
@@ -675,11 +628,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                   />
                   <div>
                     <strong>
-                      {nila.name} · {nila.mentorTitle} (
-                      {draft.activeStep === 'reflect'
-                        ? 'Stage G · Reflect and Evaluate'
-                        : 'Stage G & H · Create Artifact & Passport Progress'}
-                      )
+                      {nila.name} · {draft.activeStep === 'reflect' ? 'Think it through' : 'Create'}
                     </strong>
                     <p style={{ marginBottom: 0, fontSize: 'var(--text-sm)' }}>
                       {draft.activeStep === 'reflect'
@@ -700,7 +649,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                 {draft.activeStep === 'artifact' && (
                   <section className="card stack-sm no-print" aria-labelledby="stage-h-heading">
                     <h3 id="stage-h-heading" style={{ marginBottom: 0 }}>
-                      Stage H · Learning Passport Summary ({mission.id})
+                      Your learning progress
                     </h3>
                     <div className="metric-strip">
                       <div className="metric-tile">
@@ -779,14 +728,14 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
           <div className="meta-row">
             <Link to={`/grade/${grade.grade}/unit/${unit.id}`} className="btn btn-secondary">
               <ArrowLeft size={18} aria-hidden="true" />
-              <span>Back to Unit {unit.id}</span>
+              <span>Back to {unit.title}</span>
             </Link>
             <Link to="/teacher" className="btn btn-secondary">
               <BookOpen size={18} aria-hidden="true" />
-              <span>Teacher Card</span>
+              <span>Teacher and parent guide</span>
             </Link>
             <Link to="/portfolio" className="btn btn-secondary">
-              <span>Skill Passport</span>
+              <span>My Learning Passport</span>
             </Link>
           </div>
 
@@ -794,12 +743,12 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
             {previousMissionId && (
               <Link to={`/mission/${previousMissionId}`} className="btn btn-secondary">
                 <ArrowLeft size={18} aria-hidden="true" />
-                <span>{previousMissionId}</span>
+                <span>Previous activity</span>
               </Link>
             )}
             {nextMissionId && (
               <Link to={`/mission/${nextMissionId}`} className="btn btn-primary">
-                <span>Next Mission ({nextMissionId})</span>
+                <span>Next activity</span>
                 <ArrowRight size={18} aria-hidden="true" />
               </Link>
             )}
@@ -819,8 +768,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
           ) : (
             <div className="banner banner-warn" role="alert">
               <span>
-                Reset your saved draft for {mission.id} only? Your profile and other missions remain
-                unchanged.
+                Start this activity again? Your other learning progress will stay unchanged.
               </span>
               <button
                 type="button"
@@ -831,7 +779,7 @@ export function MissionShell({ ctx, config }: MissionShellProps) {
                   setShowReview(false);
                 }}
               >
-                Confirm Mission Reset
+                Start again
               </button>
               <button
                 type="button"

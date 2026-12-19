@@ -48,7 +48,7 @@ export function IpoTask({
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
         <span className="pill pill-world">
           <Cpu size={14} aria-hidden="true" />
-          <span>Input → Process → Output Mapper ({task.id.toUpperCase()})</span>
+          <span>Input → Process → Output</span>
         </span>
         {checkRecord && (
           <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>

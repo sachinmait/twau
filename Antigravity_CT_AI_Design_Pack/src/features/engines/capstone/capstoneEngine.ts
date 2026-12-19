@@ -1,4 +1,9 @@
 import type { EngineResult } from '@/features/engines/types';
+import {
+  runCapstonePrototype,
+  type PrototypeTemplateId,
+  type PrototypeTestRun,
+} from './capstonePrototype';
 
 export type CapstonePhase = 'define' | 'data' | 'prototype' | 'risks' | 'demo';
 
@@ -43,6 +48,9 @@ export interface CapstoneAnswer {
   ruleOrThresholdValue: number;
   expectedOutcome: string;
   actualObservedOutcome: string;
+  prototypeTargetMaterial: 'paper' | 'plastic';
+  prototypeRequireCleanMaterial: boolean;
+  prototypeRun: PrototypeTestRun | null;
   // Phase 4: Bias & Failure Testing (>=3 risks + mitigations)
   risks: CapstoneRiskRow[];
   // Phase 5: Demo Day Pitch & Ethics Card
@@ -65,6 +73,9 @@ export const DEFAULT_CAPSTONE_ANSWER: CapstoneAnswer = {
   ruleOrThresholdValue: 30,
   expectedOutcome: '',
   actualObservedOutcome: '',
+  prototypeTargetMaterial: 'paper',
+  prototypeRequireCleanMaterial: true,
+  prototypeRun: null,
   risks: [],
   pitchTitle: '',
   pitchSummary: '',
@@ -265,29 +276,56 @@ export function evaluateCapstone(
   }
 
   if (config.phase === 'prototype') {
+    const supportedTemplate = config.prototypeTemplates?.some(
+      (template) => template.id === answer.prototypeTemplateId,
+    );
+    const expectedRun = supportedTemplate
+      ? runCapstonePrototype(
+          answer.prototypeTemplateId as PrototypeTemplateId,
+          answer.ruleOrThresholdValue,
+          answer.prototypeTargetMaterial,
+          answer.prototypeRequireCleanMaterial,
+        )
+      : null;
+    const runIsCurrent =
+      expectedRun !== null &&
+      answer.prototypeRun !== null &&
+      answer.prototypeRun !== undefined &&
+      JSON.stringify(answer.prototypeRun) === JSON.stringify(expectedRun) &&
+      expectedRun.cases.length >= 4;
     const ok =
       answer.prototypeTemplateId.trim().length > 0 &&
       answer.expectedOutcome.trim().length >= 10 &&
-      answer.actualObservedOutcome.trim().length >= 10;
+      answer.actualObservedOutcome.trim().length >= 10 &&
+      runIsCurrent;
 
     if (!ok) {
       return {
-        objectiveChecks: { prototypeConfigured: false },
+        objectiveChecks: { prototypeConfigured: false, testCasesRun: runIsCurrent },
         feedback: {
-          text: 'Choose a prototype template (Decision Tree, Threshold Simulation, or Local Classifier), tune its rule/threshold, and record BOTH Expected Outcome and Actual Observed Outcome (≥10 chars each).',
+          text: runIsCurrent
+            ? 'Run the selected prototype, then record what you expected and what the test cases produced (at least 10 characters each).'
+            : 'Choose and configure a prototype, then run its test cases before recording what you expected and observed.',
           tone: 'warn',
         },
-        evidence: { template: answer.prototypeTemplateId },
+        evidence: {
+          template: answer.prototypeTemplateId,
+          testCasesRun: runIsCurrent,
+        },
         passed: false,
       };
     }
     return {
-      objectiveChecks: { prototypeConfigured: true },
+      objectiveChecks: { prototypeConfigured: true, testCasesRun: true },
       feedback: {
-        text: `Local prototype (${answer.prototypeTemplateId}, parameter=${answer.ruleOrThresholdValue}) documented with expected vs. actual test comparison! Ready for teacher review.`,
+        text: `${expectedRun.cases.length} test cases were run in your local prototype. Compare the computed results with your prediction; teacher review is still needed.`,
         tone: 'ok',
       },
-      evidence: { template: answer.prototypeTemplateId, param: answer.ruleOrThresholdValue },
+      evidence: {
+        template: answer.prototypeTemplateId,
+        param: expectedRun.parameter,
+        testCaseCount: expectedRun.cases.length,
+      },
       passed: true,
     };
   }

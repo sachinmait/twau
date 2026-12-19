@@ -64,7 +64,7 @@ export function MatchTask({
   return (
     <div className="card stack-md" aria-labelledby={`task-title-${task.id}`}>
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
-        <span className="pill pill-world">Match Pairs ({task.id.toUpperCase()})</span>
+        <span className="pill pill-world">Match pairs</span>
         {checkRecord && (
           <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>
             {checkRecord.passed ? 'Checked: Passed' : 'Needs Revision'}

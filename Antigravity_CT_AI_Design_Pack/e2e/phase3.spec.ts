@@ -25,7 +25,7 @@ test.describe('Phase 3 Grades 3–4 Engine & Coverage E2E', () => {
 
     // 1. Tree engine (G3-U2-M3)
     await page.goto('/#/mission/G3-U2-M3');
-    await page.getByRole('button', { name: '3. Play', exact: true }).click();
+    await page.getByRole('button', { name: 'Practise', exact: true }).click();
     await page.locator('#tree-root-q2').selectOption('q-feathers');
     await page.locator('#tree-yes-q2').selectOption('bird');
     await page.locator('#tree-noq-q2').selectOption('q-sixlegs');
@@ -36,7 +36,7 @@ test.describe('Phase 3 Grades 3–4 Engine & Coverage E2E', () => {
 
     // 2. Blocks engine (G4-U1-M1 Repeat 4)
     await page.goto('/#/mission/G4-U1-M1');
-    await page.getByRole('button', { name: '3. Play', exact: true }).click();
+    await page.getByRole('button', { name: 'Practise', exact: true }).click();
     await page.locator('#blk-rep-q2').fill('4');
     await page.getByRole('button', { name: '+ Clap', exact: true }).click();
     await page.getByRole('button', { name: /Run & Check Blocks/i }).click();
@@ -44,7 +44,7 @@ test.describe('Phase 3 Grades 3–4 Engine & Coverage E2E', () => {
 
     // 3. Traffic FSM engine (G4-U1-M4): conflict first, then safe crossing
     await page.goto('/#/mission/G4-U1-M4');
-    await page.getByRole('button', { name: '3. Play', exact: true }).click();
+    await page.getByRole('button', { name: 'Practise', exact: true }).click();
     await page.getByRole('button', { name: /Test Pedestrian Request/i }).click();
     await expect(page.locator('.banner', { hasText: /Safety conflict at Phase 2/i })).toBeVisible();
 
@@ -69,7 +69,7 @@ test.describe('Phase 3 Grades 3–4 Engine & Coverage E2E', () => {
 
     // 4. Binary 5-bit engine (G4-U2-M1: 10101 = 21 via keyboard Space + click)
     await page.goto('/#/mission/G4-U2-M1');
-    await page.getByRole('button', { name: '3. Play', exact: true }).click();
+    await page.getByRole('button', { name: 'Practise', exact: true }).click();
     const card16 = page.getByRole('button', { name: /Place 16/i });
     await card16.focus();
     await page.keyboard.press('Space');
@@ -85,7 +85,7 @@ test.describe('Phase 3 Grades 3–4 Engine & Coverage E2E', () => {
 
     // 5. Rule-vs-Example engine (G4-U3-M1: Can fly fails on Penguin/Bat -> Has feathers passes)
     await page.goto('/#/mission/G4-U3-M1');
-    await page.getByRole('button', { name: '3. Play', exact: true }).click();
+    await page.getByRole('button', { name: 'Practise', exact: true }).click();
     await page.getByRole('radio', { name: /Rule A: IF Can Fly/i }).click();
     await page.getByRole('button', { name: /Check Experiment/i }).click();
     await expect(page.locator('.banner', { hasText: /Penguin/i })).toBeVisible();
@@ -101,7 +101,7 @@ test.describe('Phase 3 Grades 3–4 Engine & Coverage E2E', () => {
 
     // 6. Media-Check Stop-Look-Ask (G4-U4-M2)
     await page.goto('/#/mission/G4-U4-M2');
-    await page.getByRole('button', { name: '3. Play', exact: true }).click();
+    await page.getByRole('button', { name: 'Practise', exact: true }).click();
     await page.getByRole('button', { name: /URGENT! Forward right now/i }).click();
     await page.getByLabel(/1\. STOP before forwarding/i).check();
     await page.getByLabel(/2\. LOOK at the source/i).check();
@@ -123,7 +123,7 @@ test.describe('Phase 3 Grades 3–4 Engine & Coverage E2E', () => {
     // 7. Quick live render check across remaining Band-1 engine routes (sort-pattern, ipo, privacy, chart, classifier-demo, project)
     for (const missionId of ['G3-U2-M1', 'G3-U3-M1', 'G3-U4-M1', 'G4-U2-M3', 'G4-U3-M3', 'G4-U4-M4']) {
       await page.goto(`/#/mission/${missionId}`);
-      await page.getByRole('button', { name: '3. Play', exact: true }).click();
+      await page.getByRole('button', { name: 'Practise', exact: true }).click();
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     }
 

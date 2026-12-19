@@ -45,7 +45,7 @@ export function ReflectionTask({
   return (
     <div className="card stack-md" aria-labelledby={`task-title-${task.id}`}>
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
-        <span className="pill pill-world">Reflect &amp; Explain ({task.id.toUpperCase()})</span>
+        <span className="pill pill-world">Reflect and explain</span>
         {checkRecord && (
           <span
             className={`pill ${

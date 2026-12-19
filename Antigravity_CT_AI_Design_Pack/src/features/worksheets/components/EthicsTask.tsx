@@ -48,7 +48,7 @@ export function EthicsTask({
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
         <span className="pill pill-world">
           <ShieldCheck size={14} aria-hidden="true" />
-          <span>AI Ethics & Inclusion Safeguard Lab ({task.id.toUpperCase()})</span>
+          <span>AI fairness and inclusion</span>
         </span>
         {checkRecord && (
           <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>

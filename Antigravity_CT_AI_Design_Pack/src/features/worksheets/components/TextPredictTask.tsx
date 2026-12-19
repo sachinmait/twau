@@ -81,7 +81,7 @@ export function TextPredictTask({
       <div className="meta-row" style={{ justifyContent: 'space-between' }}>
         <span className="pill pill-world">
           <Dices size={14} aria-hidden="true" />
-          <span>Simplified Next-Word Frequency Lab ({task.id.toUpperCase()})</span>
+          <span>Next-word pattern</span>
         </span>
         {checkRecord && (
           <span className={`pill ${checkRecord.passed ? 'pill-ok' : 'pill-warn'}`}>
